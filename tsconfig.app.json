@@ -11,6 +11,7 @@
       "@api/*": ["./src/api/*"],
       "@lib/*": ["./src/lib/*"],
       "@data/*": ["./src/data/*"],
+      "@utils/*": ["./src/utils/*"],
       "@views/*": ["./src/views/*"],
       "@stores/*": ["./src/stores/*"],
       "@assets/*": ["./src/assets/*"],
