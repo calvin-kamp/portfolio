@@ -3,14 +3,14 @@
 @use "./tokens";
 
 /// Converts px to rem. rem values are returned unchanged.
-/// @example to-rem(44px) → 2.75rem
-@function to-rem($value) {
+/// @example get-rem(44px) → 2.75rem
+@function get-rem($value) {
 	@if math.unit($value) == "rem" {
 		@return $value;
 	}
 
 	@if math.unit($value) != "px" {
-		@error "to-rem(): expected px or rem, got #{$value}.";
+		@error "get-rem(): expected px or rem, got #{$value}.";
 	}
 
 	@return math.div($value, 16px) * 1rem;
