@@ -1,0 +1,39 @@
+@use "sass:map";
+@use "sass:math";
+@use "./tokens";
+
+/// Converts px to rem. rem values are returned unchanged.
+/// @example to-rem(44px) → 2.75rem
+@function to-rem($value) {
+	@if math.unit($value) == "rem" {
+		@return $value;
+	}
+
+	@if math.unit($value) != "px" {
+		@error "to-rem(): expected px or rem, got #{$value}.";
+	}
+
+	@return math.div($value, 16px) * 1rem;
+}
+
+/// Value of a named breakpoint from $breakpoints.
+/// @example breakpoint-value("md") → 48rem
+@function breakpoint-value($name) {
+	@if not map.has-key(tokens.$breakpoints, $name) {
+		@error "breakpoint-value(): unknown breakpoint '#{$name}'. Allowed: #{map.keys(tokens.$breakpoints)}.";
+	}
+
+	@return map.get(tokens.$breakpoints, $name);
+}
+
+/// Color from $palettes. Quote the name: green and red are Sass colors otherwise.
+/// @example palette("green", 700) → #15803d
+@function palette($name, $step) {
+	$color: map.get(tokens.$palettes, $name, "#{$step}");
+
+	@if not $color {
+		@error "palette(): no color '#{$name}' / #{$step}.";
+	}
+
+	@return $color;
+}

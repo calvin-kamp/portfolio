@@ -1,0 +1,38 @@
+@use "../abstracts" as *;
+
+// Light color scheme (default). Role names follow shadcn/ui.
+
+:root {
+	color-scheme: light;
+
+	--color-background: 			#{palette("neutral", 0)};
+	--color-foreground: 			#{palette("neutral", 950)};
+
+	--color-card: 					#{palette("neutral", 0)};
+	--color-card-foreground: 		#{palette("neutral", 950)};
+
+	--color-popover: 				#{palette("neutral", 0)};
+	--color-popover-foreground: 	#{palette("neutral", 950)};
+
+	--color-primary: 				#{palette("green", 700)};
+	--color-primary-hover: 			#{palette("green", 800)};
+	--color-primary-foreground: 	#{palette("neutral", 0)};
+
+	--color-secondary: 				#{palette("neutral", 100)};
+	--color-secondary-foreground: 	#{palette("neutral", 900)};
+
+	--color-muted: 					#{palette("neutral", 100)};
+	--color-muted-foreground: 		#{palette("neutral", 600)};
+
+	--color-accent: 				#{palette("neutral", 100)};
+	--color-accent-foreground: 		#{palette("neutral", 900)};
+
+	--color-destructive: 			#{palette("red", 700)};
+
+	--color-border: 				#{palette("neutral", 300)};
+	--color-input: 					#{palette("neutral", 500)};
+	--color-ring: 					#{palette("green", 700)};
+
+	--shadow-sm: 					0 1px 2px rgb(0 0 0 / 0.05);
+	--shadow-md: 					0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px -16px rgb(0 0 0 / 0.16);
+}

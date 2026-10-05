@@ -1,0 +1,49 @@
+@use "../abstracts" as *;
+
+// Dark color scheme. Applies with data-theme="dark" on <html>,
+// or by system setting as long as no data-theme is set.
+
+@mixin _dark-colors {
+	color-scheme: dark;
+
+	--color-background: 			#{palette("neutral", 900)};
+	--color-foreground: 			#{palette("neutral", 50)};
+
+	--color-card: 					#{palette("neutral", 800)};
+	--color-card-foreground: 		#{palette("neutral", 50)};
+
+	--color-popover: 				#{palette("neutral", 800)};
+	--color-popover-foreground: 	#{palette("neutral", 50)};
+
+	--color-primary: 				#{palette("green", 400)};
+	--color-primary-hover: 			#{palette("green", 300)};
+	--color-primary-foreground: 	#{palette("neutral", 950)};
+
+	--color-secondary: 				#{palette("neutral", 800)};
+	--color-secondary-foreground: 	#{palette("neutral", 50)};
+
+	--color-muted: 					#{palette("neutral", 800)};
+	--color-muted-foreground: 		#{palette("neutral", 400)};
+
+	--color-accent: 				#{palette("neutral", 800)};
+	--color-accent-foreground: 		#{palette("neutral", 50)};
+
+	--color-destructive: 			#{palette("red", 400)};
+
+	--color-border: 				#{palette("neutral", 600)};
+	--color-input: 					#{palette("neutral", 500)};
+	--color-ring: 					#{palette("green", 400)};
+
+	--shadow-sm: 					0 1px 2px rgb(0 0 0 / 0.4);
+	--shadow-md: 					0 1px 2px rgb(0 0 0 / 0.4), 0 16px 40px -20px rgb(0 0 0 / 0.7);
+}
+
+:root[data-theme="dark"] {
+	@include _dark-colors;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme]) {
+		@include _dark-colors;
+	}
+}

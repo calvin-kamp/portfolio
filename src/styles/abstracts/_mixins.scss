@@ -1,0 +1,71 @@
+@use "sass:math";
+@use "sass:meta";
+@use "./functions" as *;
+@use "./tokens";
+
+/// Min-width media query for a breakpoint from $breakpoints.
+/// @example @include breakpoint("md") { … }
+@mixin breakpoint($name) {
+	@media (min-width: breakpoint-value($name)) {
+		@content;
+	}
+}
+
+/// Min-width media query for a custom width.
+/// @example @include manual-breakpoint(56rem) { … }
+@mixin manual-breakpoint($min-width) {
+	@if meta.type-of($min-width) != "number" or math.is-unitless($min-width) {
+		@error "manual-breakpoint(): expected a length like 56rem or 900px, got #{$min-width}.";
+	}
+
+	@media (min-width: $min-width) {
+		@content;
+	}
+}
+
+/// Flexbox in one line. Parameters left at null are not output.
+/// @example @include flex($direction: column, $gap: var(--spacing-4));
+@mixin flex(
+	$type: flex,
+	$direction: null,
+	$wrap: null,
+	$justify: null,
+	$items: null,
+	$content: null,
+	$gap: null
+) {
+	display: $type;
+	flex-direction: $direction;
+	flex-wrap: $wrap;
+	justify-content: $justify;
+	align-items: $items;
+	align-content: $content;
+	gap: $gap;
+}
+
+/// Hover styles only on devices with a real hover (no sticky hover on touch).
+@mixin hoverable {
+	@media (hover: hover) and (pointer: fine) {
+		&:hover {
+			@content;
+		}
+	}
+}
+
+@mixin focus-ring($color: var(--color-ring)) {
+	outline: tokens.$focus-ring-width solid $color;
+	outline-offset: tokens.$focus-ring-offset;
+}
+
+/// Hidden visually, still read by screen readers.
+@mixin visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}

@@ -1,0 +1,178 @@
+// Design tokens. Emits no CSS.
+// Frequently used values (spacing, radius, colors, heading sizes) are output
+// as CSS custom properties in theme/, everything else is used as SCSS variable.
+
+
+// -----------------------------------------------------------------------------
+// LAYOUT
+// -----------------------------------------------------------------------------
+
+$breakpoints: (
+	"sm":							30rem,			// 480px
+	"md":							48rem,			// 768px
+	"lg":							64rem,			// 1024px
+	"xl":							90rem,			// 1440px
+);
+
+$container-max-width:				80rem;			// 1280px
+$container-padding-x-mobile:		1rem;
+$container-padding-x-tablet:		2rem;
+$container-padding-x-desktop:		2.5rem;
+
+$grid-columns:						12;
+
+$z-header:							10;
+$z-skip-link:						20;
+
+
+// -----------------------------------------------------------------------------
+// SPACING → --spacing-*
+// -----------------------------------------------------------------------------
+
+// Tailwind scale: step × 0.25rem. --spacing-4 = 1rem, --spacing-96 = 24rem.
+$spacing-unit:						0.25rem;
+$spacing-steps:						0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 20, 24,
+									28, 32, 36, 40, 44, 48, 52, 56, 60, 64, 72, 80, 96;
+
+
+// -----------------------------------------------------------------------------
+// RADIUS → --radius-*
+// -----------------------------------------------------------------------------
+
+$radii: (
+	"xs":							0.25rem,		// 4px
+	"sm":							0.5rem,			// 8px
+	"md":							0.75rem,		// 12px
+	"lg":							1.25rem,		// 20px
+	"xl":							1.75rem,		// 28px
+	"pill":							9999px,
+);
+
+
+// -----------------------------------------------------------------------------
+// COLORS → --color-* (roles in theme/_light.scss and theme/_dark.scss)
+// -----------------------------------------------------------------------------
+
+// Raw values without meaning. Read via palette("green", 700).
+// New palette: add a map and register it in $palettes.
+
+$palette-neutral: (
+	"0":							#ffffff,
+	"50":							#fafafa,
+	"100":							#f5f5f5,
+	"200":							#e5e5e5,
+	"300":							#d4d4d4,
+	"400":							#a3a3a3,
+	"500":							#737373,
+	"600":							#525252,
+	"700":							#404040,
+	"800":							#262626,
+	"850":							#1f1f1f,
+	"900":							#171717,
+	"950":							#0a0a0a,
+);
+
+$palette-green: (
+	"50":							#f0fdf4,
+	"100":							#dcfce7,
+	"200":							#bbf7d0,
+	"300":							#86efac,
+	"400":							#4ade80,
+	"500":							#22c55e,
+	"600":							#16a34a,
+	"700":							#15803d,
+	"800":							#166534,
+	"900":							#14532d,
+	"950":							#052e16,
+);
+
+$palette-red: (
+	"50":							#fef2f2,
+	"100":							#fee2e2,
+	"200":							#fecaca,
+	"300":							#fca5a5,
+	"400":							#f87171,
+	"500":							#ef4444,
+	"600":							#dc2626,
+	"700":							#b91c1c,
+	"800":							#991b1b,
+	"900":							#7f1d1d,
+	"950":							#450a0a,
+);
+
+$palettes: (
+	"neutral":						$palette-neutral,
+	"green":						$palette-green,
+	"red":							$palette-red,
+);
+
+
+// -----------------------------------------------------------------------------
+// TYPOGRAPHY
+// -----------------------------------------------------------------------------
+
+$font-family:						"Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+$font-family-heading:				$font-family;
+$font-family-mono:					"Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+$font-weight-thin:					100;
+$font-weight-extralight:			200;
+$font-weight-light:					300;
+$font-weight-regular:				400;
+$font-weight-medium:				500;
+$font-weight-semibold:				600;
+$font-weight-bold:					700;
+$font-weight-extrabold:				800;
+$font-weight-black:					900;
+
+// Body text never below 14px.
+$font-size-small:					0.875rem;		// 14px
+$font-size-body:					1rem;			// 16px
+$font-size-lead:					1.25rem;		// 20px
+
+// Headings per breakpoint → --font-size-h1 … (theme/_root.scss)
+// mobile < md ≤ tablet < lg ≤ desktop
+$font-size-h1-mobile:				2.5rem;			// 40px
+$font-size-h1-tablet:				4rem;			// 64px
+$font-size-h1-desktop:				5rem;			// 80px
+
+$font-size-h2-mobile:				2rem;			// 32px
+$font-size-h2-tablet:				2.5rem;			// 40px
+$font-size-h2-desktop:				3rem;			// 48px
+
+$font-size-h3-mobile:				1.5rem;			// 24px
+$font-size-h3-tablet:				1.5rem;			// 24px
+$font-size-h3-desktop:				2rem;			// 32px
+
+$line-height-tighter:				1.05;
+$line-height-tight:					1.15;
+$line-height-snug:					1.4;
+$line-height-relaxed:				1.65;
+
+$tracking-tighter:					-0.035em;
+$tracking-tight:					-0.02em;
+$tracking-normal:					0em;
+$tracking-wide:						0.08em;
+
+$text-underline-offset:				0.2em;
+
+
+// -----------------------------------------------------------------------------
+// FOCUS
+// -----------------------------------------------------------------------------
+
+$focus-ring-width:					3px;
+$focus-ring-offset:					3px;
+
+
+// -----------------------------------------------------------------------------
+// MOTION
+// -----------------------------------------------------------------------------
+
+// base/_accessibility.scss turns everything off under prefers-reduced-motion.
+$duration-fast:						150ms;
+$duration-base:						300ms;
+$duration-slow:						600ms;
+
+$ease-standard:						cubic-bezier(0.2, 0, 0, 1);
+$ease-out:							cubic-bezier(0.16, 1, 0.3, 1);

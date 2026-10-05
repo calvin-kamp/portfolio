@@ -1,0 +1,62 @@
+@use "../abstracts" as *;
+
+:where(html) {
+	scrollbar-gutter: stable;
+	scroll-padding-top: var(--header-height, 0px); // set --header-height for a sticky header
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	:where(html) {
+		scroll-behavior: smooth;
+	}
+}
+
+:where(body) {
+	color: var(--color-foreground);
+	background-color: var(--color-background);
+	transition:
+		background-color $duration-base $ease-standard,
+		color $duration-base $ease-standard;
+}
+
+::selection {
+	color: var(--color-primary-foreground);
+	background-color: var(--color-primary);
+}
+
+:where(a) {
+	color: var(--color-primary);
+	text-decoration-thickness: 1px;
+	text-underline-offset: $text-underline-offset;
+	transition: color $duration-fast $ease-standard;
+
+	@include hoverable {
+		color: var(--color-primary-hover);
+		text-decoration-thickness: 2px;
+	}
+}
+
+:where(hr) {
+	border: 0;
+	border-block-start: 1px solid var(--color-border);
+}
+
+:where(abbr[title]) {
+	text-decoration: underline dotted;
+	cursor: help;
+}
+
+:where(th) {
+	text-align: start;
+	font-weight: $font-weight-semibold;
+}
+
+:where(dialog) {
+	color: var(--color-popover-foreground);
+	background-color: var(--color-popover);
+	border: 1px solid var(--color-border);
+}
+
+::backdrop {
+	background-color: rgb(0 0 0 / 0.5);
+}

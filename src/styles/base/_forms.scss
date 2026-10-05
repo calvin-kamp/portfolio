@@ -1,0 +1,32 @@
+@use "../abstracts" as *;
+
+:where(html) {
+	accent-color: var(--color-primary);
+}
+
+// Never below 16px, also prevents auto-zoom on iOS.
+:where(input, textarea, select) {
+	font-size: $font-size-body;
+}
+
+:where(textarea) {
+	resize: vertical;
+}
+
+::placeholder {
+	color: var(--color-muted-foreground);
+	opacity: 1; // Firefox lowers it by default
+}
+
+:where(:disabled) {
+	cursor: not-allowed;
+}
+
+:where([type="search"]) {
+	-webkit-appearance: textfield;
+	appearance: textfield;
+}
+
+::-webkit-search-decoration {
+	-webkit-appearance: none;
+}
