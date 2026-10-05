@@ -15,6 +15,7 @@
       "@data/*": ["./src/data/*"],
       "@utils/*": ["./src/utils/*"],
       "@views/*": ["./src/views/*"],
+      "@styles/*": ["./src/styles/*"],
       "@stores/*": ["./src/stores/*"],
       "@assets/*": ["./src/assets/*"],
       "@features/*": ["./src/features/*"],
