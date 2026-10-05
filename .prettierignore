@@ -5,3 +5,5 @@ node_modules
 package-lock.json
 public
 src/assets/fonts
+src/styles/abstracts/_tokens.scss
+src/styles/themes/
