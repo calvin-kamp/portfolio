@@ -17,23 +17,33 @@
 }
 
 /// Value of a named breakpoint from $breakpoints.
-/// @example breakpoint-value("md") → 48rem
-@function breakpoint-value($name) {
+/// @example get-breakpoint-value("md") → 48rem
+@function get-breakpoint-value($name) {
 	@if not map.has-key(tokens.$breakpoints, $name) {
-		@error "breakpoint-value(): unknown breakpoint '#{$name}'. Allowed: #{map.keys(tokens.$breakpoints)}.";
+		@error "get-breakpoint-value(): unknown breakpoint '#{$name}'. Allowed: #{map.keys(tokens.$breakpoints)}.";
 	}
 
 	@return map.get(tokens.$breakpoints, $name);
 }
 
 /// Color from $palettes. Quote the name: green and red are Sass colors otherwise.
-/// @example palette("green", 700) → #15803d
-@function palette($name, $step) {
+/// @example get-from-palette("green", 700) → #15803d
+@function get-from-palette($name, $step) {
 	$color: map.get(tokens.$palettes, $name, "#{$step}");
 
 	@if not $color {
-		@error "palette(): no color '#{$name}' / #{$step}.";
+		@error "get-from-palette(): no color '#{$name}' / #{$step}.";
 	}
 
 	@return $color;
+}
+
+/// Step from $type-scale.
+/// @example get-type-scale("2xl") → 2rem
+@function get-type-scale($step) {
+	@if not map.has-key(tokens.$type-scale, $step) {
+		@error "get-type-scale(): unknown step '#{$step}'. Allowed: #{map.keys(tokens.$type-scale)}.";
+	}
+
+	@return map.get(tokens.$type-scale, $step);
 }

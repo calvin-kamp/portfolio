@@ -4,33 +4,22 @@
 	font-family: $font-family;
 	font-size: $font-size-body;
 	font-weight: $font-weight-regular;
-	line-height: $line-height-relaxed;
+	font-optical-sizing: auto;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
-	font-optical-sizing: auto;
+	line-height: $line-height-relaxed;
 }
 
 :where(h1, h2, h3, h4, h5, h6) {
 	font-family: $font-family-heading;
-	font-weight: $font-weight-bold;
-	line-height: $line-height-tight;
-	letter-spacing: $tracking-tight;
 	text-wrap: balance;
 	hyphens: auto;
 }
 
-:where(h1) {
-	font-size: var(--font-size-h1);
-	line-height: $line-height-tighter;
-	letter-spacing: $tracking-tighter;
-}
-
-:where(h2) {
-	font-size: var(--font-size-h2);
-}
-
-:where(h3) {
-	font-size: var(--font-size-h3);
+@each $level in 1, 2, 3, 4, 5, 6 {
+	:where(h#{$level}) {
+		@include text-style("h#{$level}");
+	}
 }
 
 :where(p) {

@@ -1,6 +1,8 @@
+@use "sass:map";
+
 // Design tokens. Emits no CSS.
 // Frequently used values (spacing, radius, colors, heading sizes) are output
-// as CSS custom properties in theme/, everything else is used as SCSS variable.
+// as CSS custom properties in themes/, everything else is used as SCSS variable.
 
 
 // -----------------------------------------------------------------------------
@@ -14,10 +16,18 @@ $breakpoints: (
 	"xl":							90rem,			// 1440px
 );
 
+// Minimum size of anything clickable (WCAG 2.5.5).
+$touch-target:						2.75rem;		// 44px
+
+// Floating header capsule (touch target + 2 × 8px) + 12px offset → --header-height.
+// Anchor targets land below it (scroll-padding in base/_elements.scss).
+$header-height:						4.5rem;			// 72px
+
+// 1200px content + 2 × desktop padding (padding sits inside the max-width).
 $container-max-width:				80rem;			// 1280px
-$container-padding-x-mobile:		1rem;
-$container-padding-x-tablet:		2rem;
-$container-padding-x-desktop:		2.5rem;
+$container-padding-x-mobile:		1rem;			// 16px
+$container-padding-x-tablet:		2rem;			// 32px
+$container-padding-x-desktop:		3rem;			// 48px
 
 $grid-columns:						12;
 
@@ -50,14 +60,14 @@ $radii: (
 
 
 // -----------------------------------------------------------------------------
-// COLORS → --color-* (roles in theme/_light.scss and theme/_dark.scss)
+// COLORS → --color-* (roles in themes/_light.scss and themes/_dark.scss)
 // -----------------------------------------------------------------------------
 
-// Raw values without meaning. Read via palette("green", 700).
+// Raw values without meaning. Read via get-from-palette("green", 700).
 // New palette: add a map and register it in $palettes.
 
 $palette-neutral: (
-	"0":							#ffffff,
+	"0":							#fff,
 	"50":							#fafafa,
 	"100":							#f5f5f5,
 	"200":							#e5e5e5,
@@ -125,24 +135,8 @@ $font-weight-bold:					700;
 $font-weight-extrabold:				800;
 $font-weight-black:					900;
 
-// Body text never below 14px.
-$font-size-small:					0.875rem;		// 14px
+// Body text and form controls. Never below 16px, also prevents auto-zoom on iOS.
 $font-size-body:					1rem;			// 16px
-$font-size-lead:					1.25rem;		// 20px
-
-// Headings per breakpoint → --font-size-h1 … (theme/_root.scss)
-// mobile < md ≤ tablet < lg ≤ desktop
-$font-size-h1-mobile:				2.5rem;			// 40px
-$font-size-h1-tablet:				4rem;			// 64px
-$font-size-h1-desktop:				5rem;			// 80px
-
-$font-size-h2-mobile:				2rem;			// 32px
-$font-size-h2-tablet:				2.5rem;			// 40px
-$font-size-h2-desktop:				3rem;			// 48px
-
-$font-size-h3-mobile:				1.5rem;			// 24px
-$font-size-h3-tablet:				1.5rem;			// 24px
-$font-size-h3-desktop:				2rem;			// 32px
 
 $line-height-tighter:				1.05;
 $line-height-tight:					1.15;
@@ -151,10 +145,105 @@ $line-height-relaxed:				1.65;
 
 $tracking-tighter:					-0.035em;
 $tracking-tight:					-0.02em;
-$tracking-normal:					0em;
+$tracking-normal:					0;
 $tracking-wide:						0.08em;
 
 $text-underline-offset:				0.2em;
+
+// Type scale. Read via get-type-scale("2xl").
+$type-scale: (
+	"xs":							0.75rem,		// 12px
+	"sm":							0.875rem,		// 14px
+	"base":							1rem,			// 16px
+	"lg":							1.25rem,		// 20px
+	"xl":							1.5rem,			// 24px
+	"2xl":							2rem,			// 32px
+	"3xl":							2.5rem,			// 40px
+	"4xl":							3rem,			// 48px
+	"5xl":							4rem,			// 64px
+	"6xl":							5rem,			// 80px
+);
+
+// Shared by all headings. Single headings override single keys.
+$heading-defaults: (
+	"weight":						$font-weight-bold,
+	"line-height":					$line-height-tight,
+	"tracking":						$tracking-tight,
+);
+
+// Text styles → --font-size-<name> (base/_custom-properties.scss), applied with @include text-style("h2").
+// "size": step from $type-scale per breakpoint, mobile first. "default" applies below the first breakpoint.
+// Keys that are not set are not output.
+$text-styles: (
+	"h1": map.merge($heading-defaults, (
+		"size": (
+			"default": "3xl",
+			"md": "5xl",
+			"lg": "6xl"
+		),
+
+		"line-height":				$line-height-tighter,
+		"tracking":					$tracking-tighter,
+	)),
+
+	"h2": map.merge($heading-defaults, (
+		"size": (
+			"default": "2xl",
+			"md": "3xl",
+			"lg": "4xl"
+		),
+	)),
+
+	"h3": map.merge($heading-defaults, (
+		"size": (
+			"default": "xl",
+			"lg": "2xl"
+		),
+	)),
+
+	"h4": map.merge($heading-defaults, (
+		"size": (
+			"default": "lg",
+			"lg": "xl"
+		),
+	)),
+
+	"h5": map.merge($heading-defaults, (
+		"size": (
+			"default": "base",
+			"lg": "lg"
+		),
+	)),
+
+	"h6": map.merge($heading-defaults, (
+		"size": (
+			"default": "base"
+		),
+	)),
+
+	"lead": (
+		"size": (
+			"default": "lg"
+		),
+
+		"line-height":				$line-height-snug,
+	),
+
+	"small": (
+		"size": (
+			"default": "sm"
+		),
+	),
+
+	"navigation": (
+		"size": (
+			"default": "2xl"
+		),
+
+		"weight":					$font-weight-semibold,
+		"line-height":				$line-height-tight,
+	),
+);
 
 
 // -----------------------------------------------------------------------------
@@ -170,8 +259,8 @@ $focus-ring-offset:					3px;
 // -----------------------------------------------------------------------------
 
 // base/_accessibility.scss turns everything off under prefers-reduced-motion.
-$duration-fast:						150ms;
-$duration-base:						300ms;
+$duration-fast:						200ms;
+$duration-base:						400ms;
 $duration-slow:						600ms;
 
 $ease-standard:						cubic-bezier(0.2, 0, 0, 1);
