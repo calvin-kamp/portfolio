@@ -8,6 +8,7 @@
 
     // Path mapping for cleaner imports.
     "paths": {
+      "@/*": ["./src/*"],
       "@api/*": ["./src/api/*"],
       "@lib/*": ["./src/lib/*"],
       "@data/*": ["./src/data/*"],

@@ -1,9 +1,14 @@
 <script setup lang="ts">
-import { BaseButton, BaseIcon } from '@components/ui'
-import { useColorTheme } from '@composables/color-theme'
 import { MoonIcon, SunIcon } from '@lucide/vue'
+import { useI18n } from 'vue-i18n'
+
+import { BaseButton, BaseIcon } from '@components/ui'
+
+import { useColorTheme } from '@composables/color-theme'
 
 const { theme, changeTheme } = useColorTheme()
+
+const { t } = useI18n()
 </script>
 
 <template>
@@ -11,7 +16,7 @@ const { theme, changeTheme } = useColorTheme()
 		variant="ghost"
 		size="icon"
 		:aria-pressed="theme === 'dark'"
-		aria-label="Dark theme"
+		:aria-label="t('layout.header.themeToggle')"
 		@click="changeTheme()"
 	>
 		<BaseIcon
@@ -20,5 +25,3 @@ const { theme, changeTheme } = useColorTheme()
 		/>
 	</BaseButton>
 </template>
-
-<style lang="scss" scoped></style>
