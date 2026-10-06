@@ -14,8 +14,8 @@
 }
 
 ::placeholder {
-	color: var(--color-muted-foreground);
 	opacity: 1; // Firefox lowers it by default
+	color: var(--color-muted-foreground);
 }
 
 :where(:disabled) {
