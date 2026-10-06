@@ -33,14 +33,15 @@ const props = withDefaults(defineProps<Props>(), {
 </template>
 
 <style lang="scss" scoped>
+@use "@styles/abstracts" as *;
+
 .link {
 	color: inherit;
 	text-decoration: underline;
-	text-underline-offset: 0.15em;
+	text-underline-offset: $text-underline-offset;
 
 	&:focus-visible {
-		outline: 3px solid currentColor;
-		outline-offset: 2px;
+		@include focus-ring(currentcolor);
 	}
 }
 </style>
