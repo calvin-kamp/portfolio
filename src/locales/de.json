@@ -1,0 +1,27 @@
+{
+  "layout": {
+    "skipToContent": "",
+
+    "header": {
+      "languageSwitch": {
+        "legend": "Sprache",
+        "labels": {
+          "de": "Deutsch",
+          "en": "Englisch"
+        }
+      },
+
+      "themeToggle": "Zu dunklem Farbschema wechseln",
+      "navToggle": "Navigation Öffnen",
+
+      "navigation": {
+        "label": "Hauptnavigation",
+        "home": "Start",
+        "about": "Über mich",
+        "projects": "Projekte",
+        "skills": "Stack",
+        "contact": "Kontakt"
+      }
+    }
+  }
+}
