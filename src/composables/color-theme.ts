@@ -33,7 +33,7 @@ export function useColorTheme() {
 	/** Sets the theme, updates the `dark` class on `<html>` and saves it to localStorage. */
 	function applyTheme(next: Theme): void {
 		theme.value = next
-		document.documentElement.classList.toggle('dark', next === 'dark')
+		document.documentElement.setAttribute('data-theme', next)
 		localStorage.setItem(KEY, next)
 	}
 
