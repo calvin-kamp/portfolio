@@ -55,16 +55,16 @@
     "vue-tsc": "^3.3.11"
   },
   "browserslist": [
-    "chrome >= 88",
-    "edge >= 88",
-    "firefox >= 85",
-    "safari >= 15.4",
-    "ios_saf >= 15.4",
-    "samsung >= 15",
-    "opera >= 75",
-    "and_chr >= 88",
-    "and_ff >= 85",
-    "op_mob >= 64"
+    "chrome >= 107",
+    "edge >= 107",
+    "firefox >= 104",
+    "safari >= 16",
+    "ios_saf >= 16",
+    "samsung >= 21",
+    "opera >= 93",
+    "and_chr >= 107",
+    "and_ff >= 104",
+    "op_mob >= 73"
   ],
   "engines": {
     "node": "^22.18.0 || >=24.12.0"
