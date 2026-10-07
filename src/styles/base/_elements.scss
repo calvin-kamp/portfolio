@@ -24,7 +24,8 @@
 	color: var(--color-primary-foreground);
 }
 
-:where(a) {
+// Links without a class, e.g. from Markdown or a CMS. BaseLink (.link) brings its own styles.
+:where(:any-link:not(.link)) {
 	color: var(--color-primary);
 	text-decoration-thickness: 1px;
 	text-underline-offset: $text-underline-offset;

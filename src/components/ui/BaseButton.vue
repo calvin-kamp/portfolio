@@ -33,6 +33,7 @@ const modifierClasses = computed<string[]>(() => {
 <template>
 	<BaseLink
 		v-if="props.href || props.routeName"
+		variant="no-decoration"
 		:href="props.href"
 		:route-name="props.routeName"
 		class="button"
@@ -67,7 +68,6 @@ const modifierClasses = computed<string[]>(() => {
 
 	max-width: 100%;
 	min-height: $touch-target;
-	padding-block: var(--spacing-2);
 	padding-inline: var(--padding-x);
 	background-color: var(--background-color);
 	border: 1px solid var(--border-color);
