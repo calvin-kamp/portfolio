@@ -21,7 +21,7 @@ $touch-target:						2.75rem;		// 44px
 
 // Floating header capsule (touch target + 2 × 8px) + 12px offset → --header-height.
 // Anchor targets land below it (scroll-padding in base/_elements.scss).
-$header-height:						4.5rem;			// 72px
+$header-height:						3.75rem;		// 60px
 
 // 1200px content + 2 × desktop padding (padding sits inside the max-width).
 $container-max-width:				80rem;			// 1280px

@@ -8,20 +8,21 @@ import TheNavigation from './TheNavigation.vue'
 import TheThemeToggle from './TheThemeToggle.vue'
 import { BaseButton, BaseIcon } from '@components/ui'
 
-const openNavigation = ref<boolean>(false)
+const showNavigation = ref<boolean>(false)
 
 const { t } = useI18n()
 
 function toggleNavigation(): void {
-	openNavigation.value = !openNavigation.value
+	showNavigation.value = !showNavigation.value
+}
+
+function closeNavigation(): void {
+	showNavigation.value = false
 }
 </script>
 
 <template>
-	<header
-		class="header"
-		:class="{ 'header--navigation-open': openNavigation }"
-	>
+	<header class="header">
 		<div class="header__wrapper">
 			<TheLanguageSwitch />
 
@@ -31,20 +32,23 @@ function toggleNavigation(): void {
 				<BaseButton
 					variant="ghost"
 					size="icon"
-					:aria-pressed="openNavigation"
+					:aria-expanded="showNavigation"
 					:aria-label="t('layout.header.navToggle')"
 					aria-controls="navigation"
 					@click="toggleNavigation()"
 				>
 					<BaseIcon
-						:icon="openNavigation ? XIcon : MenuIcon"
+						:icon="showNavigation ? XIcon : MenuIcon"
 						:size="20"
 					/>
 				</BaseButton>
 			</div>
 		</div>
 
-		<TheNavigation v-show="openNavigation" />
+		<TheNavigation
+			:open="showNavigation"
+			@navigate="closeNavigation()"
+		/>
 	</header>
 </template>
 
@@ -53,21 +57,39 @@ function toggleNavigation(): void {
 
 .header {
 	position: fixed;
-	inset-inline: 50%;
+	inset-inline: 0;
 	top: var(--spacing-3);
-	transform: translateX(-50%);
-	width: 280px;
-	height: var(--header-height);
+	z-index: $z-header;
+	pointer-events: none;
 
 	&__wrapper {
 		@include flex($justify: space-between, $items: center, $gap: var(--spacing-3));
 
-		padding: var(--spacing-2);
+		position: relative;
+		z-index: 1;
+		width: get-rem(280px);
+		max-width: 100%;
+		min-height: var(--header-height);
+		padding: var(--spacing-1) var(--spacing-2);
+		margin-inline: auto;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-pill);
+		box-shadow: var(--shadow-md);
+		pointer-events: auto;
+
+		&::before {
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			background-color: var(--color-card);
+			border-radius: inherit;
+			opacity: 0.8;
+			content: "";
+		}
 	}
 
-	&__language-switch,
 	&__controls {
-		@include flex($gap: var(--spacing-2));
+		@include flex($items: center, $gap: var(--spacing-2));
 	}
 }
 </style>

@@ -7,22 +7,22 @@ export interface NavItem {
 export const mainNavigation: NavItem[] = [
 	{
 		i18nKey: 'home',
-		routeName: 'landing',
+		hash: '#body',
 	},
 	{
 		i18nKey: 'about',
-		hash: 'about-me',
+		hash: '#about-me',
 	},
 	{
 		i18nKey: 'skills',
-		hash: 'skills',
+		hash: '#skills',
 	},
 	{
 		i18nKey: 'projects',
-		hash: 'projects',
+		hash: '#projects',
 	},
 	{
 		i18nKey: 'contact',
-		hash: 'contact',
+		hash: '#contact',
 	},
 ]
