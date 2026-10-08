@@ -26,3 +26,14 @@ export const mainNavigation: NavItem[] = [
 		hash: '#contact',
 	},
 ]
+
+export const footerLegalNavigation: NavItem[] = [
+	{
+		i18nKey: 'imprint',
+		routeName: 'legal-notice',
+	},
+	{
+		i18nKey: 'privacy-policy',
+		routeName: 'legal-privacy',
+	},
+]
