@@ -1,11 +1,15 @@
 <script setup lang="ts">
 import { RouterView } from 'vue-router'
 
-import TheHeader from '@components/layout/TheHeader.vue'
+import { TheHeader, TheFooter } from './components/layout'
 </script>
 
 <template>
 	<TheHeader />
 
-	<RouterView />
+	<main id="main">
+		<RouterView />
+	</main>
+
+	<TheFooter />
 </template>
