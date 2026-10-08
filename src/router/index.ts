@@ -10,6 +10,16 @@ const router = createRouter({
 			name: 'home',
 			component: HomeView,
 		},
+		{
+			path: '/impressum',
+			name: 'legal-notice',
+			component: () => import('@views/LegalNoticeView.vue'),
+		},
+		{
+			path: '/datenschutz',
+			name: 'legal-privacy',
+			component: () => import('@views/PrivacyPolicyView.vue'),
+		},
 	],
 	scrollBehavior(to, from, savedPosition) {
 		if (to.hash) {

@@ -22,6 +22,14 @@
         "skills": "Stack",
         "contact": "Kontakt"
       }
+    },
+
+    "footer": {
+      "legalNavigation": {
+        "label": "Rechtliches",
+        "imprint": "Impressum",
+        "privacyPolicy": "Datenschutzerklärung"
+      }
     }
   }
 }
