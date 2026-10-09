@@ -2,15 +2,10 @@
 interface Props {
 	eyebrow?: string
 	title: string
-	headingLevel?: 'h1' | 'h2'
 	description?: string
 }
 
-const props = withDefaults(defineProps<Props>(), {
-	eyebrow: undefined,
-	headingLevel: 'h2',
-	description: undefined,
-})
+const props = defineProps<Props>()
 </script>
 
 <template>
@@ -24,12 +19,9 @@ const props = withDefaults(defineProps<Props>(), {
 					{{ props.eyebrow }}
 				</strong>
 
-				<component
-					:is="headingLevel"
-					class="section__title"
-				>
+				<h2 class="section__title">
 					{{ props.title }}
-				</component>
+				</h2>
 
 				<p
 					v-if="props.description"
