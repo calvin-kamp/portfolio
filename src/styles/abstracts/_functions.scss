@@ -1,0 +1,49 @@
+@use "sass:map";
+@use "sass:math";
+@use "./tokens";
+
+/// Converts px to rem. rem values are returned unchanged.
+/// @example get-rem(44px) → 2.75rem
+@function get-rem($value) {
+	@if math.unit($value) == "rem" {
+		@return $value;
+	}
+
+	@if math.unit($value) != "px" {
+		@error "get-rem(): expected px or rem, got #{$value}.";
+	}
+
+	@return math.div($value, 16px) * 1rem;
+}
+
+/// Value of a named breakpoint from $breakpoints.
+/// @example get-breakpoint-value("md") → 48rem
+@function get-breakpoint-value($name) {
+	@if not map.has-key(tokens.$breakpoints, $name) {
+		@error "get-breakpoint-value(): unknown breakpoint '#{$name}'. Allowed: #{map.keys(tokens.$breakpoints)}.";
+	}
+
+	@return map.get(tokens.$breakpoints, $name);
+}
+
+/// Color from $palettes. Quote the name: green and red are Sass colors otherwise.
+/// @example get-from-palette("green", 700) → #15803d
+@function get-from-palette($name, $step) {
+	$color: map.get(tokens.$palettes, $name, "#{$step}");
+
+	@if not $color {
+		@error "get-from-palette(): no color '#{$name}' / #{$step}.";
+	}
+
+	@return $color;
+}
+
+/// Step from $type-scale.
+/// @example get-type-scale("2xl") → 2rem
+@function get-type-scale($step) {
+	@if not map.has-key(tokens.$type-scale, $step) {
+		@error "get-type-scale(): unknown step '#{$step}'. Allowed: #{map.keys(tokens.$type-scale)}.";
+	}
+
+	@return map.get(tokens.$type-scale, $step);
+}

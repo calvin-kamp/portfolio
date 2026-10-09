@@ -1,0 +1,40 @@
+@use "../abstracts" as *;
+
+// Light color scheme (default). Role names follow shadcn/ui.
+
+:root {
+	--color-background: 			#{get-from-palette("neutral", 0)};
+	--color-foreground: 			#{get-from-palette("neutral", 950)};
+
+	--color-card: 					#{get-from-palette("neutral", 0)};
+	--color-card-foreground: 		#{get-from-palette("neutral", 950)};
+
+	--color-surface:				#{get-from-palette("neutral", 300)};
+
+	--color-popover: 				#{get-from-palette("neutral", 0)};
+	--color-popover-foreground: 	#{get-from-palette("neutral", 950)};
+
+	--color-primary: 				#{get-from-palette("green", 700)};
+	--color-primary-hover: 			#{get-from-palette("green", 800)};
+	--color-primary-foreground: 	#{get-from-palette("neutral", 0)};
+
+	--color-secondary: 				#{get-from-palette("neutral", 100)};
+	--color-secondary-foreground: 	#{get-from-palette("neutral", 900)};
+
+	--color-muted: 					#{get-from-palette("neutral", 100)};
+	--color-muted-foreground: 		#{get-from-palette("neutral", 600)};
+
+	--color-accent: 				#{get-from-palette("neutral", 100)};
+	--color-accent-foreground: 		#{get-from-palette("neutral", 900)};
+
+	--color-destructive: 			#{get-from-palette("red", 700)};
+
+	--color-border: 				#{get-from-palette("neutral", 300)};
+	--color-input: 					#{get-from-palette("neutral", 500)};
+	--color-ring: 					#{get-from-palette("green", 700)};
+
+	--shadow-sm: 					0 1px 2px rgb(0 0 0 / 0.05);
+	--shadow-md: 					0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px -16px rgb(0 0 0 / 0.16);
+
+	color-scheme: light;
+}

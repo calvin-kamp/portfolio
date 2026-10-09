@@ -1,0 +1,88 @@
+@use "sass:math";
+@use "sass:meta";
+@use "sass:map";
+@use "./functions" as *;
+@use "./tokens";
+
+/// Min-width media query for a breakpoint from $breakpoints.
+/// @example @include breakpoint("md") { … }
+@mixin breakpoint($name) {
+	@media (min-width: get-breakpoint-value($name)) {
+		@content;
+	}
+}
+
+/// Min-width media query for a custom width.
+/// @example @include manual-breakpoint(56rem) { … }
+@mixin manual-breakpoint($min-width) {
+	@if meta.type-of($min-width) != "number" or math.is-unitless($min-width) {
+		@error "manual-breakpoint(): expected a length like 56rem or 900px, got #{$min-width}.";
+	}
+
+	@media (min-width: $min-width) {
+		@content;
+	}
+}
+
+/// Flexbox in one line. Parameters left at null are not output.
+/// @example @include flex($direction: column, $gap: var(--spacing-4));
+@mixin flex(
+	$type: flex,
+	$direction: null,
+	$wrap: null,
+	$justify: null,
+	$items: null,
+	$content: null,
+	$gap: null
+) {
+	display: $type;
+	flex-direction: $direction;
+	flex-wrap: $wrap;
+	justify-content: $justify;
+	align-items: $items;
+	align-content: $content;
+	gap: $gap;
+}
+
+/// Typography of a text style from $text-styles. Keys that are not set are not output.
+/// The size comes from --font-size-<name> and switches per breakpoint.
+/// @example @include text-style("h2");
+@mixin text-style($name) {
+	@if not map.has-key(tokens.$text-styles, $name) {
+		@error "text-style(): unknown text style '#{$name}'. Allowed: #{map.keys(tokens.$text-styles)}.";
+	}
+
+	$style: map.get(tokens.$text-styles, $name);
+
+	font-size: var(--font-size-#{$name});
+	font-weight: map.get($style, "weight");
+	line-height: map.get($style, "line-height");
+	letter-spacing: map.get($style, "tracking");
+}
+
+/// Hover styles only on devices with a real hover (no sticky hover on touch).
+@mixin hoverable {
+	@media (hover: hover) and (pointer: fine) {
+		&:hover {
+			@content;
+		}
+	}
+}
+
+@mixin focus-ring($color: var(--color-ring)) {
+	outline: tokens.$focus-ring-width solid $color;
+	outline-offset: tokens.$focus-ring-offset;
+}
+
+/// Hidden visually, still read by screen readers.
+@mixin sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	border: 0;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}

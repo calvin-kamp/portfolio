@@ -8,10 +8,13 @@
 
     // Path mapping for cleaner imports.
     "paths": {
+      "@/*": ["./src/*"],
       "@api/*": ["./src/api/*"],
       "@lib/*": ["./src/lib/*"],
       "@data/*": ["./src/data/*"],
+      "@utils/*": ["./src/utils/*"],
       "@views/*": ["./src/views/*"],
+      "@styles/*": ["./src/styles/*"],
       "@stores/*": ["./src/stores/*"],
       "@assets/*": ["./src/assets/*"],
       "@features/*": ["./src/features/*"],

@@ -1,0 +1,51 @@
+@use "../abstracts" as *;
+
+// Dark color scheme. Applies with data-theme="dark" on <html>,
+// or by system setting as long as no data-theme is set.
+
+@mixin _dark-colors {
+	--color-background: 			#{get-from-palette("neutral", 900)};
+	--color-foreground: 			#{get-from-palette("neutral", 50)};
+
+	--color-card: 					#{get-from-palette("neutral", 800)};
+	--color-card-foreground: 		#{get-from-palette("neutral", 50)};
+
+	--color-surface:				#{get-from-palette("neutral", 600)};
+
+	--color-popover: 				#{get-from-palette("neutral", 800)};
+	--color-popover-foreground: 	#{get-from-palette("neutral", 50)};
+
+	--color-primary: 				#{get-from-palette("green", 400)};
+	--color-primary-hover: 			#{get-from-palette("green", 300)};
+	--color-primary-foreground: 	#{get-from-palette("neutral", 950)};
+
+	--color-secondary: 				#{get-from-palette("neutral", 800)};
+	--color-secondary-foreground: 	#{get-from-palette("neutral", 50)};
+
+	--color-muted: 					#{get-from-palette("neutral", 800)};
+	--color-muted-foreground: 		#{get-from-palette("neutral", 400)};
+
+	--color-accent: 				#{get-from-palette("neutral", 800)};
+	--color-accent-foreground: 		#{get-from-palette("neutral", 50)};
+
+	--color-destructive: 			#{get-from-palette("red", 400)};
+
+	--color-border: 				#{get-from-palette("neutral", 600)};
+	--color-input: 					#{get-from-palette("neutral", 500)};
+	--color-ring: 					#{get-from-palette("green", 400)};
+
+	--shadow-sm: 					0 1px 2px rgb(0 0 0 / 0.4);
+	--shadow-md: 					0 1px 2px rgb(0 0 0 / 0.4), 0 16px 40px -20px rgb(0 0 0 / 0.7);
+
+	color-scheme: dark;
+}
+
+:root[data-theme="dark"] {
+	@include _dark-colors;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme]) {
+		@include _dark-colors;
+	}
+}

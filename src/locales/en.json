@@ -1,0 +1,35 @@
+{
+  "layout": {
+    "skipToContent": "",
+
+    "header": {
+      "languageSwitch": {
+        "legend": "Language",
+        "labels": {
+          "de": "German",
+          "en": "English"
+        }
+      },
+
+      "themeToggle": "Change to dark color theme",
+      "navToggle": "Navigation",
+
+      "navigation": {
+        "label": "Mainnavigation",
+        "home": "Home",
+        "about": "About me",
+        "projects": "Projects",
+        "skills": "Stack",
+        "contact": "Contact"
+      }
+    },
+
+    "footer": {
+      "legalNavigation": {
+        "label": "Legal",
+        "imprint": "Imprint",
+        "privacyPolicy": "Privacy Policy"
+      }
+    }
+  }
+}

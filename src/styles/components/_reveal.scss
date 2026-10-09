@@ -1,0 +1,15 @@
+@use "../abstracts" as *;
+
+// Fade in on scroll. Add .is-revealed via IntersectionObserver.
+.reveal {
+	transform: translateY(var(--spacing-4));
+	opacity: 0;
+	transition:
+		opacity $duration-slow $ease-out,
+		transform $duration-slow $ease-out;
+
+	&.is-revealed {
+		transform: none;
+		opacity: 1;
+	}
+}

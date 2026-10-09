@@ -1,0 +1,32 @@
+@use "../abstracts" as *;
+
+:focus-visible {
+	@include focus-ring;
+}
+
+:focus:not(:focus-visible) {
+	outline: none;
+}
+
+// No outline on elements focused by script, e.g. <main> after navigation
+[tabindex="-1"]:focus {
+	outline: none;
+}
+
+.sr-only {
+	@include sr-only;
+}
+
+// The only place where motion is turned off.
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+		transition-delay: 0ms !important;
+		animation-duration: 0.01ms !important;
+		animation-delay: 0ms !important;
+		animation-iteration-count: 1 !important;
+		scroll-behavior: auto !important;
+	}
+}

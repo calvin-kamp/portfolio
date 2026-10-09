@@ -1,0 +1,79 @@
+<script setup lang="ts">
+import type { HTMLAttributes } from 'vue'
+
+import { computed } from 'vue'
+import { RouterLink } from 'vue-router'
+
+import { buildModifierClasses } from '@/utils/modifier-classes'
+
+interface Props {
+	variant?: 'underlined' | 'no-decoration'
+	class?: HTMLAttributes['class']
+	href?: string
+	routeName?: string
+	hash?: string
+}
+
+const props = withDefaults(defineProps<Props>(), {
+	variant: 'underlined',
+	class: undefined,
+	href: undefined,
+	routeName: undefined,
+	hash: undefined,
+})
+
+const modifierClasses = computed<string[]>(() => {
+	return buildModifierClasses('link', [props.variant])
+})
+
+const isExternal = computed<boolean>(() => props.href?.startsWith('http') ?? false)
+</script>
+
+<template>
+	<RouterLink
+		v-if="props.routeName"
+		:to="{ name: props.routeName, hash: props.hash }"
+		class="link"
+		:class="[modifierClasses, props.class]"
+	>
+		<slot />
+	</RouterLink>
+
+	<a
+		v-else
+		:href="props.href"
+		class="link"
+		:class="[modifierClasses, props.class]"
+		:target="isExternal ? '_blank' : undefined"
+		:rel="isExternal ? 'noopener noreferrer' : undefined"
+	>
+		<slot />
+	</a>
+</template>
+
+<style lang="scss" scoped>
+@use "@styles/abstracts" as *;
+
+.link {
+	@include flex($type: inline-flex, $items: center, $gap: var(--spacing-2));
+
+	min-height: $touch-target;
+	color: inherit;
+	text-decoration: none;
+
+	&:focus-visible {
+		@include focus-ring(currentcolor);
+	}
+
+	&--underlined {
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: $text-underline-offset;
+
+		@include hoverable {
+			color: var(--color-primary-hover);
+			text-decoration-thickness: 2px;
+		}
+	}
+}
+</style>

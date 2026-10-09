@@ -1,0 +1,42 @@
+@use "sass:map";
+@use "../abstracts" as *;
+
+// Spacing and radius scale, text style sizes, plus values that change per breakpoint.
+:root {
+	@each $step in $spacing-steps {
+		--spacing-#{$step}: #{$step * $spacing-unit};
+	}
+
+	@each $name, $value in $radii {
+		--radius-#{$name}: #{$value};
+	}
+
+	@each $name, $style in $text-styles {
+		--font-size-#{$name}: #{get-type-scale(map.get($style, "size", "default"))};
+	}
+
+	--header-height: #{$header-height};
+
+	--container-padding-x: #{$container-padding-x-mobile};
+
+	// Text style sizes per breakpoint. Breakpoints without changes produce no output.
+	@each $breakpoint in map.keys($breakpoints) {
+		@include breakpoint($breakpoint) {
+			@each $name, $style in $text-styles {
+				$step: map.get($style, "size", $breakpoint);
+
+				@if $step {
+					--font-size-#{$name}: #{get-type-scale($step)};
+				}
+			}
+		}
+	}
+
+	@include breakpoint("md") {
+		--container-padding-x: #{$container-padding-x-tablet};
+	}
+
+	@include breakpoint("lg") {
+		--container-padding-x: #{$container-padding-x-desktop};
+	}
+}
