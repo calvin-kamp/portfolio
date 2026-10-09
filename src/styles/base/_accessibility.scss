@@ -13,8 +13,8 @@
 	outline: none;
 }
 
-.visually-hidden {
-	@include visually-hidden;
+.sr-only {
+	@include sr-only;
 }
 
 // The only place where motion is turned off.

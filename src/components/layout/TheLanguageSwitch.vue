@@ -22,7 +22,7 @@ function onChange(localeCode: AppLocale): void {
 		class="language-switch"
 		:style="{ '--active-index': activeIndex }"
 	>
-		<legend class="visually-hidden">{{ t('layout.header.languageSwitch.legend') }}</legend>
+		<legend class="sr-only">{{ t('layout.header.languageSwitch.legend') }}</legend>
 
 		<label
 			v-for="localeCode in SUPPORTED_LOCALES"
@@ -33,7 +33,7 @@ function onChange(localeCode: AppLocale): void {
 			<input
 				:id="`language-${localeCode}`"
 				type="radio"
-				class="language-switch__input visually-hidden"
+				class="language-switch__input sr-only"
 				name="language"
 				:value="localeCode"
 				:checked="localeCode === locale"
@@ -41,7 +41,7 @@ function onChange(localeCode: AppLocale): void {
 			/>
 			<span class="language-switch__text">
 				{{ localeCode }}
-				<span class="visually-hidden">{{
+				<span class="sr-only">{{
 					t(`layout.header.languageSwitch.labels.${localeCode}`)
 				}}</span>
 			</span>

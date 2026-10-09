@@ -75,7 +75,7 @@
 }
 
 /// Hidden visually, still read by screen readers.
-@mixin visually-hidden {
+@mixin sr-only {
 	position: absolute;
 	width: 1px;
 	height: 1px;
