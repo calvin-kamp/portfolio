@@ -53,7 +53,6 @@ const currentYear: number = new Date().getFullYear()
 						<BaseLink
 							:route-name="navItem.routeName"
 							class="footer__link"
-							variant="standalone"
 						>
 							{{ t(`layout.footer.legalNavigation.${navItem.i18nKey}`) }}
 						</BaseLink>
@@ -62,9 +61,7 @@ const currentYear: number = new Date().getFullYear()
 			</nav>
 
 			<!-- eslint-disable vue/no-bare-strings-in-template -->
-			<p class="footer__copyright">
-				&copy; {{ currentYear }} Calvin Kamp
-			</p>
+			<p class="footer__copyright">&copy; {{ currentYear }} Calvin Kamp</p>
 			<!-- eslint-enable vue/no-bare-strings-in-template -->
 		</div>
 	</footer>
