@@ -1,24 +1,21 @@
 <script setup lang="ts">
 interface Props {
-	width?: number
-	height?: number
 	size?: number
 }
 
 const props = withDefaults(defineProps<Props>(), {
-	width: 26,
-	height: 26,
-	size: undefined,
+	size: 24,
 })
 </script>
 
 <template>
 	<svg
+		xmlns="http://www.w3.org/2000/svg"
 		viewBox="0 0 128 128"
-		:width="props.size ?? props.width"
-		:height="props.size ?? props.height"
+		:width="props.size"
+		:height="props.size"
 	>
-		<g fill="#181616">
+		<g fill="currentColor">
 			<path
 				fill-rule="evenodd"
 				clip-rule="evenodd"
