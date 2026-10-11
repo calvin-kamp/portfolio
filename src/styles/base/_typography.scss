@@ -30,3 +30,7 @@
 :where(code, kbd, samp, pre) {
 	font-family: $font-family-mono;
 }
+
+:where(small) {
+	@include text-style("small");
+}

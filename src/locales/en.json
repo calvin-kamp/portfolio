@@ -31,5 +31,19 @@
         "privacyPolicy": "Privacy Policy"
       }
     }
+  },
+
+  "pages": {
+    "landing": {
+      "hero": {
+        "status": "Open to junior developer roles",
+        "title": "From CMS frontend to my own API.",
+        "text": "I'm Calvin Kamp, a frontend developer from Hagen, Germany. Three years at an agency, now Vue 3 and Angular — plus the Django backend behind them when a project needs one.",
+        "actions": {
+          "projects": "See projects",
+          "downloadCV": "Download CV"
+        }
+      }
+    }
   }
 }

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 
-import { BaseButton, BaseLink } from '@components/ui'
+import { BaseButton, BaseIcon, BaseLink } from '@components/ui'
 
 import { footerLegalNavigation, footerSocialLinks } from '@data/navigation'
 
@@ -27,8 +27,8 @@ const currentYear: number = new Date().getFullYear()
 						variant="outline"
 						size="icon"
 					>
-						<component
-							:is="socialLink.icon"
+						<BaseIcon
+							:icon="socialLink.icon"
 							:size="20"
 						/>
 
