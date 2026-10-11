@@ -31,5 +31,19 @@
         "privacyPolicy": "Datenschutzerklärung"
       }
     }
+  },
+
+  "pages": {
+    "landing": {
+      "hero": {
+        "status": "Offen für Junior Entwicklerstellen",
+        "title": "Von CMS-Frontends zur API.",
+        "text": "Ich bin Calvin Kamp, Frontend-Entwickler aus Hagen. Drei Jahre Agentur, heute Vue 3 und Angular — und das Django-Backend dahinter, wenn ein Projekt eins braucht.",
+        "actions": {
+          "projects": "Projekte ansehen",
+          "downloadCV": "Lebenslauf herunterladen"
+        }
+      }
+    }
   }
 }
