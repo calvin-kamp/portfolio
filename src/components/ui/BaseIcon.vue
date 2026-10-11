@@ -1,9 +1,9 @@
 <script lang="ts" setup>
 import type { LucideIcon } from '@lucide/vue'
-import type { HTMLAttributes } from 'vue'
+import type { Component, HTMLAttributes } from 'vue'
 
 interface Props {
-	icon: LucideIcon
+	icon: Component | LucideIcon
 	size?: number
 	class?: HTMLAttributes['class']
 }
