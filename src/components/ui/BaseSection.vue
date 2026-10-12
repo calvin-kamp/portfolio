@@ -1,25 +1,27 @@
 <script setup lang="ts">
+import { useId } from 'vue'
+
 interface Props {
-	eyebrow?: string
 	title: string
 	description?: string
 }
 
 const props = defineProps<Props>()
+
+const titleId = useId()
 </script>
 
 <template>
-	<section class="section">
-		<div class="container">
-			<header class="section__header">
-				<strong
-					v-if="props.eyebrow"
-					class="section__eyebrow"
+	<section
+		class="section"
+		:aria-labelledby="titleId"
+	>
+		<div class="section__wrapper container">
+			<hgroup class="section__header">
+				<h2
+					:id="titleId"
+					class="section__title"
 				>
-					{{ props.eyebrow }}
-				</strong>
-
-				<h2 class="section__title">
 					{{ props.title }}
 				</h2>
 
@@ -29,7 +31,7 @@ const props = defineProps<Props>()
 				>
 					{{ props.description }}
 				</p>
-			</header>
+			</hgroup>
 
 			<div class="section__content">
 				<slot />
@@ -39,26 +41,22 @@ const props = defineProps<Props>()
 </template>
 
 <style lang="scss" scoped>
+@use "@styles/abstracts" as *;
+
 .section {
 	padding-block: var(--spacing-24);
 
 	&__header {
-	}
+		@include flex($direction: column, $gap: var(--spacing-3));
 
-	&__eyebrow {
-		font-size: var(--font-size-lg);
-		font-weight: $font-weight-medium;
-		line-height: $line-height-snug;
-		color: var(--color-primary);
+		margin-block-end: var(--spacing-5);
 	}
 
 	&__title {
+		color: var(--color-primary);
 	}
 
 	&__description {
-	}
-
-	&__content {
 	}
 }
 </style>
