@@ -31,9 +31,16 @@ body {
 }
 
 // Media as block, never wider than the container
-:where(img, picture, video, canvas, svg) {
+:where(img, picture, video, canvas, svg, iframe) {
 	display: block;
 	max-width: 100%;
+}
+
+// Images and videos fill their container, components cap them with max-width.
+// height: auto keeps the aspect ratio from the width/height attributes.
+:where(img, video) {
+	width: 100%;
+	height: auto;
 }
 
 // Form controls inherit typography

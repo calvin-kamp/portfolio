@@ -1,0 +1,38 @@
+@use "../abstracts" as *;
+
+// Columns only. Max width and side padding come from .container.
+// Standalone: class="container grid". Inside an existing container: class="grid".
+.grid {
+	display: grid;
+	grid-template-columns: repeat(#{$grid-columns}, minmax(0, 1fr));
+	gap: $grid-gap;
+
+	> :where([class^="g-col-"], [class*=" g-col-"]) {
+		grid-column: var(--column-start, auto) / span var(--column-span, #{$grid-columns});
+		min-width: 0;
+	}
+
+	@for $i from 1 through $grid-columns {
+		.g-col-#{$i} {
+			--column-span: #{$i};
+		}
+
+		.g-col-start-#{$i} {
+			--column-start: #{$i};
+		}
+	}
+
+	@each $breakpoint in $grid-breakpoints {
+		@include breakpoint($breakpoint) {
+			@for $i from 1 through $grid-columns {
+				.g-col-#{$breakpoint}-#{$i} {
+					--column-span: #{$i};
+				}
+
+				.g-col-#{$breakpoint}-start-#{$i} {
+					--column-start: #{$i};
+				}
+			}
+		}
+	}
+}
