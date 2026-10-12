@@ -19,7 +19,6 @@ $breakpoints: (
 // Minimum size of anything clickable (WCAG 2.5.5).
 $touch-target:						2.75rem;		// 44px
 
-// Floating header capsule (touch target + 2 × 8px) + 12px offset → --header-height.
 // Anchor targets land below it (scroll-padding in base/_elements.scss).
 $header-height:						3.75rem;		// 60px
 
@@ -30,6 +29,10 @@ $container-padding-x-tablet:		2rem;			// 32px
 $container-padding-x-desktop:		3rem;			// 48px
 
 $grid-columns:						12;
+$grid-gap:							1.5rem;			// 24px
+
+// Breakpoints from $breakpoints that get responsive grid classes (g-col-md-6, …).
+$grid-breakpoints:					"md", "lg";
 
 $z-header:							10;
 $z-skip-link:						20;
