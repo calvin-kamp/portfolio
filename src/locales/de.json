@@ -43,6 +43,42 @@
           "projects": "Projekte ansehen",
           "downloadCV": "Lebenslauf herunterladen"
         }
+      },
+
+      "about": {
+        "title": "Über mich",
+        "paragraphs": {
+          "lead": "Drei Jahre habe ich in einer Düsseldorfer Agentur Headless-CMS-Frontends gebaut, zuletzt mit Astro, Storyblok und Prismic. Im letzten Jahr kam Barrierefreiheit dazu: Live-Projekte prüfen und nachbessern. Das prägt bis heute, wie ich Interfaces baue.",
+          "fullstack": "Mir fehlte die Tiefe hinter dem Markup. Deshalb habe ich mich zum Fullstack-Entwickler weitergebildet und baue meine Projekte jetzt von der Datenbank bis zum Interface. Ich suche ein Team, das mehr kann als ich — und es mir auch sagt."
+        },
+        "portraitAlt": "Calvin Kamp",
+        "factsLabel": "Steckbrief",
+        "facts": {
+          "location": {
+            "label": "Ort",
+            "value": "Hagen, NRW · remote möglich"
+          },
+          "focus": {
+            "label": "Schwerpunkt",
+            "value": "Frontends mit Vue 3 und Angular, APIs mit Django und Spring Boot"
+          },
+          "current": {
+            "label": "Aktuell",
+            "value": "Weiterbildung zum Fullstack-Entwickler, bis 11/2026"
+          },
+          "seeking": {
+            "label": "Gesucht",
+            "value": "Junior-Stelle in der Webentwicklung"
+          },
+          "languages": {
+            "label": "Sprachen",
+            "value": "Deutsch (Muttersprache), Englisch (fließend)"
+          },
+          "hobbies": {
+            "label": "Abseits",
+            "value": "Calisthenics, Kochen, Anime, Gaming"
+          }
+        }
       }
     }
   }
