@@ -1,6 +1,6 @@
 {
   "layout": {
-    "skipToContent": "",
+    "skipToContent": "Zum Inhalt springen",
 
     "header": {
       "languageSwitch": {
@@ -36,9 +36,9 @@
   "pages": {
     "landing": {
       "hero": {
-        "status": "Offen für Junior Entwicklerstellen",
-        "title": "Von CMS-Frontends zur API.",
-        "text": "Ich bin Calvin Kamp, Frontend-Entwickler aus Hagen. Drei Jahre Agentur, heute Vue 3 und Angular — und das Django-Backend dahinter, wenn ein Projekt eins braucht.",
+        "status": "Offen für Junior-Entwicklerstellen",
+        "title": "Ich baue Webanwendungen, die alle bedienen können.",
+        "text": "Hi, ich bin Calvin. Ich entwickle moderne Webanwendungen, die barrierefrei und zuverlässig umgesetzt sind.",
         "actions": {
           "projects": "Projekte ansehen",
           "downloadCV": "Lebenslauf herunterladen"
@@ -48,8 +48,9 @@
       "about": {
         "title": "Über mich",
         "paragraphs": {
-          "lead": "Drei Jahre habe ich in einer Düsseldorfer Agentur Headless-CMS-Frontends gebaut, zuletzt mit Astro, Storyblok und Prismic. Im letzten Jahr kam Barrierefreiheit dazu: Live-Projekte prüfen und nachbessern. Das prägt bis heute, wie ich Interfaces baue.",
-          "fullstack": "Mir fehlte die Tiefe hinter dem Markup. Deshalb habe ich mich zum Fullstack-Entwickler weitergebildet und baue meine Projekte jetzt von der Datenbank bis zum Interface. Ich suche ein Team, das mehr kann als ich — und es mir auch sagt."
+          "lead": "Ich bin Calvin aus Hagen. Meine Ausbildung zum Mediengestalter habe ich mit Schwerpunkt Frontend in einer Düsseldorfer Agentur gemacht. Das waren drei Jahre echte Kundenprojekte, unter anderem für Holtzbrinck und die Zwiesel Fortessa Group.",
+          "fullstack": "In der Agentur habe ich gelernt, wie man Oberflächen baut. Die Weiterbildung zum Fullstack-Entwickler war der nächste Schritt: Jetzt baue ich auch das, was im Hintergrund läuft. Neben der Weiterbildung beschäftige ich mich privat mit Vue. Die Dokumentation hat den Einstieg leicht gemacht, die verständliche Syntax hat mich schnell überzeugt, und mit der Zeit habe ich die Freiheit beim Aufbau eines Projekts schätzen gelernt.",
+          "accessibility": "Barrierefreiheit ist für mich kein Extra am Schluss. Sie gehört in jede Komponente: Tastaturbedienung, genug Kontrast, saubere Beschriftungen."
         },
         "portraitAlt": "Calvin Kamp",
         "factsLabel": "Steckbrief",
@@ -76,8 +77,72 @@
           },
           "hobbies": {
             "label": "Abseits",
-            "value": "Calisthenics, Kochen, Anime, Gaming"
+            "value": "Sport, Fotografieren, Kochen, Gaming"
           }
+        }
+      },
+
+      "skills": {
+        "title": "Mein Tech Stack",
+        "description": "Ich arbeite mit modernen Technologien, um zuverlässige, barrierefreie und schnelle Anwendungen zu bauen. Das sind meine wichtigsten Tools.",
+        "items": {
+          "html": {
+            "description": "Struktur & Semantik"
+          },
+          "vue": {
+            "description": "JavaScript-Framework"
+          },
+          "python": {
+            "description": "Programmiersprache"
+          },
+          "figma": {
+            "description": "Design-Tool"
+          },
+          "css": {
+            "description": "Layout & Styling"
+          },
+          "angular": {
+            "description": "TypeScript-Framework"
+          },
+          "django": {
+            "description": "REST-APIs & Backend"
+          },
+          "git": {
+            "description": "Versionskontrolle"
+          },
+          "javascript": {
+            "description": "Interaktivität & DOM"
+          },
+          "typescript": {
+            "description": "Typisiertes JavaScript"
+          },
+          "postgresql": {
+            "description": "Datenbanksystem"
+          },
+          "docker": {
+            "description": "Container & Deployment"
+          }
+        }
+      },
+
+      "contact": {
+        "title": "Lass uns reden.",
+        "text": "Am besten erreichst du mich telefonisch. Wenn du lieber schreibst, geht auch eine Mail oder das Formular.",
+        "form": {
+          "name": "Name",
+          "email": "E-Mail",
+          "message": "Nachricht",
+          "submit": "Nachricht senden",
+          "sending": "Wird gesendet …",
+          "honeypot": "Dieses Feld bitte leer lassen.",
+          "errors": {
+            "nameRequired": "Bitte gib deinen Namen ein.",
+            "emailRequired": "Bitte gib deine E-Mail-Adresse ein.",
+            "emailInvalid": "Diese E-Mail-Adresse sieht nicht vollständig aus.",
+            "messageRequired": "Bitte schreib eine Nachricht."
+          },
+          "success": "Danke, deine Nachricht ist angekommen. Ich melde mich bei dir.",
+          "failure": "Das hat leider nicht geklappt. Versuch es nochmal oder ruf mich direkt an."
         }
       }
     }
