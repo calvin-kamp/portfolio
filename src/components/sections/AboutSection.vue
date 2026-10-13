@@ -11,9 +11,10 @@ const { t } = useI18n()
 <template>
 	<BaseSection
 		id="about-me"
+		class="about"
 		:title="t('pages.landing.about.title')"
 	>
-		<div class="about grid">
+		<div class="grid-wrap">
 			<div class="about__media g-col-10 g-col-md-4">
 				<img
 					:src="portrait"
