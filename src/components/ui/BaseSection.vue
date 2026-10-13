@@ -57,6 +57,9 @@ const titleId = useId()
 	}
 
 	&__description {
+		font-size: var(--font-size-lead);
+		line-height: $line-height-snug;
+		color: var(--color-muted-foreground);
 	}
 }
 </style>

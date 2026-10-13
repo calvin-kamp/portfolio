@@ -1,8 +1,8 @@
 @use "../abstracts" as *;
 
 // Columns only. Max width and side padding come from .container.
-// Standalone: class="container grid". Inside an existing container: class="grid".
-.grid {
+// Standalone: class="container grid-wrap". Inside an existing container: class="grid-wrap".
+.grid-wrap {
 	display: grid;
 	grid-template-columns: repeat(#{$grid-columns}, minmax(0, 1fr));
 	gap: $grid-gap;

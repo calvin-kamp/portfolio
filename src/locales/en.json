@@ -1,6 +1,6 @@
 {
   "layout": {
-    "skipToContent": "",
+    "skipToContent": "Skip to content",
 
     "header": {
       "languageSwitch": {
@@ -15,7 +15,7 @@
       "navToggle": "Navigation",
 
       "navigation": {
-        "label": "Mainnavigation",
+        "label": "Main navigation",
         "home": "Home",
         "about": "About me",
         "projects": "Projects",
@@ -37,11 +37,112 @@
     "landing": {
       "hero": {
         "status": "Open to junior developer roles",
-        "title": "From CMS frontend to my own API.",
-        "text": "I'm Calvin Kamp, a frontend developer from Hagen, Germany. Three years at an agency, now Vue 3 and Angular — plus the Django backend behind them when a project needs one.",
+        "title": "I build web apps everyone can use.",
+        "text": "Hi, I'm Calvin. I build modern web apps that are accessible and reliable.",
         "actions": {
           "projects": "See projects",
           "downloadCV": "Download CV"
+        }
+      },
+
+      "about": {
+        "title": "About me",
+        "paragraphs": {
+          "lead": "I'm Calvin from Hagen, Germany. I did my apprenticeship as a media designer with a frontend focus at an agency in Düsseldorf. That meant three years of real client work, including projects for Holtzbrinck and Zwiesel Fortessa Group.",
+          "fullstack": "At the agency, I learned how to build interfaces. Training as a fullstack developer was the next step: now I also build what runs behind them. Alongside my training, I work with Vue in my own time. The documentation made it easy to get started, the easy-to-read syntax won me over quickly, and over time I've come to value the freedom in how a project is structured.",
+          "accessibility": "To me, accessibility isn't an add-on at the end. It belongs in every component: keyboard support, enough contrast, clear labels."
+        },
+        "portraitAlt": "Calvin Kamp",
+        "factsLabel": "Profile",
+        "facts": {
+          "location": {
+            "label": "Location",
+            "value": "Hagen, NRW · open to remote"
+          },
+          "focus": {
+            "label": "Focus",
+            "value": "Frontends with Vue 3 and Angular, APIs with Django and Spring Boot"
+          },
+          "current": {
+            "label": "Currently",
+            "value": "Training as a fullstack developer, until 11/2026"
+          },
+          "seeking": {
+            "label": "Looking for",
+            "value": "Junior role in web development"
+          },
+          "languages": {
+            "label": "Languages",
+            "value": "German (native), English (fluent)"
+          },
+          "hobbies": {
+            "label": "Off the clock",
+            "value": "Sports, photography, cooking, gaming"
+          }
+        }
+      },
+
+      "skills": {
+        "title": "My tech stack",
+        "description": "I work with modern technologies to build reliable, accessible and fast applications. These are my most important tools.",
+        "items": {
+          "html": {
+            "description": "Structure & semantics"
+          },
+          "vue": {
+            "description": "JavaScript framework"
+          },
+          "python": {
+            "description": "Programming language"
+          },
+          "figma": {
+            "description": "Design tool"
+          },
+          "css": {
+            "description": "Layout & styling"
+          },
+          "angular": {
+            "description": "TypeScript framework"
+          },
+          "django": {
+            "description": "REST APIs & backend"
+          },
+          "git": {
+            "description": "Version control"
+          },
+          "javascript": {
+            "description": "Interactivity & DOM"
+          },
+          "typescript": {
+            "description": "Typed JavaScript"
+          },
+          "postgresql": {
+            "description": "Database system"
+          },
+          "docker": {
+            "description": "Containers & deployment"
+          }
+        }
+      },
+
+      "contact": {
+        "title": "Let's talk.",
+        "text": "The best way to reach me is by phone. If you'd rather write, email or the form work too.",
+        "form": {
+          "name": "Name",
+          "email": "Email",
+          "message": "Message",
+          "submit": "Send message",
+          "sending": "Sending …",
+          "honeypot": "Please leave this field empty.",
+          "errors": {
+            "nameRequired": "Please enter your name.",
+            "emailRequired": "Please enter your email address.",
+            "emailInvalid": "This email address doesn't look complete.",
+            "messageRequired": "Please write a message."
+          },
+          "success": "Thanks, your message arrived. I'll get back to you.",
+          "failure": "That didn't work. Please try again or give me a call."
         }
       }
     }
