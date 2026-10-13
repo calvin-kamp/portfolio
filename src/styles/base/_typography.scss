@@ -27,6 +27,10 @@
 	text-wrap: pretty;
 }
 
+:where(strong, b) {
+	font-weight: $font-weight-semibold;
+}
+
 :where(code, kbd, samp, pre) {
 	font-family: $font-family-mono;
 }
