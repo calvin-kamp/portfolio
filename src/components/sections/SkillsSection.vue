@@ -41,7 +41,7 @@ const { t } = useI18n()
 		gap: var(--spacing-3);
 
 		@include breakpoint(md) {
-			--grid-rows: 2;
+			--grid-rows: 6;
 
 			grid-template-rows: repeat(var(--grid-rows), auto);
 			grid-auto-flow: column;
