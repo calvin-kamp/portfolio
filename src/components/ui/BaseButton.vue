@@ -9,7 +9,7 @@ import { buildModifierClasses } from '@utils/modifier-classes'
 
 interface Props {
 	variant?: 'primary' | 'secondary' | 'ghost' | 'outline'
-	size?: 'default' | 'icon'
+	size?: 'default' | 'icon' | 'lg'
 	type?: HTMLButtonElement['type']
 	class?: HTMLAttributes['class']
 	href?: string
@@ -56,7 +56,7 @@ const modifierClasses = computed<string[]>(() => {
 @use "@styles/abstracts" as *;
 
 .button {
-	--padding-x: var(--spacing-8);
+	--padding-x: var(--spacing-6);
 	--background-color: transparent;
 	--background-color-hover: var(--background-color);
 	--foreground-color: var(--color-foreground);
@@ -65,16 +65,14 @@ const modifierClasses = computed<string[]>(() => {
 	--border-color-hover: var(--border-color);
 
 	@include flex($type: inline-flex, $items: center, $justify: center, $gap: var(--spacing-2));
+	@include text-style("ui");
 
 	max-width: 100%;
 	min-height: $touch-target;
 	padding-inline: var(--padding-x);
 	background-color: var(--background-color);
-	border: 1px solid var(--border-color);
+	border: $border-width-base solid var(--border-color);
 	border-radius: var(--radius-pill);
-	font-size: $font-size-body;
-	font-weight: $font-weight-medium;
-	line-height: $line-height-snug;
 	color: var(--foreground-color);
 	text-align: center;
 	text-decoration: none;
@@ -126,6 +124,10 @@ const modifierClasses = computed<string[]>(() => {
 
 		min-width: $touch-target;
 		aspect-ratio: 1;
+	}
+
+	&--lg {
+		min-height: get-rem(52px);
 	}
 }
 </style>
