@@ -1,8 +1,10 @@
 @use "sass:map";
 @use "../abstracts" as *;
 
-// Spacing and radius scale, text style sizes, plus values that change per breakpoint.
+// Everything that is the same in light and dark: spacing and radius scale, text style
+// sizes, sticker colors, plus values that change per breakpoint.
 :root {
+
 	@each $step in $spacing-steps {
 		--spacing-#{$step}: #{$step * $spacing-unit};
 	}
