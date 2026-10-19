@@ -14,6 +14,17 @@
 	font-family: $font-family-heading;
 	text-wrap: balance;
 	hyphens: auto;
+	font-variation-settings:
+		"SOFT" 100,
+		"WONK" 0;
+
+	em {
+		font-weight: $font-weight-semibold;
+		font-style: italic;
+		font-variation-settings:
+			"SOFT" 100,
+			"WONK" 1;
+	}
 }
 
 @each $level in 1, 2, 3, 4, 5, 6 {

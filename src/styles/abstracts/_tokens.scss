@@ -58,6 +58,7 @@ $radii: (
 	"md":							0.75rem,		// 12px
 	"lg":							1.25rem,		// 20px
 	"xl":							1.75rem,		// 28px
+	"2xl":							2.5rem,			// 40px
 	"pill":							9999px,
 );
 
@@ -71,52 +72,60 @@ $radii: (
 
 $palette-neutral: (
 	"0":							#fff,
-	"50":							#fafafa,
-	"100":							#f5f5f5,
-	"200":							#e5e5e5,
-	"300":							#d4d4d4,
-	"400":							#a3a3a3,
-	"500":							#737373,
-	"600":							#525252,
-	"700":							#404040,
-	"800":							#262626,
-	"850":							#1f1f1f,
-	"900":							#171717,
-	"950":							#0a0a0a,
+	"50":							#fffdf8,
+	"100":							#f6f2e9,
+	"200":							#ebe5d6,
+	"300":							#d6cfbc,
+	"400":							#aeb6a2,
+	"500":							#848d79,
+	"600":							#6f7766,
+	"700":							#4a5244,
+	"800":							#222a1e,
+	"900":							#1a2017,
+	"950":							#10140e,
 );
 
 $palette-green: (
-	"50":							#f0fdf4,
-	"100":							#dcfce7,
-	"200":							#bbf7d0,
-	"300":							#86efac,
-	"400":							#4ade80,
-	"500":							#22c55e,
-	"600":							#16a34a,
-	"700":							#15803d,
-	"800":							#166534,
-	"900":							#14532d,
-	"950":							#052e16,
+	"50":							#f0faee,
+	"100":							#ddefd9,
+	"200":							#9be8b5,
+	"300":							#6cd992,
+	"400":							#3fa566,
+	"500":							#2e8b4f,
+	"600":							#2a7a47,
+	"700":							#136b2e,
+	"800":							#0f5a2a,
+	"900":							#123f2b,
+	"950":							#0a1c10,
 );
 
 $palette-red: (
-	"50":							#fef2f2,
-	"100":							#fee2e2,
-	"200":							#fecaca,
-	"300":							#fca5a5,
-	"400":							#f87171,
-	"500":							#ef4444,
-	"600":							#dc2626,
-	"700":							#b91c1c,
-	"800":							#991b1b,
-	"900":							#7f1d1d,
-	"950":							#450a0a,
+	"50":							#fdf2f0,
+	"100":							#f8ddd8,
+	"200":							#ffd5ce,
+	"300":							#ff9a8c,
+	"400":							#e8604f,
+	"500":							#c8412f,
+	"600":							#b2352a,
+	"700":							#a12a1e,
+	"800":							#7a2218,
+	"900":							#5f1a12,
+	"950":							#4a2019,
+);
+
+$palette-sticker: (
+	"sun":							#ffc93c,
+	"sky":							#a9d3ff,
+	"ginger":							#f4915a,
+	"lime":							#d9f26b,
+	"flair":							#d4621f,
 );
 
 $palettes: (
 	"neutral":						$palette-neutral,
 	"green":						$palette-green,
 	"red":							$palette-red,
+	"sticker":						$palette-sticker,
 );
 
 
@@ -125,7 +134,7 @@ $palettes: (
 // -----------------------------------------------------------------------------
 
 $font-family:						"Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-$font-family-heading:				$font-family;
+$font-family-heading:				"Fraunces", "Iowan Old Style", Georgia, serif;
 $font-family-mono:					"Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
 $font-weight-thin:					100;
@@ -139,7 +148,7 @@ $font-weight-extrabold:				800;
 $font-weight-black:					900;
 
 // Body text and form controls. Never below 16px, also prevents auto-zoom on iOS.
-$font-size-body:					1rem;			// 16px
+$font-size-body:					1.125rem;		// 18px
 
 $line-height-tighter:				1.05;
 $line-height-tight:					1.15;
@@ -155,16 +164,18 @@ $text-underline-offset:				0.2em;
 
 // Type scale. Read via get-type-scale("2xl").
 $type-scale: (
-	"xs":							0.75rem,		// 12px
-	"sm":							0.875rem,		// 14px
-	"base":							1rem,			// 16px
+	"sm":							1rem,			// 16px
+	"base":							1.125rem,		// 18px
 	"lg":							1.25rem,		// 20px
 	"xl":							1.5rem,			// 24px
-	"2xl":							2rem,			// 32px
-	"3xl":							2.5rem,			// 40px
-	"4xl":							3rem,			// 48px
-	"5xl":							4rem,			// 64px
-	"6xl":							5rem,			// 80px
+	"2xl":							1.75rem,		// 28px
+	"3xl":							2rem,			// 32px
+	"4xl":							2.5rem,			// 40px
+	"5xl":							3rem,			// 48px
+	"6xl":							3.5rem,			// 56px
+	"7xl":							4rem,			// 64px
+	"8xl":							4.5rem,			// 72px
+	"9xl":							5rem,			// 80px
 );
 
 // Shared by all headings. Single headings override single keys.

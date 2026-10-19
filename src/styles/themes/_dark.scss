@@ -4,35 +4,46 @@
 // or by system setting as long as no data-theme is set.
 
 @mixin _dark-colors {
-	--color-background: 			#{get-from-palette("neutral", 900)};
-	--color-foreground: 			#{get-from-palette("neutral", 50)};
+	--color-background: 			#{get-from-palette("neutral", 950)};
+	--color-foreground: 			#{get-from-palette("neutral", 100)};
 
-	--color-card: 					#{get-from-palette("neutral", 800)};
-	--color-card-foreground: 		#{get-from-palette("neutral", 50)};
+	--color-card: 					#{get-from-palette("neutral", 900)};
+	--color-card-foreground: 		#{get-from-palette("neutral", 100)};
 
-	--color-surface:				#{get-from-palette("neutral", 600)};
+	--color-surface:				#{get-from-palette("neutral", 700)};
 
-	--color-popover: 				#{get-from-palette("neutral", 800)};
-	--color-popover-foreground: 	#{get-from-palette("neutral", 50)};
+	--color-popover: 				#{get-from-palette("neutral", 900)};
+	--color-popover-foreground: 	#{get-from-palette("neutral", 100)};
 
-	--color-primary: 				#{get-from-palette("green", 400)};
-	--color-primary-hover: 			#{get-from-palette("green", 300)};
-	--color-primary-foreground: 	#{get-from-palette("neutral", 950)};
+	--color-primary: 				#{get-from-palette("green", 300)};
+	--color-primary-hover: 			#{get-from-palette("green", 200)};
+	--color-primary-foreground: 	#{get-from-palette("green", 950)};
 
 	--color-secondary: 				#{get-from-palette("neutral", 800)};
-	--color-secondary-foreground: 	#{get-from-palette("neutral", 50)};
+	--color-secondary-foreground: 	#{get-from-palette("neutral", 100)};
 
 	--color-muted: 					#{get-from-palette("neutral", 800)};
 	--color-muted-foreground: 		#{get-from-palette("neutral", 400)};
 
 	--color-accent: 				#{get-from-palette("neutral", 800)};
-	--color-accent-foreground: 		#{get-from-palette("neutral", 50)};
+	--color-accent-foreground: 		#{get-from-palette("neutral", 100)};
 
-	--color-destructive: 			#{get-from-palette("red", 400)};
+	--color-deep: 					#{get-from-palette("green", 900)};
+	--color-deep-foreground: 		#{get-from-palette("neutral", 100)};
 
-	--color-border: 				#{get-from-palette("neutral", 600)};
+	--color-destructive: 			#{get-from-palette("red", 300)};
+	--color-success-background: 	#{get-from-palette("green", 900)};
+	--color-success-foreground: 	#{get-from-palette("green", 100)};
+	--color-error-background: 		#{get-from-palette("red", 950)};
+	--color-error-foreground: 		#{get-from-palette("red", 200)};
+
+	--color-border: 				#{get-from-palette("neutral", 700)};
 	--color-input: 					#{get-from-palette("neutral", 500)};
-	--color-ring: 					#{get-from-palette("green", 400)};
+	--color-ring: 					#{get-from-palette("green", 300)};
+
+	--color-flair: 					#{get-from-palette("sticker", "sun")};
+	--color-leaf: 					#{get-from-palette("green", 400)};
+	--color-leaf-dark: 				#{get-from-palette("green", 600)};
 
 	--shadow-sm: 					0 1px 2px rgb(0 0 0 / 0.4);
 	--shadow-md: 					0 1px 2px rgb(0 0 0 / 0.4), 0 16px 40px -20px rgb(0 0 0 / 0.7);
