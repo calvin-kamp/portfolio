@@ -116,7 +116,7 @@ const modifierClasses = computed<string[]>(() => {
 	&--outline {
 		--background-color-hover: var(--color-accent);
 		--foreground-color-hover: var(--color-accent-foreground);
-		--border-color: var(--color-input);
+		--border-color: var(--color-input-border);
 	}
 
 	&--icon {
