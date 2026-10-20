@@ -1,18 +1,23 @@
 <script setup lang="ts">
 import type { SectionId } from '@data/navigation'
+import type { Doodle } from '@interfaces/decoration'
 
 import { useId } from 'vue'
 import { I18nT, useI18n } from 'vue-i18n'
+
+import BaseDoodle from './BaseDoodle.vue'
 
 interface Props {
 	sectionId: SectionId
 	titleKey: string
 	titleHighlightKey: string
-	descriptionKey?: string
+	leadKey?: string
+	doodle?: Doodle
 }
 
 const props = withDefaults(defineProps<Props>(), {
-	descriptionKey: undefined,
+	leadKey: undefined,
+	doodle: undefined,
 })
 
 const { t } = useI18n()
@@ -27,7 +32,10 @@ const titleId = useId()
 		:aria-labelledby="titleId"
 	>
 		<div class="section__wrapper container">
-			<hgroup class="section__header">
+			<hgroup
+				class="section__header"
+				:class="{ 'section__header--has-doodle': props.doodle }"
+			>
 				<h2
 					:id="titleId"
 					class="section__title"
@@ -45,11 +53,18 @@ const titleId = useId()
 				</h2>
 
 				<p
-					v-if="props.descriptionKey"
-					class="section__description"
+					v-if="props.leadKey"
+					class="section__lead"
 				>
-					{{ t(props.descriptionKey) }}
+					{{ t(props.leadKey) }}
 				</p>
+
+				<BaseDoodle
+					v-if="props.doodle"
+					:doodle="props.doodle.component"
+					:color="props.doodle.color"
+					class="section__doodle"
+				/>
 			</hgroup>
 
 			<div class="section__content">
@@ -67,12 +82,26 @@ const titleId = useId()
 
 	&__header {
 		@include flex($direction: column, $gap: var(--spacing-5));
+
+		position: relative;
+
+		&--has-doodle {
+			@include breakpoint(md) {
+				padding-inline-end: var(--spacing-28);
+			}
+		}
 	}
 
-	&__description {
+	&__lead {
 		@include text-style("lead");
 
 		color: var(--color-muted-foreground);
+	}
+
+	&__doodle {
+		position: absolute;
+		inset-block-start: calc(-1 * var(--spacing-4));
+		inset-inline-end: 0;
 	}
 
 	&__wrapper {

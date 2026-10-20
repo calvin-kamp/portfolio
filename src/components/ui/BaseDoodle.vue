@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import type { AccentColor } from '@interfaces/decoration'
 import type { Component, HTMLAttributes } from 'vue'
 
 import { computed } from 'vue'
@@ -8,7 +9,7 @@ import { buildModifierClasses } from '@/utils/modifier-classes'
 interface Props {
 	doodle: Component
 	size?: 'xs' | 'sm' | 'default'
-	color: 'sun' | 'sky' | 'ginger' | 'lime'
+	color: AccentColor
 	tilt?: number
 	class?: HTMLAttributes['class']
 }
