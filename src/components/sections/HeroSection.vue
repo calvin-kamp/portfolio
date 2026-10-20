@@ -77,7 +77,7 @@ const titleId = useId()
 				<figure class="hero__media">
 					<img
 						:src="portrait"
-						alt=""
+						:alt="t('pages.landing.hero.portraitAlt')"
 						class="hero__portrait"
 					/>
 				</figure>
@@ -94,6 +94,7 @@ const titleId = useId()
 					xmlns="http://www.w3.org/2000/svg"
 					class="hero__leaf"
 					viewBox="0 0 200 200"
+					aria-hidden="true"
 				>
 					<g fill="var(--color-leaf)">
 						<path
@@ -101,6 +102,7 @@ const titleId = useId()
 						/>
 
 						<path
+							fill="none"
 							stroke="var(--color-leaf-dark)"
 							stroke-linecap="round"
 							stroke-width="6"
@@ -108,6 +110,7 @@ const titleId = useId()
 						/>
 
 						<path
+							fill="none"
 							stroke="var(--color-leaf-dark)"
 							stroke-linecap="round"
 							stroke-width="3"
