@@ -72,7 +72,7 @@ const currentYear: number = new Date().getFullYear()
 
 .footer {
 	padding-block: var(--spacing-12);
-	border-top: 1px solid var(--color-border);
+	border-top: $border-width-base solid var(--color-border);
 
 	&__wrapper {
 		@include flex($direction: column, $items: center, $gap: var(--spacing-6));
@@ -87,7 +87,8 @@ const currentYear: number = new Date().getFullYear()
 	}
 
 	&__copyright {
-		font-size: var(--font-size-small);
+		@include text-style("small");
+
 		text-align: center;
 	}
 }

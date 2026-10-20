@@ -84,13 +84,12 @@ function onChange(localeCode: AppLocale): void {
 
 	&__text {
 		@include flex($type: inline-flex, $items: center, $justify: center);
+		@include text-style("label");
 
 		width: $touch-target;
 		height: $touch-target;
 		border-radius: var(--radius-pill);
-		font-weight: $font-weight-semibold;
 		color: var(--color-foreground);
-		text-transform: uppercase;
 		transition:
 			background-color $duration-fast $ease-standard,
 			color $duration-fast $ease-standard;

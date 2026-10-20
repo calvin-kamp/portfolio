@@ -72,7 +72,7 @@ function closeNavigation(): void {
 		min-height: var(--header-height);
 		padding: var(--spacing-1) var(--spacing-2);
 		margin-inline: auto;
-		border: 1px solid var(--color-border);
+		border: $border-width-base solid var(--color-border);
 		border-radius: var(--radius-pill);
 		box-shadow: var(--shadow-md);
 		pointer-events: auto;

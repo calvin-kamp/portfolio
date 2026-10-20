@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { RouterView } from 'vue-router'
 
-import { TheHeader, TheFooter } from './components/layout'
+import { TheHeader, TheFooter } from './components/layouts'
 </script>
 
 <template>

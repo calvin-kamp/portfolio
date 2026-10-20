@@ -97,7 +97,7 @@ const { t } = useI18n()
 	}
 
 	&__item {
-		border-bottom: 1px solid var(--color-border);
+		border-bottom: $border-width-base solid var(--color-border);
 	}
 
 	&__link {
