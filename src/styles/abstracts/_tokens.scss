@@ -29,13 +29,17 @@ $container-padding-x-tablet:		2rem;			// 32px
 $container-padding-x-desktop:		3rem;			// 48px
 
 $grid-columns:						12;
-$grid-gap:							1.5rem;			// 24px
 
 // Breakpoints from $breakpoints that get responsive grid classes (g-col-md-6, …).
 $grid-breakpoints:					"md", "lg";
 
+$z-base:							1;
+$z-two:								2;
 $z-header:							10;
 $z-skip-link:						20;
+
+$border-width-base:					1px;
+$border-width-strong:				2px;
 
 
 // -----------------------------------------------------------------------------
@@ -133,32 +137,36 @@ $palettes: (
 // TYPOGRAPHY
 // -----------------------------------------------------------------------------
 
+// Components never set font-size, line-height, letter-spacing or font-weight themselves.
+// They include a text style from $text-styles: @include text-style("lead").
+
 $font-family:						"Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 $font-family-heading:				"Fraunces", "Iowan Old Style", Georgia, serif;
 $font-family-mono:					"Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-$font-weight-thin:					100;
-$font-weight-extralight:			200;
-$font-weight-light:					300;
-$font-weight-regular:				400;
-$font-weight-medium:				500;
-$font-weight-semibold:				600;
-$font-weight-bold:					700;
-$font-weight-extrabold:				800;
-$font-weight-black:					900;
+// "family" key of a text style. "heading" also switches on the soft Fraunces cut.
+$font-families: (
+	"body":							$font-family,
+	"heading":						$font-family-heading,
+	"mono":							$font-family-mono,
+);
+
+$font-weight-regular:				400;			// running text
+$font-weight-medium:				500;			// mono labels, intro paragraph
+$font-weight-semibold:				600;			// buttons, stickers, links, form labels, italic heading parts
+$font-weight-bold:					700;			// headings
 
 // Body text and form controls. Never below 16px, also prevents auto-zoom on iOS.
 $font-size-body:					1.125rem;		// 18px
 
-$line-height-tighter:				1.05;
-$line-height-tight:					1.15;
-$line-height-snug:					1.4;
-$line-height-relaxed:				1.65;
+$line-height-tighter:				1.05;			// h1, h2, navigation
+$line-height-tight:					1.15;			// h3 to h6
+$line-height-snug:					1.4;			// lead, intro, small text, UI, labels
+$line-height-default:				1.5;			// running text
 
-$tracking-tighter:					-0.035em;
-$tracking-tight:					-0.02em;
+$tracking-tight:					-0.02em;		// everything in the heading font
 $tracking-normal:					0;
-$tracking-wide:						0.08em;
+$tracking-wide:						0.08em;			// uppercase mono labels
 
 $text-underline-offset:				0.2em;
 
@@ -168,50 +176,53 @@ $type-scale: (
 	"base":							1.125rem,		// 18px
 	"lg":							1.25rem,		// 20px
 	"xl":							1.5rem,			// 24px
-	"2xl":							1.75rem,		// 28px
-	"3xl":							2rem,			// 32px
-	"4xl":							2.5rem,			// 40px
-	"5xl":							3rem,			// 48px
-	"6xl":							3.5rem,			// 56px
-	"7xl":							4rem,			// 64px
-	"8xl":							4.5rem,			// 72px
+	"2xl":							1.625rem,		// 26px
+	"3xl":							1.75rem,		// 28px
+	"4xl":							2rem,			// 32px
+	"5xl":							2.25rem,		// 36px
+	"6xl":							3rem,			// 48px
+	"7xl":							3.5rem,			// 56px
+	"8xl":							4rem,			// 64px
 	"9xl":							5rem,			// 80px
 );
 
 // Shared by all headings. Single headings override single keys.
 $heading-defaults: (
+	"family":						"heading",
 	"weight":						$font-weight-bold,
 	"line-height":					$line-height-tight,
 	"tracking":						$tracking-tight,
 );
 
-// Text styles → --font-size-<name> (base/_custom-properties.scss), applied with @include text-style("h2").
+// Text styles → --font-size-<name> (themes/_default.scss), applied with @include text-style("h2").
 // "size": step from $type-scale per breakpoint, mobile first. "default" applies below the first breakpoint.
-// Keys that are not set are not output.
+// Every style sets family, weight, line-height and tracking, so nothing leaks in from the parent.
 $text-styles: (
 	"h1": map.merge($heading-defaults, (
 		"size": (
 			"default": "3xl",
-			"md": "5xl",
-			"lg": "6xl"
+			"md": "8xl",
+			"lg": "9xl"
 		),
 
 		"line-height":				$line-height-tighter,
-		"tracking":					$tracking-tighter,
 	)),
 
 	"h2": map.merge($heading-defaults, (
 		"size": (
-			"default": "2xl",
-			"md": "3xl",
-			"lg": "4xl"
+			"default": "3xl",
+			"md": "6xl",
+			"lg": "7xl"
 		),
+
+		"line-height":				$line-height-tighter,
 	)),
 
 	"h3": map.merge($heading-defaults, (
 		"size": (
 			"default": "xl",
-			"lg": "2xl"
+			"md": "3xl",
+			"lg": "4xl"
 		),
 	)),
 
@@ -235,27 +246,122 @@ $text-styles: (
 		),
 	)),
 
-	"lead": (
+	// Full-screen navigation links.
+	"navigation": map.merge($heading-defaults, (
 		"size": (
-			"default": "lg"
+			"default": "5xl",
+			"md": "7xl",
+			"lg": "8xl"
 		),
 
+		"line-height":				$line-height-tighter,
+	)),
+
+	// Paragraph in the heading font, e.g. the first paragraph of "About me".
+	"intro": map.merge($heading-defaults, (
+		"size": (
+			"default": "2xl",
+			"md": "4xl",
+			"lg": "5xl"
+		),
+
+		"weight":					$font-weight-medium,
 		"line-height":				$line-height-snug,
+	)),
+
+	"lead": (
+		"family":					"body",
+		"size": (
+			"default": "lg",
+			"md": "xl"
+		),
+
+		"weight":					$font-weight-regular,
+		"line-height":				$line-height-snug,
+		"tracking":					$tracking-normal,
+	),
+
+	"base": (
+		"family":					"body",
+		"size": (
+			"default": "base"
+		),
+
+		"weight":					$font-weight-regular,
+		"line-height":				$line-height-default,
+		"tracking":					$tracking-normal,
 	),
 
 	"small": (
+		"family":					"body",
 		"size": (
 			"default": "sm"
 		),
+
+		"weight":					$font-weight-regular,
+		"line-height":				$line-height-snug,
+		"tracking":					$tracking-normal,
 	),
 
-	"navigation": (
+	// Buttons.
+	"ui": (
+		"family":					"body",
 		"size": (
-			"default": "2xl"
+			"default": "base"
 		),
 
 		"weight":					$font-weight-semibold,
-		"line-height":				$line-height-tight,
+		"line-height":				$line-height-snug,
+		"tracking":					$tracking-normal,
+	),
+
+	// Stickers, form labels, form errors.
+	"ui-sm": (
+		"family":					"body",
+		"size": (
+			"default": "sm"
+		),
+
+		"weight":					$font-weight-semibold,
+		"line-height":				$line-height-snug,
+		"tracking":					$tracking-normal,
+	),
+
+		// Short bold titles in the body font: path steps, tech names, contact values, status pill.
+	"ui-title": (
+		"family":					"body",
+		"size": (
+			"default": "base"
+		),
+
+		"weight":					$font-weight-bold,
+		"line-height":				$line-height-snug,
+		"tracking":					$tracking-normal,
+	),
+
+	// Uppercase mono labels: eyebrows, fact labels, language switch.
+	"label": (
+		"family":					"mono",
+		"size": (
+			"default": "sm"
+		),
+
+		"weight":					$font-weight-medium,
+		"line-height":				$line-height-snug,
+		"tracking":					$tracking-wide,
+		"transform":				uppercase,
+	),
+
+	// Mono text in normal case: tags, code.
+	"mono": (
+		"family":					"mono",
+		"size": (
+			"default": "sm"
+		),
+
+		"weight":					$font-weight-medium,
+		"line-height":				$line-height-snug,
+		"tracking":					$tracking-normal,
 	),
 );
 

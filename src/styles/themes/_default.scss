@@ -12,6 +12,8 @@
 	--color-ink: #{get-from-palette("neutral", 950)};
 	--color-hole: var(--color-background);
 
+	--color-highlight: #{get-from-palette("sticker", "sun")};
+
 	@each $step in $spacing-steps {
 		--spacing-#{$step}: #{$step * $spacing-unit};
 	}

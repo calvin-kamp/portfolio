@@ -33,11 +33,11 @@
 	--color-destructive: 			#{get-from-palette("red", 700)};
 	--color-success-background: 	#{get-from-palette("green", 100)};
 	--color-success-foreground: 	#{get-from-palette("green", 950)};
-	--color-error-background: 		#{get-from-palette("red", 100)};
+	--color-error: 					#{get-from-palette("red", 100)};
 	--color-error-foreground: 		#{get-from-palette("red", 900)};
 
 	--color-border: 				#{get-from-palette("neutral", 300)};
-	--color-input: 					#{get-from-palette("neutral", 600)};
+	--color-input: 					#{get-from-palette("neutral", 50)};
 	--color-ring: 					#{get-from-palette("green", 700)};
 
 	--color-flair: 					#{get-from-palette("sticker", "flair")};
