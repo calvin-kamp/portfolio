@@ -1,8 +1,8 @@
 import type { Component } from 'vue'
 
-import { GitHubIcon, LinkedInIcon } from '@/components/icons'
+import { GitHubIcon, LinkedInIcon } from '@components/icons'
 
-export type SectionId = 'home' | 'about-me' | 'projects' | 'skills' | 'contact'
+export type SectionId = 'home' | 'about-me' | 'projects' | 'tech-stack' | 'contact'
 
 export interface NavItem {
 	i18nKey: string

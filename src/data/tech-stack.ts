@@ -15,14 +15,14 @@ import {
 	VueIcon,
 } from '@components/icons'
 
-export interface Skill {
+export interface Technology {
 	icon: Component
 	name: string
 	i18nKey: string
 	techColor: string
 }
 
-export const skills: Skill[] = [
+export const technologies: Technology[] = [
 	{
 		icon: HtmlIcon,
 		name: 'HTML',
