@@ -5,7 +5,7 @@
 .grid-wrap {
 	display: grid;
 	grid-template-columns: repeat(#{$grid-columns}, minmax(0, 1fr));
-	gap: var(--spacing-12) var(--sapcing-6);
+	gap: var(--spacing-12) var(--spacing-6);
 
 	@include breakpoint(lg) {
 		column-gap: var(--spacing-16);
