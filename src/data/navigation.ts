@@ -2,6 +2,8 @@ import type { Component } from 'vue'
 
 import { GitHubIcon, LinkedInIcon } from '@/components/icons'
 
+export type SectionId = 'home' | 'about-me' | 'projects' | 'skills' | 'contact'
+
 export interface NavItem {
 	i18nKey: string
 	routeName?: string

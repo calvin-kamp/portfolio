@@ -1,18 +1,28 @@
 <script setup lang="ts">
+import type { SectionId } from '@data/navigation'
+
 import { useId } from 'vue'
+import { I18nT, useI18n } from 'vue-i18n'
 
 interface Props {
-	title: string
-	description?: string
+	sectionId: SectionId
+	titleKey: string
+	titleHighlightKey: string
+	descriptionKey?: string
 }
 
-const props = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), {
+	descriptionKey: undefined,
+})
+
+const { t } = useI18n()
 
 const titleId = useId()
 </script>
 
 <template>
 	<section
+		:id="props.sectionId"
 		class="section"
 		:aria-labelledby="titleId"
 	>
@@ -22,14 +32,23 @@ const titleId = useId()
 					:id="titleId"
 					class="section__title"
 				>
-					{{ props.title }}
+					<I18nT
+						:keypath="props.titleKey"
+						scope="global"
+					>
+						<template #highlight>
+							<em class="section__title--highlight">
+								{{ t(props.titleHighlightKey) }}
+							</em>
+						</template>
+					</I18nT>
 				</h2>
 
 				<p
-					v-if="props.description"
+					v-if="props.descriptionKey"
 					class="section__description"
 				>
-					{{ props.description }}
+					{{ t(props.descriptionKey) }}
 				</p>
 			</hgroup>
 
@@ -47,19 +66,17 @@ const titleId = useId()
 	padding-block: var(--spacing-24);
 
 	&__header {
-		@include flex($direction: column, $gap: var(--spacing-3));
-
-		margin-block-end: var(--spacing-5);
-	}
-
-	&__title {
-		color: var(--color-primary);
+		@include flex($direction: column, $gap: var(--spacing-5));
 	}
 
 	&__description {
 		@include text-style("lead");
 
 		color: var(--color-muted-foreground);
+	}
+
+	&__wrapper {
+		@include flex($direction: column, $gap: var(--spacing-12));
 	}
 }
 </style>

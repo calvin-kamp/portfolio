@@ -15,7 +15,12 @@ interface Props {
 	class?: HTMLAttributes['class']
 }
 
-const props = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), {
+	icon: undefined,
+	iconSize: 16,
+	tilt: 0,
+	class: undefined,
+})
 
 const modifierClasses = computed<string[]>(() => {
 	return buildModifierClasses('sticker', [props.color])
@@ -44,7 +49,7 @@ const modifierClasses = computed<string[]>(() => {
 .sticker {
 	--sticker-background: var(--color-card);
 
-	@include flex($gap: var(--spacing-2));
+	@include flex($items: center, $gap: var(--spacing-2));
 	@include text-style("ui-sm");
 
 	transform: rotate(var(--tilt));
@@ -53,6 +58,7 @@ const modifierClasses = computed<string[]>(() => {
 	background-color: var(--sticker-background);
 	border: $border-width-strong solid var(--color-ink);
 	border-radius: var(--radius-pill);
+	color: var(--color-ink);
 
 	&--sun {
 		--sticker-background: var(--color-sun);
