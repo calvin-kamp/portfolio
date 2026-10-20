@@ -24,7 +24,7 @@ const { t } = useI18n()
 @use "@styles/abstracts" as *;
 
 .fact {
-	@include flex($direction: column, $gap: var(--spacing-1));
+	@include flex($direction: column, $items: baseline, $gap: var(--spacing-1));
 
 	padding-block: var(--spacing-4);
 	border-bottom: $border-width-base solid var(--color-border);
