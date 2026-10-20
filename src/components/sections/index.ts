@@ -1,5 +1,5 @@
 export { default as AboutSection } from './about/AboutSection.vue'
-export { default as ContactSection } from './ContactSection.vue'
+export { default as ContactSection } from './contact/ContactSection.vue'
 export { default as HeroSection } from './HeroSection.vue'
 export { default as ProjectsSection } from './ProjectsSection.vue'
 export { default as SkillsSection } from './SkillsSection.vue'

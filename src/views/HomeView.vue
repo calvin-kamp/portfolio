@@ -1,9 +1,12 @@
 <script setup lang="ts">
-import { AboutSection, HeroSection, SkillsSection } from '@/components/sections'
+import { AboutSection, ContactSection, HeroSection, SkillsSection } from '@/components/sections'
 </script>
 
 <template>
 	<HeroSection />
 	<AboutSection />
-	<SkillsSection />
+	<!--
+		<SkillsSection />
+		-->
+	<ContactSection />
 </template>
