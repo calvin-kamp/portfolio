@@ -31,7 +31,7 @@
 	text-underline-offset: $text-underline-offset;
 	transition: color $duration-fast $ease-standard;
 
-	@include hoverable {
+	@include hover-focus {
 		color: var(--color-primary-hover);
 		text-decoration-thickness: 2px;
 	}
