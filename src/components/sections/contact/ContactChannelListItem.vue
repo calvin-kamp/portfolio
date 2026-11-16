@@ -43,18 +43,13 @@ const { t } = useI18n()
 	width: 100%;
 	padding: var(--spacing-3) var(--spacing-2);
 	transition:
-		background-color $duration-fast $ease-out,
-		color $duration-fast $ease-out;
+		background-color $duration-fast $ease-standard,
+		color $duration-fast $ease-standard;
 
-	@include hoverable {
+	// Phone, mail and brand icons have no direction, so only the colors change.
+	@include hover-focus {
 		background-color: var(--color-sun);
 		color: var(--color-ink);
-
-		.channel__icon,
-		.channel__label,
-		.channel__value {
-			translate: var(--spacing-2) 0;
-		}
 	}
 
 	&:focus-visible {
@@ -78,12 +73,6 @@ const { t } = useI18n()
 			flex: 1;
 			min-width: 0;
 		}
-	}
-
-	&__icon,
-	&__label,
-	&__value {
-		transition: translate $duration-fast $ease-out;
 	}
 
 	&__label {

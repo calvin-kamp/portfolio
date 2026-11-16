@@ -57,7 +57,10 @@ const titleId = useId()
 					>
 						{{ t('pages.landing.hero.actions.projects') }}
 
-						<BaseIcon :icon="ArrowRightIcon" />
+						<BaseIcon
+							:icon="ArrowRightIcon"
+							motion="right"
+						/>
 					</BaseButton>
 
 					<BaseButton
@@ -66,7 +69,10 @@ const titleId = useId()
 						:href="getCvPath"
 						download
 					>
-						<BaseIcon :icon="DownloadIcon" />
+						<BaseIcon
+							:icon="DownloadIcon"
+							motion="down"
+						/>
 
 						{{ t('pages.landing.hero.actions.downloadCV') }}
 					</BaseButton>
@@ -322,4 +328,5 @@ const titleId = useId()
 		@include flex($wrap: wrap, $gap: var(--spacing-3));
 	}
 }
+
 </style>

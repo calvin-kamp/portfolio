@@ -44,6 +44,7 @@ const { t } = useI18n()
 					<BaseIcon
 						:icon="ArrowRightIcon"
 						:size="20"
+						motion="right"
 					/>
 				</BaseLink>
 			</li>
