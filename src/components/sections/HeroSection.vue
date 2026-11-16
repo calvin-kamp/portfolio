@@ -212,6 +212,58 @@ const titleId = useId()
 	padding-block: calc(var(--header-height) + var(--spacing-12)) var(--spacing-12);
 	overflow: hidden;
 
+	// Page start, once: heading, text, buttons, portrait, then the stickers pop up.
+	// Pure CSS, so nothing waits for JavaScript. Without motion everything is there right away.
+	@include motion-safe {
+		&__title,
+		&__lead,
+		&__actions,
+		&__media,
+		&__checker-board,
+		&__leaf,
+		&__doodle {
+			animation: hero-enter $duration-slow $ease-out both;
+			animation-delay: calc(var(--enter-index) * #{$stagger-step});
+		}
+
+		&__sticker {
+			animation: hero-pop $duration-base $ease-out both;
+			animation-delay: calc(var(--enter-index) * #{$stagger-step});
+		}
+
+		&__title {
+			--enter-index: 0;
+		}
+
+		&__lead {
+			--enter-index: 1;
+		}
+
+		&__actions {
+			--enter-index: 2;
+		}
+
+		// Portrait with its decoration.
+		&__media,
+		&__checker-board,
+		&__leaf,
+		&__doodle {
+			--enter-index: 3;
+		}
+
+		&__sticker--1 {
+			--enter-index: 4;
+		}
+
+		&__sticker--2 {
+			--enter-index: 5;
+		}
+
+		&__sticker--3 {
+			--enter-index: 6;
+		}
+	}
+
 	&__wrapper {
 		align-items: center;
 		row-gap: var(--spacing-8);
@@ -329,4 +381,19 @@ const titleId = useId()
 	}
 }
 
+@keyframes hero-enter {
+	from {
+		translate: 0 var(--spacing-4);
+		opacity: 0;
+	}
+}
+
+// Ends at the sticker's own tilt.
+@keyframes hero-pop {
+	from {
+		rotate: 0deg;
+		scale: $pop-scale;
+		opacity: 0;
+	}
+}
 </style>
