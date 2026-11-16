@@ -82,15 +82,6 @@
 	}
 }
 
-/// Hover styles only on devices with a real hover (no sticky hover on touch).
-@mixin hoverable {
-	@media (hover: hover) and (pointer: fine) {
-		&:hover {
-			@content;
-		}
-	}
-}
-
 /// Same styles on hover and on keyboard focus. Hover only on devices with a real hover
 /// (no sticky hover on touch). $within: true reacts to focus anywhere inside, e.g. on a card.
 /// @example @include hover-focus { color: var(--color-primary-hover); }
