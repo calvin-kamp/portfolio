@@ -378,10 +378,21 @@ $focus-ring-offset:					3px;
 // MOTION
 // -----------------------------------------------------------------------------
 
-// base/_accessibility.scss turns everything off under prefers-reduced-motion.
+// Anything that moves, turns or scales sits in @include motion-safe.
+// base/_accessibility.scss turns everything off under prefers-reduced-motion as a safety net.
+// Distances come from the spacing scale, e.g. var(--spacing-1).
 $duration-fast:						200ms;
 $duration-base:						400ms;
 $duration-slow:						600ms;
 
 $ease-standard:						cubic-bezier(0.2, 0, 0, 1);
 $ease-out:							cubic-bezier(0.16, 1, 0.3, 1);
+
+$press-scale:						0.97;			// buttons while pressed
+$hover-scale:						1.02;			// image in the featured project card
+$pop-scale:							0.6;			// start size of the hero stickers
+$spin-angle:						0.5turn;		// icon of the color theme toggle
+
+// Delay between elements that appear one after another (hero start, lists on scroll).
+$stagger-step:						80ms;
+$stagger-max-index:					5;				// 6 steps (0–5), no further delay after that
