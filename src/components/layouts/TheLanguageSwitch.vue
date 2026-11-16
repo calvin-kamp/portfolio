@@ -66,14 +66,19 @@ function onChange(localeCode: AppLocale): void {
 		position: absolute;
 		top: var(--spacing-1);
 		left: var(--spacing-1);
-		transform: translateX(calc(var(--active-index, 0) * (#{$touch-target} + var(--spacing-2))));
+
+		// Position of the active language. Only the slide between them is motion.
+		translate: calc(var(--active-index, 0) * (#{$touch-target} + var(--spacing-2))) 0;
 		width: $touch-target;
 		height: $touch-target;
 		background-color: var(--color-muted);
 		border-radius: var(--radius-pill);
 		box-shadow: var(--shadow-sm);
-		transition: transform $duration-fast linear;
 		content: "";
+
+		@include motion-safe {
+			transition: translate $duration-fast $ease-out;
+		}
 	}
 
 	&__option {
@@ -94,10 +99,16 @@ function onChange(localeCode: AppLocale): void {
 			background-color $duration-fast $ease-standard,
 			color $duration-fast $ease-standard;
 
-		@include hoverable {
+		@include hover-focus {
 			background-color: var(--color-accent);
 			color: var(--color-accent-foreground);
 		}
+	}
+
+	// Focus sits on the hidden radio, so it gets the hover colors here.
+	&__input:focus-visible + &__text {
+		background-color: var(--color-accent);
+		color: var(--color-accent-foreground);
 	}
 
 	&__input:checked + &__text {

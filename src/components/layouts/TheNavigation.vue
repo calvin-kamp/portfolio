@@ -87,14 +87,18 @@ const { t } = useI18n()
 
 	// Scrolls itself on short screens, so the overlay always covers the full screen.
 	&__list {
-		transform: translateY(calc(-1 * var(--spacing-4)));
 		max-height: 100%;
 		overflow-y: auto;
-		transition: transform $duration-fast $ease-out;
+
+		// Slides down into place while the overlay fades in. Without motion it only fades.
+		@include motion-safe {
+			translate: 0 calc(-1 * var(--spacing-4));
+			transition: translate $duration-fast $ease-out;
+		}
 	}
 
 	&--open &__list {
-		transform: none;
+		translate: none;
 	}
 
 	&__item {
