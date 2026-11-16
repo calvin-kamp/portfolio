@@ -65,12 +65,14 @@ const isExternal = computed<boolean>(() => props.href?.startsWith('http') ?? fal
 		@include focus-ring(currentcolor);
 	}
 
+	// Text links never move: only color and underline change. Icons inside move via BaseIcon's motion.
 	&--underlined {
 		text-decoration: underline;
 		text-decoration-thickness: 1px;
 		text-underline-offset: $text-underline-offset;
+		transition: color $duration-fast $ease-standard;
 
-		@include hoverable {
+		@include hover-focus {
 			color: var(--color-primary-hover);
 			text-decoration-thickness: 2px;
 		}

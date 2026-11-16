@@ -81,10 +81,23 @@ const modifierClasses = computed<string[]>(() => {
 		border-color $duration-fast $ease-standard,
 		color $duration-fast $ease-standard;
 
-	@include hoverable {
+	@include hover-focus {
 		background-color: var(--background-color-hover);
 		border-color: var(--border-color-hover);
 		color: var(--foreground-color-hover);
+	}
+
+	// Pressed: short push in. Hover never moves the button itself, disabled buttons stay still.
+	@include motion-safe {
+		transition:
+			background-color $duration-fast $ease-standard,
+			border-color $duration-fast $ease-standard,
+			color $duration-fast $ease-standard,
+			scale $duration-fast $ease-out;
+
+		&:active:not(:disabled, [aria-disabled="true"]) {
+			scale: $press-scale;
+		}
 	}
 
 	&--primary {
