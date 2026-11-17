@@ -23,22 +23,21 @@ const errorId = `${fieldId}-error`
 	>
 		<div
 			class="field"
-			role="group"
-			:aria-invalid="!!errors"
+			:class="{ 'field--invalid': errors.length > 0 }"
 		>
-			<!-- eslint-disable vuejs-accessibility/label-has-for-->
 			<label
 				:for="fieldId"
 				class="field__label"
 			>
 				{{ props.label }}
 			</label>
-			<!-- eslint-enable vuejs-accessibility/label-has-for-->
 
 			<textarea
 				:id="fieldId"
 				v-bind="field"
-				class="field__control"
+				class="field__control field__control--textarea"
+				:aria-invalid="errors.length > 0"
+				:aria-describedby="errors.length ? errorId : undefined"
 			></textarea>
 
 			<div
@@ -76,32 +75,3 @@ const errorId = `${fieldId}-error`
 		</div>
 	</VeeField>
 </template>
-
-<style lang="scss" scoped>
-@use "@styles/abstracts" as *;
-
-.field {
-	@include flex($direction: column, $gap: var(--spacing-2));
-
-	&__label {
-		@include text-style("ui-sm");
-	}
-
-	&__control {
-		min-height: get-rem(144px);
-		padding: var(--spacing-3) var(--spacing-4);
-		border: $border-width-strong solid var(--color-input-border);
-	}
-
-	&__errors {
-		@include flex($gap: var(--spacing-2));
-		@include text-style("ui-sm");
-
-		color: var(--color-destructive);
-	}
-
-	&__error-icon {
-		margin-block-start: get-rem(2px);
-	}
-}
-</style>
