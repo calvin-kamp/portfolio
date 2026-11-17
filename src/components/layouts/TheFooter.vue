@@ -72,7 +72,7 @@ const currentYear: number = new Date().getFullYear()
 
 .footer {
 	padding-block: var(--spacing-12);
-	border-top: $border-width-base solid var(--color-border);
+	border-top: var(--border-width-base) solid var(--color-border);
 
 	&__wrapper {
 		@include flex($direction: column, $items: center, $gap: var(--spacing-6));

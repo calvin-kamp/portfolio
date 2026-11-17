@@ -1,5 +1,9 @@
 @use "@styles/abstracts" as *;
 
+$grid-columns: 12;
+
+$grid-breakpoints: "md", "lg";
+
 // Columns only. Max width and side padding come from .container.
 // Standalone: class="container grid-wrap". Inside an existing container: class="grid-wrap".
 .grid-wrap {

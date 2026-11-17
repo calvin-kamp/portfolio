@@ -44,7 +44,7 @@ const modifierClasses = computed<string[]>(() => {
 	@include flex($direction: var(--direction), $gap: var(--gap));
 
 	padding: var(--padding);
-	border: $border-width-base solid var(--color-border);
+	border: var(--border-width-base) solid var(--color-border);
 	border-radius: var(--radius);
 
 	@include breakpoint(md) {

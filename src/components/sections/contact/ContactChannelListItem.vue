@@ -43,8 +43,8 @@ const { t } = useI18n()
 	width: 100%;
 	padding: var(--spacing-3) var(--spacing-2);
 	transition:
-		background-color $duration-fast $ease-standard,
-		color $duration-fast $ease-standard;
+		background-color var(--motion-fast) var(--ease-standard),
+		color var(--motion-fast) var(--ease-standard);
 
 	// Phone, mail and brand icons have no direction, so only the colors change.
 	@include hover-focus {
@@ -53,13 +53,13 @@ const { t } = useI18n()
 	}
 
 	&:focus-visible {
-		outline-offset: calc(-1 * #{$focus-ring-width});
+		outline-offset: calc(-1 * var(--focus-ring-width));
 	}
 
 	&__icon {
 		padding: var(--spacing-2);
 		overflow: visible;
-		border: $border-width-strong solid currentcolor;
+		border: var(--border-width-strong) solid currentcolor;
 		border-radius: var(--radius-pill);
 		box-sizing: content-box;
 	}

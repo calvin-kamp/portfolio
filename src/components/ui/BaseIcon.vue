@@ -48,27 +48,23 @@ const modifierClasses = computed<string[]>(() => {
 	&--motion-right,
 	&--motion-up-right,
 	&--motion-down {
-		@include motion-safe {
-			transition: translate $duration-fast $ease-out;
-		}
+		transition: translate var(--motion-fast) var(--ease-emphasis);
 	}
 }
 
 // The movement hangs on the button or link around the icon.
 :is(.button, .link) {
 	@include hover-focus {
-		@include motion-safe {
-			.icon--motion-right {
-				translate: var(--spacing-1) 0;
-			}
+		.icon--motion-right {
+			translate: var(--spacing-1) 0;
+		}
 
-			.icon--motion-up-right {
-				translate: var(--spacing-1) calc(-1 * var(--spacing-1));
-			}
+		.icon--motion-up-right {
+			translate: var(--spacing-1) calc(-1 * var(--spacing-1));
+		}
 
-			.icon--motion-down {
-				translate: 0 var(--spacing-1);
-			}
+		.icon--motion-down {
+			translate: 0 var(--spacing-1);
 		}
 	}
 }

@@ -37,17 +37,12 @@ const { t } = useI18n()
 .theme-toggle {
 	&__icon {
 		display: flex;
-
-		@include motion-safe {
-			transition: rotate $duration-base $ease-out;
-		}
+		transition: rotate var(--motion-medium) var(--ease-emphasis);
 	}
 
 	&[aria-pressed="true"] {
-		@include motion-safe {
-			.theme-toggle__icon {
-				rotate: $spin-angle;
-			}
+		.theme-toggle__icon {
+			rotate: $spin-angle;
 		}
 	}
 }

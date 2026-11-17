@@ -99,17 +99,9 @@
 	}
 }
 
-/// Everything that moves, turns or scales. Color and opacity changes may stay outside.
-/// @example @include motion-safe { transition: translate $duration-fast $ease-out; }
-@mixin motion-safe {
-	@media (prefers-reduced-motion: no-preference) {
-		@content;
-	}
-}
-
 @mixin focus-ring($color: var(--color-ring)) {
-	outline: tokens.$focus-ring-width solid $color;
-	outline-offset: tokens.$focus-ring-offset;
+	outline: var(--focus-ring-width) solid $color;
+	outline-offset: var(--focus-ring-offset);
 }
 
 /// Hidden visually, still read by screen readers.

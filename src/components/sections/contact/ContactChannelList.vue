@@ -22,10 +22,10 @@ import { contactChannels } from '@data/contact'
 .channels {
 	@include flex($direction: column);
 
-	border-block-start: $border-width-strong solid currentcolor;
+	border-block-start: var(--border-width-strong) solid currentcolor;
 
 	&__item {
-		border-block-end: $border-width-strong solid currentcolor;
+		border-block-end: var(--border-width-strong) solid currentcolor;
 	}
 }
 </style>

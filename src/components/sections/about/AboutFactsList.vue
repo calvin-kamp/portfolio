@@ -20,6 +20,6 @@ import { aboutFacts } from '@data/about'
 .facts {
 	@include flex($direction: column, $gap: var(--spacing-3));
 
-	border-top: $border-width-strong solid var(--color-border);
+	border-top: var(--border-width-strong) solid var(--color-border);
 }
 </style>

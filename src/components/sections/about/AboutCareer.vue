@@ -42,7 +42,7 @@ const { t } = useI18n()
 		position: absolute;
 		inset-block: var(--spacing-2);
 		inset-inline-start: var(--spacing-2);
-		width: $border-width-strong;
+		width: var(--border-width-strong);
 		background-color: currentcolor;
 		content: "";
 	}
@@ -55,11 +55,11 @@ const { t } = useI18n()
 		&::before {
 			position: absolute;
 			inset-block-start: var(--spacing-1);
-			inset-inline-start: calc(-1 * var(--spacing-8) + #{$border-width-base});
+			inset-inline-start: calc(-1 * var(--spacing-8) + var(--border-width-base));
 			width: get-rem(16px);
 			height: get-rem(16px);
 			background: var(--color-foreground);
-			border: $border-width-strong solid var(--color-background);
+			border: var(--border-width-strong) solid var(--color-background);
 			border-radius: var(--radius-pill);
 			content: "";
 		}

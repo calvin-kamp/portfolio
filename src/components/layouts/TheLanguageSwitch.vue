@@ -68,17 +68,14 @@ function onChange(localeCode: AppLocale): void {
 		left: var(--spacing-1);
 
 		// Position of the active language. Only the slide between them is motion.
-		translate: calc(var(--active-index, 0) * (#{$touch-target} + var(--spacing-2))) 0;
-		width: $touch-target;
-		height: $touch-target;
+		translate: calc(var(--active-index, 0) * (var(--touch-target) + var(--spacing-2))) 0;
+		width: var(--touch-target);
+		height: var(--touch-target);
 		background-color: var(--color-muted);
 		border-radius: var(--radius-pill);
 		box-shadow: var(--shadow-sm);
+		transition: translate var(--motion-fast) var(--ease-emphasis);
 		content: "";
-
-		@include motion-safe {
-			transition: translate $duration-fast $ease-out;
-		}
 	}
 
 	&__option {
@@ -91,13 +88,13 @@ function onChange(localeCode: AppLocale): void {
 		@include flex($type: inline-flex, $items: center, $justify: center);
 		@include text-style("label");
 
-		width: $touch-target;
-		height: $touch-target;
+		width: var(--touch-target);
+		height: var(--touch-target);
 		border-radius: var(--radius-pill);
 		color: var(--color-foreground);
 		transition:
-			background-color $duration-fast $ease-standard,
-			color $duration-fast $ease-standard;
+			background-color var(--motion-fast) var(--ease-standard),
+			color var(--motion-fast) var(--ease-standard);
 
 		@include hover-focus {
 			background-color: var(--color-accent);

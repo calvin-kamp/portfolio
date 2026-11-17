@@ -27,7 +27,7 @@ const { t } = useI18n()
 	@include flex($direction: column, $items: baseline, $gap: var(--spacing-1));
 
 	padding-block: var(--spacing-4);
-	border-bottom: $border-width-base solid var(--color-border);
+	border-bottom: var(--border-width-base) solid var(--color-border);
 
 	@include breakpoint(md) {
 		flex-direction: row;

@@ -1,12 +1,13 @@
 @use "sass:map";
 
-// Design tokens. Emits no CSS.
-// Frequently used values (spacing, radius, colors, heading sizes) are output
-// as CSS custom properties in themes/, everything else is used as SCSS variable.
+// Build-time tokens. Emits no CSS.
+// Shared values are CSS custom properties (themes/). SCSS only where the build needs it:
+// media query conditions, maps and loops that generate CSS, functions and mixins.
+// A value used in one place is no variable at all and stays in that place.
 
 
 // -----------------------------------------------------------------------------
-// LAYOUT
+// BREAKPOINTS
 // -----------------------------------------------------------------------------
 
 $breakpoints: (
@@ -16,40 +17,14 @@ $breakpoints: (
 	"xl":							90rem,			// 1440px
 );
 
-// Minimum size of anything clickable (WCAG 2.5.5).
-$touch-target:						2.75rem;		// 44px
-
-// Anchor targets land below it (scroll-padding in base/_elements.scss).
-$header-height:						3.75rem;		// 60px
-
-// 1200px content + 2 × desktop padding (padding sits inside the max-width).
-$container-max-width:				80rem;			// 1280px
-$container-padding-x-mobile:		1rem;			// 16px
-$container-padding-x-tablet:		2rem;			// 32px
-$container-padding-x-desktop:		3rem;			// 48px
-
-$grid-columns:						12;
-
-// Breakpoints from $breakpoints that get responsive grid classes (g-col-md-6, …).
-$grid-breakpoints:					"md", "lg";
-
-$z-base:							1;
-$z-two:								2;
-$z-header:							10;
-$z-skip-link:						20;
-
-$border-width-base:					1px;
-$border-width-strong:				2px;
-
 
 // -----------------------------------------------------------------------------
 // SPACING → --spacing-*
 // -----------------------------------------------------------------------------
 
-// Tailwind scale: step × 0.25rem. --spacing-4 = 1rem, --spacing-96 = 24rem.
+// Tailwind scale: step × 0.25rem. --spacing-4 = 1rem, --spacing-28 = 7rem.
 $spacing-unit:						0.25rem;
-$spacing-steps:						0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 20, 24,
-									28, 32, 36, 40, 44, 48, 52, 56, 60, 64, 72, 80, 96;
+$spacing-steps:						1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 20, 24, 28;
 
 
 // -----------------------------------------------------------------------------
@@ -58,11 +33,9 @@ $spacing-steps:						0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 20, 24,
 
 $radii: (
 	"xs":							0.25rem,		// 4px
-	"sm":							0.5rem,			// 8px
 	"md":							0.75rem,		// 12px
 	"lg":							1.25rem,		// 20px
 	"xl":							1.75rem,		// 28px
-	"2xl":							2.5rem,			// 40px
 	"pill":							9999px,
 );
 
@@ -156,9 +129,6 @@ $font-weight-medium:				500;			// mono labels, intro paragraph
 $font-weight-semibold:				600;			// buttons, stickers, links, form labels, italic heading parts
 $font-weight-bold:					700;			// headings
 
-// Body text and form controls. Never below 16px, also prevents auto-zoom on iOS.
-$font-size-body:					1.125rem;		// 18px
-
 $line-height-tighter:				1.05;			// h1, h2, navigation
 $line-height-tight:					1.15;			// h3 to h6
 $line-height-snug:					1.4;			// lead, intro, small text, UI, labels
@@ -167,8 +137,6 @@ $line-height-default:				1.5;			// running text
 $tracking-tight:					-0.025em;		// everything in the heading font
 $tracking-normal:					0;
 $tracking-wide:						0.08em;			// uppercase mono labels
-
-$text-underline-offset:				0.2em;
 
 // Type scale. Read via get-type-scale("2xl").
 $type-scale: (
@@ -327,7 +295,7 @@ $text-styles: (
 		"tracking":					$tracking-normal,
 	),
 
-		// Short bold titles in the body font: path steps, tech names, contact values, status pill.
+	// Short bold titles in the body font: path steps, tech names, contact values, status pill.
 	"ui-title": (
 		"family":					"body",
 		"size": (
@@ -367,32 +335,20 @@ $text-styles: (
 
 
 // -----------------------------------------------------------------------------
-// FOCUS
+// Z-INDEX
 // -----------------------------------------------------------------------------
 
-$focus-ring-width:					3px;
-$focus-ring-offset:					3px;
+$z-base:							1;
+$z-two:								2;
+$z-header:							10;
+$z-skip-link:						20;
 
 
 // -----------------------------------------------------------------------------
 // MOTION
 // -----------------------------------------------------------------------------
 
-// Anything that moves, turns or scales sits in @include motion-safe.
-// base/_accessibility.scss turns everything off under prefers-reduced-motion as a safety net.
-// Distances come from the spacing scale, e.g. var(--spacing-1).
-$duration-fast:						200ms;
-$duration-base:						400ms;
-$duration-slow:						600ms;
-
-$ease-standard:						cubic-bezier(0.2, 0, 0, 1);
-$ease-out:							cubic-bezier(0.16, 1, 0.3, 1);
-
 $press-scale:						0.97;			// buttons while pressed
-$hover-scale:						1.02;			// image in the featured project card
 $pop-scale:							0.6;			// start size of the hero stickers
 $spin-angle:						0.5turn;		// icon of the color theme toggle
-
-// Delay between elements that appear one after another (hero start, lists on scroll).
-$stagger-step:						80ms;
 $stagger-max-index:					5;				// 6 steps (0–5), no further delay after that

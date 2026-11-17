@@ -213,55 +213,53 @@ const titleId = useId()
 	overflow: hidden;
 
 	// Page start, once: heading, text, buttons, portrait, then the stickers pop up.
-	// Pure CSS, so nothing waits for JavaScript. Without motion everything is there right away.
-	@include motion-safe {
-		&__title,
-		&__lead,
-		&__actions,
-		&__media,
-		&__checker-board,
-		&__leaf,
-		&__doodle {
-			animation: hero-enter $duration-slow $ease-out both;
-			animation-delay: calc(var(--enter-index) * #{$stagger-step});
-		}
+	// Pure CSS, so nothing waits for JavaScript. Under reduced motion everything is there right away.
+	&__title,
+	&__lead,
+	&__actions,
+	&__media,
+	&__checker-board,
+	&__leaf,
+	&__doodle {
+		animation: hero-enter var(--motion-slow) var(--ease-emphasis) both;
+		animation-delay: calc(var(--enter-index) * var(--motion-stagger));
+	}
 
-		&__sticker {
-			animation: hero-pop $duration-base $ease-out both;
-			animation-delay: calc(var(--enter-index) * #{$stagger-step});
-		}
+	&__sticker {
+		animation: hero-pop var(--motion-medium) var(--ease-emphasis) both;
+		animation-delay: calc(var(--enter-index) * var(--motion-stagger));
+	}
 
-		&__title {
-			--enter-index: 0;
-		}
+	&__title {
+		--enter-index: 0;
+	}
 
-		&__lead {
-			--enter-index: 1;
-		}
+	&__lead {
+		--enter-index: 1;
+	}
 
-		&__actions {
-			--enter-index: 2;
-		}
+	&__actions {
+		--enter-index: 2;
+	}
 
-		// Portrait with its decoration.
-		&__media,
-		&__checker-board,
-		&__leaf,
-		&__doodle {
-			--enter-index: 3;
-		}
+	// Portrait with its decoration.
+	&__media,
+	&__checker-board,
+	&__leaf,
+	&__doodle {
+		--enter-index: 3;
+	}
 
-		&__sticker--1 {
-			--enter-index: 4;
-		}
+	&__sticker--1 {
+		--enter-index: 4;
+	}
 
-		&__sticker--2 {
-			--enter-index: 5;
-		}
+	&__sticker--2 {
+		--enter-index: 5;
+	}
 
-		&__sticker--3 {
-			--enter-index: 6;
-		}
+	&__sticker--3 {
+		--enter-index: 6;
 	}
 
 	&__wrapper {
@@ -318,7 +316,7 @@ const titleId = useId()
 		z-index: $z-base;
 		aspect-ratio: 3/4;
 		overflow: hidden;
-		border: $border-width-strong solid var(--color-border);
+		border: var(--border-width-strong) solid var(--color-border);
 		border-radius: var(--arch-radius);
 	}
 
@@ -352,7 +350,7 @@ const titleId = useId()
 		inset-inline-start: var(--spacing-8);
 		width: calc(100% - var(--spacing-8));
 		height: calc(100% - var(--spacing-12));
-		border: $border-width-strong solid var(--color-border);
+		border: var(--border-width-strong) solid var(--color-border);
 		border-radius: var(--arch-radius);
 	}
 

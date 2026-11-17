@@ -44,10 +44,10 @@ const doodle: Doodle = {
 
 .tech-stack {
 	&__list {
-		gap: $border-width-strong;
+		gap: var(--border-width-strong);
 		overflow: hidden;
 		background-color: var(--color-foreground);
-		border: $border-width-strong solid var(--color-foreground);
+		border: var(--border-width-strong) solid var(--color-foreground);
 		border-radius: var(--radius-lg);
 
 		@include breakpoint(md) {

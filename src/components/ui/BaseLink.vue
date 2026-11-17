@@ -57,7 +57,7 @@ const isExternal = computed<boolean>(() => props.href?.startsWith('http') ?? fal
 .link {
 	@include flex($type: inline-flex, $items: center, $gap: var(--spacing-2));
 
-	min-height: $touch-target;
+	min-height: var(--touch-target);
 	color: inherit;
 	text-decoration: none;
 
@@ -69,8 +69,8 @@ const isExternal = computed<boolean>(() => props.href?.startsWith('http') ?? fal
 	&--underlined {
 		text-decoration: underline;
 		text-decoration-thickness: 1px;
-		text-underline-offset: $text-underline-offset;
-		transition: color $duration-fast $ease-standard;
+		text-underline-offset: var(--text-underline-offset);
+		transition: color var(--motion-fast) var(--ease-standard);
 
 		@include hover-focus {
 			color: var(--color-primary-hover);

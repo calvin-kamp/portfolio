@@ -1,40 +1,38 @@
 @use "../abstracts" as *;
 
 // Fade in on scroll, once. v-reveal adds .is-revealed when the element enters the viewport.
-// Only with motion allowed: under prefers-reduced-motion everything is visible right away.
+// Under prefers-reduced-motion the elements appear at once when revealed (base/_accessibility.scss).
 
 // .reveal: a single element.
 // .reveal-group: a list. v-reveal sits on the list, its .reveal-group__item elements appear
 // one after another. The index comes from the direct children, so an item may sit deeper,
 // e.g. the content inside a tile.
 
-@include motion-safe {
-	.reveal,
-	.reveal-group__item {
-		translate: 0 var(--spacing-4);
-		opacity: 0;
-		transition:
-			opacity $duration-slow $ease-out,
-			translate $duration-slow $ease-out;
-	}
+.reveal,
+.reveal-group__item {
+	translate: 0 var(--spacing-4);
+	opacity: 0;
+	transition:
+		opacity var(--motion-slow) var(--ease-emphasis),
+		translate var(--motion-slow) var(--ease-emphasis);
+}
 
-	.reveal.is-revealed,
-	.reveal-group.is-revealed .reveal-group__item {
-		translate: none;
-		opacity: 1;
-	}
+.reveal.is-revealed,
+.reveal-group.is-revealed .reveal-group__item {
+	translate: none;
+	opacity: 1;
+}
 
-	.reveal-group > * {
-		--reveal-index: #{$stagger-max-index};
+.reveal-group > * {
+	--reveal-index: #{$stagger-max-index};
 
-		@for $index from 0 to $stagger-max-index {
-			&:nth-child(#{$index + 1}) {
-				--reveal-index: #{$index};
-			}
+	@for $index from 0 to $stagger-max-index {
+		&:nth-child(#{$index + 1}) {
+			--reveal-index: #{$index};
 		}
 	}
+}
 
-	.reveal-group__item {
-		transition-delay: calc(var(--reveal-index, 0) * #{$stagger-step});
-	}
+.reveal-group__item {
+	transition-delay: calc(var(--reveal-index, 0) * var(--motion-stagger));
 }

@@ -68,18 +68,19 @@ const modifierClasses = computed<string[]>(() => {
 	@include text-style("ui");
 
 	max-width: 100%;
-	min-height: $touch-target;
+	min-height: var(--touch-target);
 	padding-inline: var(--padding-x);
 	background-color: var(--background-color);
-	border: $border-width-base solid var(--border-color);
+	border: var(--border-width-base) solid var(--border-color);
 	border-radius: var(--radius-pill);
 	color: var(--foreground-color);
 	text-align: center;
 	text-decoration: none;
 	transition:
-		background-color $duration-fast $ease-standard,
-		border-color $duration-fast $ease-standard,
-		color $duration-fast $ease-standard;
+		background-color var(--motion-fast) var(--ease-standard),
+		border-color var(--motion-fast) var(--ease-standard),
+		color var(--motion-fast) var(--ease-standard),
+		scale var(--motion-fast) var(--ease-emphasis);
 
 	@include hover-focus {
 		background-color: var(--background-color-hover);
@@ -88,16 +89,8 @@ const modifierClasses = computed<string[]>(() => {
 	}
 
 	// Pressed: short push in. Hover never moves the button itself, disabled buttons stay still.
-	@include motion-safe {
-		transition:
-			background-color $duration-fast $ease-standard,
-			border-color $duration-fast $ease-standard,
-			color $duration-fast $ease-standard,
-			scale $duration-fast $ease-out;
-
-		&:active:not(:disabled, [aria-disabled="true"]) {
-			scale: $press-scale;
-		}
+	&:active:not(:disabled, [aria-disabled="true"]) {
+		scale: $press-scale;
 	}
 
 	&--primary {
@@ -135,7 +128,7 @@ const modifierClasses = computed<string[]>(() => {
 	&--icon {
 		--padding-x: 0;
 
-		min-width: $touch-target;
+		min-width: var(--touch-target);
 		aspect-ratio: 1;
 	}
 

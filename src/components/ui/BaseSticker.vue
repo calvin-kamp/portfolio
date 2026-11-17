@@ -57,7 +57,7 @@ const modifierClasses = computed<string[]>(() => {
 	padding-block: var(--spacing-2);
 	padding-inline: var(--spacing-4);
 	background-color: var(--sticker-background);
-	border: $border-width-strong solid var(--color-ink);
+	border: var(--border-width-strong) solid var(--color-ink);
 	border-radius: var(--radius-pill);
 	color: var(--color-ink);
 
