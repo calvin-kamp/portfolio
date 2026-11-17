@@ -2,15 +2,13 @@ import type { Component } from 'vue'
 
 import { GitHubIcon, LinkedInIcon } from '@components/icons'
 
-export type SectionId = 'home' | 'about-me' | 'projects' | 'tech-stack' | 'contact'
-
-export interface NavItem {
+interface NavItem {
 	i18nKey: string
 	routeName?: string
 	hash?: string
 }
 
-export interface SocialLink {
+interface SocialLink {
 	icon: Component
 	label: string
 	href: string
@@ -19,19 +17,19 @@ export interface SocialLink {
 export const mainNavigation: NavItem[] = [
 	{
 		i18nKey: 'home',
-		hash: '#body',
+		hash: '#home',
+	},
+	{
+		i18nKey: 'projects',
+		hash: '#projects',
 	},
 	{
 		i18nKey: 'about',
 		hash: '#about-me',
 	},
 	{
-		i18nKey: 'skills',
-		hash: '#skills',
-	},
-	{
-		i18nKey: 'projects',
-		hash: '#projects',
+		i18nKey: 'techStack',
+		hash: '#tech-stack',
 	},
 	{
 		i18nKey: 'contact',

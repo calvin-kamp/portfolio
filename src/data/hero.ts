@@ -3,7 +3,7 @@ import type { Component } from 'vue'
 
 import { CheckIcon, FlameIcon, MapPinIcon } from '@lucide/vue'
 
-export interface HeroSticker {
+interface HeroSticker {
 	i18nKey: string
 	icon: Component
 	color: AccentColor

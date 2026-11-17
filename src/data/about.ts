@@ -1,17 +1,11 @@
-export interface AboutParagraph {
-	i18nKey: string
-}
+import type { AboutFact } from '@interfaces/about'
 
-export interface AboutFact {
-	i18nKey: string
-}
-
-export const aboutParagraphs: string[] = ['fullstack', 'accessibility']
-
-export interface CareerStep {
+interface CareerStep {
 	i18nKey: string
 	current?: boolean
 }
+
+export const aboutParagraphs: string[] = ['fullstack', 'accessibility']
 
 export const aboutFacts: AboutFact[] = [
 	{
