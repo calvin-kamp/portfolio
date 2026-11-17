@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Technology } from '@data/tech-stack'
+import type { Technology } from '@interfaces/tech-stack'
 
 import { useI18n } from 'vue-i18n'
 

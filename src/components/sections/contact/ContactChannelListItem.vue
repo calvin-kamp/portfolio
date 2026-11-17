@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ContactChannel } from '@data/contact'
+import type { ContactChannel } from '@interfaces/contact'
 
 import { useI18n } from 'vue-i18n'
 

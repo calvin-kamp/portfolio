@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import type { SectionId } from '@data/navigation'
 import type { Doodle } from '@interfaces/decoration'
 
 import { useId } from 'vue'
 import { I18nT, useI18n } from 'vue-i18n'
 
 import BaseDoodle from './BaseDoodle.vue'
+
+type SectionId = 'home' | 'about-me' | 'projects' | 'tech-stack' | 'contact'
 
 interface Props {
 	sectionId: SectionId

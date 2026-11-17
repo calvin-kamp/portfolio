@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { AccentColor } from '@interfaces/decoration'
 import type { Component } from 'vue'
 
 import { CameraIcon, ChefHatIcon, FlameIcon, GamepadIcon } from '@lucide/vue'
@@ -11,7 +12,7 @@ const { t } = useI18n()
 interface Hobby {
 	icon: Component
 	name: string
-	color: 'sun' | 'sky' | 'ginger' | 'lime' | 'paper'
+	color: AccentColor
 	tilt: number
 }
 

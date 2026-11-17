@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { AboutFact } from '@data/about'
+import type { AboutFact } from '@interfaces/about'
 
 import { useI18n } from 'vue-i18n'
 
