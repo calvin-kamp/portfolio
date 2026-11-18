@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { MenuIcon, XIcon } from '@lucide/vue'
-import { ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import TheLanguageSwitch from './TheLanguageSwitch.vue'
@@ -9,6 +9,8 @@ import TheThemeToggle from './TheThemeToggle.vue'
 import { BaseButton, BaseIcon } from '@components/ui'
 
 const showNavigation = ref<boolean>(false)
+
+const menuButton = useTemplateRef<InstanceType<typeof BaseButton>>('menuButton')
 
 const { t } = useI18n()
 
@@ -19,6 +21,34 @@ function toggleNavigation(): void {
 function closeNavigation(): void {
 	showNavigation.value = false
 }
+
+function onKeydown(event: KeyboardEvent): void {
+	if (event.key !== 'Escape' || !showNavigation.value) return
+
+	closeNavigation()
+	menuButton.value?.$el.focus()
+}
+
+function setPageInert(isInert: boolean): void {
+	for (const element of document.querySelectorAll('main, footer')) {
+		element.toggleAttribute('inert', isInert)
+	}
+}
+
+watch(showNavigation, (isOpen) => {
+	document.documentElement.classList.toggle('is-scroll-locked', isOpen)
+	setPageInert(isOpen)
+})
+
+onMounted(() => {
+	document.addEventListener('keydown', onKeydown)
+})
+
+onBeforeUnmount(() => {
+	document.removeEventListener('keydown', onKeydown)
+	document.documentElement.classList.remove('is-scroll-locked')
+	setPageInert(false)
+})
 </script>
 
 <template>
@@ -30,6 +60,7 @@ function closeNavigation(): void {
 				<TheThemeToggle />
 
 				<BaseButton
+					ref="menuButton"
 					variant="ghost"
 					size="icon"
 					:aria-expanded="showNavigation"
@@ -75,6 +106,7 @@ function closeNavigation(): void {
 		border: var(--border-width-base) solid var(--color-border);
 		border-radius: var(--radius-pill);
 		box-shadow: var(--shadow-md);
+		animation: header-enter var(--motion-slow) var(--ease-emphasis) both;
 		pointer-events: auto;
 
 		&::before {
@@ -90,6 +122,13 @@ function closeNavigation(): void {
 
 	&__controls {
 		@include flex($items: center, $gap: var(--spacing-2));
+	}
+}
+
+@keyframes header-enter {
+	from {
+		translate: 0 calc(-1 * var(--spacing-4));
+		opacity: 0;
 	}
 }
 </style>

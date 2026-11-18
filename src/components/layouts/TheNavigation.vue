@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ArrowRightIcon } from '@lucide/vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { BaseIcon, BaseLink } from '@components/ui'
@@ -17,6 +18,34 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
+
+const currentHash = ref<string>()
+
+function updateCurrentHash(): void {
+	const isAtEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 1
+	let current: string | undefined
+
+	for (const navItem of mainNavigation) {
+		const section = navItem.hash ? document.querySelector(navItem.hash) : null
+
+		if (section && (isAtEnd || section.getBoundingClientRect().top <= window.innerHeight / 2)) {
+			current = navItem.hash
+		}
+	}
+
+	currentHash.value = current
+}
+
+onMounted(() => {
+	window.addEventListener('scroll', updateCurrentHash, { passive: true })
+	window.addEventListener('resize', updateCurrentHash, { passive: true })
+	updateCurrentHash()
+})
+
+onBeforeUnmount(() => {
+	window.removeEventListener('scroll', updateCurrentHash)
+	window.removeEventListener('resize', updateCurrentHash)
+})
 </script>
 
 <template>
@@ -28,15 +57,17 @@ const { t } = useI18n()
 	>
 		<ul class="navigation__list container">
 			<li
-				v-for="navItem in mainNavigation"
+				v-for="(navItem, index) in mainNavigation"
 				:key="navItem.i18nKey"
 				class="navigation__item"
+				:style="{ '--item-index': index }"
 			>
 				<BaseLink
 					variant="no-decoration"
 					class="navigation__link"
 					route-name="home"
 					:hash="navItem.hash"
+					:aria-current="navItem.hash === currentHash ? 'location' : undefined"
 					@click="emit('navigate')"
 				>
 					{{ t(`layout.header.navigation.${navItem.i18nKey}`) }}
@@ -63,12 +94,17 @@ const { t } = useI18n()
 	opacity: 0;
 	backdrop-filter: blur(4px);
 	transition:
-		opacity var(--motion-fast) var(--ease-standard),
-		visibility 0s linear var(--motion-fast);
+		opacity var(--motion-medium) var(--ease-standard),
+		visibility 0s linear var(--motion-medium);
 	pointer-events: auto;
 
 	// Closed: not focusable, hidden from screen readers, no clicks. Delayed so the fade-out is visible.
 	visibility: hidden;
+
+	&.navigation--open .navigation__item {
+		animation: navigation-item var(--motion-medium) var(--ease-emphasis) both;
+		animation-delay: calc((var(--item-index) + 1) * 0.5 * var(--motion-stagger));
+	}
 
 	&::before {
 		position: absolute;
@@ -91,7 +127,7 @@ const { t } = useI18n()
 		translate: 0 calc(-1 * var(--spacing-4));
 		max-height: 100%;
 		overflow-y: auto;
-		transition: translate var(--motion-fast) var(--ease-emphasis);
+		transition: translate var(--motion-medium) var(--ease-emphasis);
 	}
 
 	&--open &__list {
@@ -108,6 +144,13 @@ const { t } = useI18n()
 		justify-content: space-between;
 		width: 100%;
 		padding-block: var(--spacing-4);
+	}
+}
+
+@keyframes navigation-item {
+	from {
+		translate: 0 var(--spacing-2);
+		opacity: 0;
 	}
 }
 </style>
