@@ -82,6 +82,66 @@
         }
       },
 
+      "projects": {
+        "title": "Was ich {highlight} habe.",
+        "titleHighlight": "gebaut",
+        "lead": "Zwei eigene Web-Apps, Kundenprojekte aus der Agentur und ein Projekt aus der Weiterbildung.",
+
+        "kinds": {
+          "own": "Eigenes Projekt",
+          "client": "Kundenprojekt",
+          "training": "Weiterbildungsprojekt"
+        },
+
+        "scopes": {
+          "frontend": "Frontend",
+          "backend": "Backend",
+          "fullstack": "Fullstack"
+        },
+
+        "stack": {
+          "frontend": "Frontend",
+          "backend": "Backend",
+          "data": "Daten"
+        },
+
+        "statusLabel": "Stand",
+        "statuses": {
+          "live": "Online",
+          "inDevelopment": "In Entwicklung"
+        },
+
+        "links": {
+          "website": "Website ansehen",
+          "websiteNamed": "Website ansehen ({name})",
+          "demo": "Live-Demo",
+          "code": "Code ansehen"
+        },
+
+        "screenshotPending": "Screenshot folgt",
+
+        "items": {
+          "nibble": {
+            "text": "Eine Web-App, um Ernährung zu tracken und gesunde Rezepte zu entdecken. Von der Gestaltung bis zum Backend selbst gebaut."
+          },
+          "fable": {
+            "text": "Ein Kanban-Board für Teams: Workspaces, Projekte, Boards und Sprints. Angular im Frontend, Java mit Spring Boot im Backend."
+          },
+          "holtzbrinck": {
+            "text": "Eine gemeinsame Codebasis für die Websites vieler Verlage, darunter Rowohlt, Droemer Knaur und Kiepenheuer & Witsch. CMS-Elemente und Verlags-Themes gebaut, Code-Reviews übernommen, das Frontend-Team unterstützt und die Shopware-Mails mit MJML umgesetzt."
+          },
+          "zwiesel": {
+            "text": "Zweisprachige Corporate-Website (DE/EN) mit Astro. Technische Frontend-Leitung bei der Erstentwicklung, die Umsetzung lag fast komplett bei mir."
+          },
+          "centroderm": {
+            "text": "Unternehmenswebsite mit Storyblok als CMS. Die CMS-Elemente im Frontend gebaut, in Storyblok angelegt und selbst angebunden."
+          },
+          "coderr": {
+            "text": "REST-API für einen Marktplatz, auf dem Freelancer und Kunden zusammenfinden. Das Frontend der Demo stammt von der Developer Akademie."
+          }
+        }
+      },
+
       "skills": {
         "title": "Mein Tech Stack",
         "description": "Ich arbeite mit modernen Technologien, um zuverlässige, barrierefreie und schnelle Anwendungen zu bauen. Das sind meine wichtigsten Tools.",
