@@ -18,7 +18,10 @@ const { t } = useI18n()
 		title-highlight-key="pages.landing.about.titleHighlight"
 	>
 		<div class="about grid-wrap">
-			<div class="about__main g-col-12 g-col-lg-7">
+			<div
+				v-reveal
+				class="about__main g-col-12 g-col-lg-7 reveal"
+			>
 				<p class="about__lead">
 					<I18nT
 						keypath="pages.landing.about.paragraphs.lead"
@@ -41,7 +44,10 @@ const { t } = useI18n()
 				</p>
 			</div>
 
-			<div class="about__aside g-col-12 g-col-lg-5">
+			<div
+				v-reveal
+				class="about__aside g-col-12 g-col-lg-5 reveal"
+			>
 				<div class="about__facts">
 					<h3 class="about__label">
 						{{ t('pages.landing.about.factsLabel') }}

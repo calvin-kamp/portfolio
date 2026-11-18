@@ -34,7 +34,8 @@ const titleId = useId()
 	>
 		<div class="section__wrapper container">
 			<hgroup
-				class="section__header"
+				v-reveal
+				class="section__header reveal"
 				:class="{ 'section__header--has-doodle': props.doodle }"
 			>
 				<h2

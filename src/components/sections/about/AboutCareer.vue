@@ -7,12 +7,16 @@ const { t } = useI18n()
 </script>
 
 <template>
-	<ol class="career">
+	<ol
+		v-reveal
+		class="career"
+	>
 		<li
-			v-for="careerStep in careerSteps"
+			v-for="(careerStep, index) in careerSteps"
 			:key="careerStep.i18nKey"
 			class="career__step"
 			:class="{ 'career__step--current': careerStep.current }"
+			:style="{ '--step-index': index }"
 		>
 			<span class="career__date">
 				{{ t(`pages.landing.about.career.items.${careerStep.i18nKey}.date`) }}
@@ -42,15 +46,33 @@ const { t } = useI18n()
 		position: absolute;
 		inset-block: var(--spacing-2);
 		inset-inline-start: var(--spacing-2);
+		transform-origin: top;
+		scale: 1 0;
 		width: var(--border-width-strong);
 		background-color: currentcolor;
+		transition: scale var(--motion-slow) var(--ease-emphasis) var(--motion-medium);
 		content: "";
+	}
+
+	&.is-revealed::before {
+		scale: none;
+	}
+
+	&.is-revealed .career__step {
+		translate: none;
+		opacity: 1;
 	}
 
 	&__step {
 		@include flex($direction: column, $gap: var(--spacing-1));
 
 		position: relative;
+		translate: 0 var(--spacing-2);
+		opacity: 0;
+		transition:
+			opacity var(--motion-slow) var(--ease-emphasis),
+			translate var(--motion-slow) var(--ease-emphasis);
+		transition-delay: calc(var(--motion-medium) + var(--step-index) * var(--motion-stagger));
 
 		&::before {
 			position: absolute;

@@ -22,13 +22,17 @@ const doodle: Doodle = {
 		lead-key="pages.landing.techStack.lead"
 		:doodle="doodle"
 	>
-		<ul class="tech-stack__list grid-wrap">
+		<ul
+			v-reveal
+			class="tech-stack__list grid-wrap reveal-group"
+		>
 			<li
 				v-for="technology in technologies"
 				:key="technology.name"
 				class="tech-stack__item g-col-12 g-col-md-6 g-col-lg-3"
 			>
 				<TechStackItem
+					class="reveal-group__item"
 					:name="technology.name"
 					:icon="technology.icon"
 					:i18n-key="technology.i18nKey"
@@ -40,7 +44,15 @@ const doodle: Doodle = {
 </template>
 
 <style lang="scss" scoped>
+@use "sass:map";
+@use "sass:math";
 @use "@styles/abstracts" as *;
+
+$technology-count: 12;
+$technology-rows: (
+	"md": 6,
+	"lg": 3,
+);
 
 .tech-stack {
 	&__list {
@@ -51,14 +63,14 @@ const doodle: Doodle = {
 		border-radius: var(--radius-lg);
 
 		@include breakpoint(md) {
-			--grid-rows: 6;
+			--grid-rows: #{map.get($technology-rows, "md")};
 
 			grid-template-rows: repeat(var(--grid-rows), auto);
 			grid-auto-flow: column;
 		}
 
 		@include breakpoint(lg) {
-			--grid-rows: 3;
+			--grid-rows: #{map.get($technology-rows, "lg")};
 		}
 	}
 
@@ -68,6 +80,22 @@ const doodle: Doodle = {
 
 		@include breakpoint(md) {
 			padding: var(--spacing-5);
+		}
+
+		@for $index from 0 to $technology-count {
+			&:nth-child(#{$index + 1}) {
+				--reveal-index: #{$index};
+			}
+		}
+
+		@each $breakpoint, $rows in $technology-rows {
+			@include breakpoint($breakpoint) {
+				@for $index from 0 to $technology-count {
+					&:nth-child(#{$index + 1}) {
+						--reveal-index: #{$index % $rows + math.floor(math.div($index, $rows))};
+					}
+				}
+			}
 		}
 	}
 }

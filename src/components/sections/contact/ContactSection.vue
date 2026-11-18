@@ -19,9 +19,10 @@ const titleId = useId()
 		:aria-labelledby="titleId"
 	>
 		<BaseCard
+			v-reveal
 			size="lg"
 			layout="grid"
-			class="contact__wrapper grid-wrap"
+			class="contact__wrapper grid-wrap reveal"
 		>
 			<div class="contact__content g-col-12 g-col-lg-7">
 				<hgroup class="contact__header">
