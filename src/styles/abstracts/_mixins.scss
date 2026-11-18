@@ -83,12 +83,10 @@
 }
 
 /// Same styles on hover and on keyboard focus. Hover only on devices with a real hover
-/// (no sticky hover on touch). $within: true reacts to focus anywhere inside, e.g. on a card.
+/// (no sticky hover on touch).
 /// @example @include hover-focus { color: var(--color-primary-hover); }
-@mixin hover-focus($within: false) {
-	$focus: if($within, ":has(:focus-visible)", ":focus-visible");
-
-	&#{$focus} {
+@mixin hover-focus {
+	&:focus-visible {
 		@content;
 	}
 

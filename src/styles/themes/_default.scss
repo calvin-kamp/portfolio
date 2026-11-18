@@ -22,8 +22,8 @@
 	// Distances come from the spacing scale, e.g. var(--spacing-1).
 	--motion-fast: 0.2s; // color changes, click feedback
 	--motion-medium: 0.4s; // movement on hover and focus, menu
-	--motion-slow: 0.6s; // page start, reveal on scroll
-	--motion-stagger: 80ms; // delay between elements that appear one after another
+	--motion-slow: 0.9s; // page start, reveal on scroll
+	--motion-stagger: 120ms; // delay between elements that appear one after another
 
 	--ease-standard: cubic-bezier(0.2, 0, 0, 1); // colors and visibility
 	--ease-emphasis: cubic-bezier(0.16, 1, 0.3, 1); // movement

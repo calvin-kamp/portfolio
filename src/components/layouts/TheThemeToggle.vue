@@ -42,7 +42,7 @@ const { t } = useI18n()
 
 	&[aria-pressed="true"] {
 		.theme-toggle__icon {
-			rotate: $spin-angle;
+			rotate: 0.5turn;
 		}
 	}
 }

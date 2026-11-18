@@ -69,10 +69,7 @@ const titleId = useId()
 						:href="getCvPath"
 						download
 					>
-						<BaseIcon
-							:icon="DownloadIcon"
-							motion="down"
-						/>
+						<BaseIcon :icon="DownloadIcon" />
 
 						{{ t('pages.landing.hero.actions.downloadCV') }}
 					</BaseButton>

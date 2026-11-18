@@ -11,10 +11,10 @@ interface Props {
 	size?: number
 	/**
 	 * Direction the icon moves in when the surrounding button or link is hovered or focused.
-	 * Only for icons with a direction: `right` goes on, `up-right` opens an external page,
-	 * `down` downloads or jumps down the page. Brand and other icons stay still.
+	 * Only for arrows: `right` goes on, `up-right` opens an external page.
+	 * Download, brand, stack and other icons stay still.
 	 */
-	motion?: 'right' | 'up-right' | 'down'
+	motion?: 'right' | 'up-right'
 	class?: HTMLAttributes['class']
 }
 
@@ -46,9 +46,8 @@ const modifierClasses = computed<string[]>(() => {
 	flex-shrink: 0;
 
 	&--motion-right,
-	&--motion-up-right,
-	&--motion-down {
-		transition: translate var(--motion-fast) var(--ease-emphasis);
+	&--motion-up-right {
+		transition: translate var(--motion-medium) var(--ease-emphasis);
 	}
 }
 
@@ -61,10 +60,6 @@ const modifierClasses = computed<string[]>(() => {
 
 		.icon--motion-up-right {
 			translate: var(--spacing-1) calc(-1 * var(--spacing-1));
-		}
-
-		.icon--motion-down {
-			translate: 0 var(--spacing-1);
 		}
 	}
 }
