@@ -202,6 +202,7 @@
             "messageRequired": "Bitte schreib eine Nachricht."
           },
           "success": "Danke, deine Nachricht ist angekommen. Ich melde mich bei dir.",
+          "newMessage": "Neue Nachricht schreiben",
           "failure": "Das hat leider nicht geklappt. Versuch es nochmal oder ruf mich direkt an."
         }
       }

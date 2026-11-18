@@ -142,6 +142,7 @@
             "messageRequired": "Please write a message."
           },
           "success": "Thanks, your message arrived. I'll get back to you.",
+          "newMessage": "Write another message",
           "failure": "That didn't work. Please try again or give me a call."
         }
       }
