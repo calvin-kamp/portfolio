@@ -1,9 +1,5 @@
 /**
- * Builds BEM modifier classes (`block--modifier`) for a base class.
- *
- * @param baseClass - The BEM block or element the modifiers belong to, e.g. `button`.
- * @param variants - The modifier names, e.g. the values of variant props. `'default'` is skipped.
- * @returns One `baseClass--variant` class per variant except `'default'`, in the given order.
+ * Builds BEM modifier classes (`block--modifier`). `'default'` is skipped.
  *
  * @example
  * buildModifierClasses('button', ['primary', 'default', 'icon'])

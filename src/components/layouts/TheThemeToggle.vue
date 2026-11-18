@@ -20,7 +20,6 @@ const { t } = useI18n()
 		:aria-label="t('layout.header.themeToggle')"
 		@click="changeTheme()"
 	>
-		<!-- The wrapper stays while the icon inside is swapped, so its rotation can transition. -->
 		<span class="theme-toggle__icon">
 			<BaseIcon
 				:icon="theme === 'dark' ? SunIcon : MoonIcon"
@@ -33,7 +32,6 @@ const { t } = useI18n()
 <style lang="scss" scoped>
 @use "@styles/abstracts" as *;
 
-// Turns once on every change, stays still on page load.
 .theme-toggle {
 	&__icon {
 		display: flex;

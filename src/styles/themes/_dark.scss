@@ -1,7 +1,5 @@
 @use "../abstracts" as *;
 
-// Dark color scheme. Applies with data-theme="dark" on <html>,
-// or by system setting as long as no data-theme is set.
 
 @mixin _dark-colors {
 	--color-background: 			#{get-from-palette("neutral", 950)};

@@ -210,8 +210,6 @@ const titleId = useId()
 	padding-block: calc(var(--header-height) + var(--spacing-12)) var(--section-padding-y);
 	overflow: hidden;
 
-	// Page start, once: heading, text, buttons, portrait, then the stickers fade up.
-	// Pure CSS, so nothing waits for JavaScript. Under reduced motion everything is there right away.
 	&__title,
 	&__lead,
 	&__actions,
@@ -240,7 +238,6 @@ const titleId = useId()
 		--enter-index: 2;
 	}
 
-	// Portrait with its decoration.
 	&__media,
 	&__checker-board,
 	&__leaf,
@@ -374,7 +371,6 @@ const titleId = useId()
 	}
 }
 
-// Ends at the sticker's own tilt.
 @keyframes hero-sticker {
 	from {
 		translate: 0 var(--spacing-4);

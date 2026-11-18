@@ -92,7 +92,6 @@ const modifierClasses = computed<string[]>(() => {
 		color: var(--foreground-color-hover);
 	}
 
-	// Pressed: pushed down a little. Hover never moves the button itself, disabled buttons stay still.
 	&:active:not(:disabled, [aria-disabled="true"]) {
 		translate: 0 2px;
 	}
@@ -112,7 +111,6 @@ const modifierClasses = computed<string[]>(() => {
 		);
 		--foreground-color: var(--color-secondary-foreground);
 
-		// Without color-mix() the hover value is invalid and the surface would turn transparent.
 		@supports not (color: color-mix(in srgb, currentcolor, currentcolor)) {
 			--background-color-hover: var(--color-border);
 		}

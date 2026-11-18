@@ -97,8 +97,6 @@ onBeforeUnmount(() => {
 		opacity var(--motion-medium) var(--ease-standard),
 		visibility 0s linear var(--motion-medium);
 	pointer-events: auto;
-
-	// Closed: not focusable, hidden from screen readers, no clicks. Delayed so the fade-out is visible.
 	visibility: hidden;
 
 	&.navigation--open .navigation__item {
@@ -121,9 +119,7 @@ onBeforeUnmount(() => {
 		visibility: visible;
 	}
 
-	// Scrolls itself on short screens, so the overlay always covers the full screen.
 	&__list {
-		// Slides down into place while the overlay fades in. Under reduced motion it simply appears.
 		translate: 0 calc(-1 * var(--spacing-4));
 		max-height: 100%;
 		overflow-y: auto;

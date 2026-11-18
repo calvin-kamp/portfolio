@@ -4,7 +4,6 @@
 	accent-color: var(--color-primary);
 }
 
-// Never below 16px, also prevents auto-zoom on iOS.
 :where(input, textarea, select) {
 	background-color: var(--color-input);
 	border: var(--border-width-base) solid var(--color-input-border);
@@ -17,7 +16,7 @@
 }
 
 ::placeholder {
-	opacity: 1; // Firefox lowers it by default
+	opacity: 1;
 	color: var(--color-muted-foreground);
 }
 

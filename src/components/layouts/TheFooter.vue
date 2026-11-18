@@ -58,9 +58,8 @@ const currentYear: number = new Date().getFullYear()
 				</ul>
 			</nav>
 
-			<!-- eslint-disable vue/no-bare-strings-in-template -->
+			<!-- eslint-disable-next-line vue/no-bare-strings-in-template -->
 			<p class="footer__copyright">&copy; {{ currentYear }} Calvin Kamp</p>
-			<!-- eslint-enable vue/no-bare-strings-in-template -->
 		</div>
 	</footer>
 </template>

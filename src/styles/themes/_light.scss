@@ -1,6 +1,5 @@
 @use "../abstracts" as *;
 
-// Light color scheme (default). Role names follow shadcn/ui.
 
 :root {
 	--color-background: 			#{get-from-palette("neutral", 100)};

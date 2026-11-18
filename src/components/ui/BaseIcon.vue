@@ -9,11 +9,6 @@ import { buildModifierClasses } from '@/utils/modifier-classes'
 interface Props {
 	icon: Component | LucideIcon
 	size?: number
-	/**
-	 * Direction the icon moves in when the surrounding button or link is hovered or focused.
-	 * Only for arrows: `right` goes on, `up-right` opens an external page.
-	 * Download, brand, stack and other icons stay still.
-	 */
 	motion?: 'right' | 'up-right'
 	class?: HTMLAttributes['class']
 }
@@ -51,7 +46,6 @@ const modifierClasses = computed<string[]>(() => {
 	}
 }
 
-// The movement hangs on the button or link around the icon.
 :is(.button, .link) {
 	@include hover-focus {
 		.icon--motion-right {
