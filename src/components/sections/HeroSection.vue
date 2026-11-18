@@ -207,11 +207,9 @@ const titleId = useId()
 	display: grid;
 	align-items: center;
 	min-height: 100svh;
-	padding-block: calc(var(--header-height) + var(--spacing-12)) var(--spacing-12);
+	padding-block: calc(var(--header-height) + var(--spacing-12)) var(--section-padding-y);
 	overflow: hidden;
 
-	// Page start, once: heading, text, buttons, portrait, then the stickers fade up.
-	// Pure CSS, so nothing waits for JavaScript. Under reduced motion everything is there right away.
 	&__title,
 	&__lead,
 	&__actions,
@@ -240,7 +238,6 @@ const titleId = useId()
 		--enter-index: 2;
 	}
 
-	// Portrait with its decoration.
 	&__media,
 	&__checker-board,
 	&__leaf,
@@ -290,6 +287,7 @@ const titleId = useId()
 		padding-block: var(--spacing-6) var(--spacing-8);
 		padding-inline-end: var(--spacing-5);
 		margin-inline: auto;
+		isolation: isolate;
 
 		@include breakpoint(lg) {
 			max-width: get-rem(480px);
@@ -299,7 +297,7 @@ const titleId = useId()
 
 	&__media {
 		position: relative;
-		z-index: $z-base;
+		z-index: 0;
 		aspect-ratio: 3/4;
 		overflow: hidden;
 		border: var(--border-width-strong) solid var(--color-border);
@@ -316,7 +314,7 @@ const titleId = useId()
 		position: absolute;
 		inset-block-start: 0;
 		inset-inline-start: var(--spacing-2);
-		z-index: $z-two;
+		z-index: 1;
 		display: block;
 	}
 
@@ -324,7 +322,7 @@ const titleId = useId()
 		position: absolute;
 		inset-block-start: calc(-1 * var(--spacing-6));
 		inset-inline-end: calc(-1 * var(--spacing-7));
-		z-index: 0;
+		z-index: -1;
 		rotate: 18deg;
 		width: 52%;
 		overflow: visible;
@@ -334,6 +332,7 @@ const titleId = useId()
 		position: absolute;
 		inset-block-start: var(--spacing-12);
 		inset-inline-start: var(--spacing-8);
+		z-index: -1;
 		width: calc(100% - var(--spacing-8));
 		height: calc(100% - var(--spacing-12));
 		border: var(--border-width-strong) solid var(--color-border);
@@ -342,7 +341,7 @@ const titleId = useId()
 
 	&__sticker {
 		position: absolute;
-		z-index: $z-two;
+		z-index: 1;
 
 		&--1 {
 			inset-block-start: 30%;
@@ -372,7 +371,6 @@ const titleId = useId()
 	}
 }
 
-// Ends at the sticker's own tilt.
 @keyframes hero-sticker {
 	from {
 		translate: 0 var(--spacing-4);

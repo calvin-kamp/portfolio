@@ -11,7 +11,7 @@
         }
       },
 
-      "themeToggle": "Change to dark color theme",
+      "themeToggle": "Dark color theme",
       "navToggle": "Navigation",
 
       "navigation": {
@@ -19,12 +19,16 @@
         "home": "Home",
         "about": "About me",
         "projects": "Projects",
-        "skills": "Stack",
+        "techStack": "Tools",
         "contact": "Contact"
       }
     },
 
     "footer": {
+      "socials": {
+        "label": "Profiles and contact"
+      },
+
       "legalNavigation": {
         "label": "Legal",
         "imprint": "Imprint",
@@ -142,6 +146,7 @@
             "messageRequired": "Please write a message."
           },
           "success": "Thanks, your message arrived. I'll get back to you.",
+          "newMessage": "Write another message",
           "failure": "That didn't work. Please try again or give me a call."
         }
       }

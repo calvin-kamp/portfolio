@@ -131,8 +131,8 @@ $font-weight-bold:					700;			// headings
 
 $line-height-tighter:				1.05;			// h1, h2, navigation
 $line-height-tight:					1.15;			// h3 to h6
-$line-height-snug:					1.4;			// lead, intro, small text, UI, labels
-$line-height-default:				1.5;			// running text
+$line-height-snug:					1.4;			// lead, intro, small text, buttons, labels
+$line-height-default:				1.5;			// running text, stickers, form labels and errors
 
 $tracking-tight:					-0.025em;		// everything in the heading font
 $tracking-normal:					0;
@@ -168,7 +168,7 @@ $heading-defaults: (
 $text-styles: (
 	"h1": map.merge($heading-defaults, (
 		"size": (
-			"default": "3xl",
+			"default": "5xl",
 			"md": "8xl",
 			"lg": "9xl"
 		),
@@ -228,9 +228,9 @@ $text-styles: (
 	// Paragraph in the heading font, e.g. the first paragraph of "About me".
 	"intro": map.merge($heading-defaults, (
 		"size": (
-			"default": "2xl",
-			"md": "4xl",
-			"lg": "5xl"
+			"default": "lg",
+			"md": "xl",
+			"lg": "3xl"
 		),
 
 		"weight":					$font-weight-medium,
@@ -291,7 +291,7 @@ $text-styles: (
 		),
 
 		"weight":					$font-weight-semibold,
-		"line-height":				$line-height-snug,
+		"line-height":				$line-height-default,
 		"tracking":					$tracking-normal,
 	),
 
@@ -332,13 +332,3 @@ $text-styles: (
 		"tracking":					$tracking-normal,
 	),
 );
-
-
-// -----------------------------------------------------------------------------
-// Z-INDEX
-// -----------------------------------------------------------------------------
-
-$z-base:							1;
-$z-two:								2;
-$z-header:							10;
-$z-skip-link:						20;

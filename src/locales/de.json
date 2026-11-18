@@ -1,8 +1,15 @@
 {
+  "meta": {
+    "title": "Calvin Kamp – Frontend-Entwickler",
+    "description": "Portfolio von Calvin Kamp, Junior Frontend Developer aus Hagen."
+  },
+
   "layout": {
     "skipToContent": "Zum Inhalt springen",
 
     "header": {
+      "brandLabel": "Calvin Kamp, zur Startseite",
+
       "languageSwitch": {
         "legend": "Sprache",
         "labels": {
@@ -11,20 +18,30 @@
         }
       },
 
-      "themeToggle": "Zu dunklem Farbschema wechseln",
+      "themeToggle": "Dunkles Farbschema",
       "navToggle": "Navigation",
 
       "navigation": {
         "label": "Hauptnavigation",
+        "current": "jetzt hier",
         "home": "Start",
         "about": "Über mich",
         "projects": "Projekte",
-        "skills": "Stack",
+        "techStack": "Werkzeuge",
         "contact": "Kontakt"
       }
     },
 
     "footer": {
+      "madeIn": "Gebaut in Hagen.",
+
+      "socials": {
+        "label": "Profile und Kontakt",
+        "github": "GitHub",
+        "linkedin": "LinkedIn",
+        "email": "E-Mail"
+      },
+
       "legalNavigation": {
         "label": "Rechtliches",
         "imprint": "Impressum",
@@ -37,21 +54,31 @@
     "landing": {
       "hero": {
         "status": "Offen für Junior-Entwicklerstellen",
-        "title": "Ich baue Webanwendungen, die alle bedienen können.",
+        "title": "Ich baue Web­anwendungen, die {highlight} bedienen können.",
+        "titleHighlight": "alle",
         "text": "Hi, ich bin Calvin. Ich entwickle moderne Webanwendungen, die barrierefrei und zuverlässig umgesetzt sind.",
+        "portraitAlt": "Calvin Kamp lächelt in die Kamera, hinter ihm Zimmerpflanzen und eine Vase mit Schachbrettmuster",
         "actions": {
           "projects": "Projekte ansehen",
           "downloadCV": "Lebenslauf herunterladen"
+        },
+        "stickers": {
+          "location": "Hagen, NRW",
+          "accessibility": "Barrierefrei von Anfang an",
+          "hobbies": "Calisthenics & Kochen"
         }
       },
 
       "about": {
-        "title": "Über mich",
+        "eyebrow": "Über mich",
+        "title": "Vom Frontend zum {highlight}.",
+        "titleHighlight": "Fullstack",
         "paragraphs": {
-          "lead": "Ich bin Calvin aus Hagen. Meine Ausbildung zum Mediengestalter habe ich mit Schwerpunkt Frontend in einer Düsseldorfer Agentur gemacht. Das waren drei Jahre echte Kundenprojekte, unter anderem für Holtzbrinck und die Zwiesel Fortessa Group.",
+          "lead": "Ich bin Calvin aus Hagen. Meine Ausbildung zum Mediengestalter habe ich mit Schwerpunkt Frontend in einer Düsseldorfer Agentur gemacht. Das waren {highlight}, unter anderem für Holtzbrinck und die Zwiesel Fortessa Group.",
           "fullstack": "In der Agentur habe ich gelernt, wie man Oberflächen baut. Die Weiterbildung zum Fullstack-Entwickler war der nächste Schritt: Jetzt baue ich auch das, was im Hintergrund läuft. Neben der Weiterbildung beschäftige ich mich privat mit Vue. Die Dokumentation hat den Einstieg leicht gemacht, die verständliche Syntax hat mich schnell überzeugt, und mit der Zeit habe ich die Freiheit beim Aufbau eines Projekts schätzen gelernt.",
           "accessibility": "Barrierefreiheit ist für mich kein Extra am Schluss. Sie gehört in jede Komponente: Tastaturbedienung, genug Kontrast, saubere Beschriftungen."
         },
+        "leadHighlight": "drei Jahre echte Kundenprojekte",
         "portraitAlt": "Calvin Kamp",
         "factsLabel": "Steckbrief",
         "facts": {
@@ -77,38 +104,111 @@
           },
           "hobbies": {
             "label": "Abseits",
-            "value": "Sport, Fotografieren, Kochen, Gaming"
+            "value": "Calisthenics, Fotografieren, Kochen, Gaming"
+          }
+        },
+        "career": {
+          "label": "Mein Weg",
+          "items": {
+            "apprenticeship": {
+              "date": "08/2022 - 07/2025",
+              "title": "Ausbildung zum Mediengestalter",
+              "description": "Digital und Print, Schwerpunkt Frontend. Kundenprojekte für Holtzbrinck, Zwiesel Fortessa Group, Centroderm, Lebensbaum und Aengevelt."
+            },
+            "junior": {
+              "date": "07/2025 - 08/2025",
+              "title": "Junior Frontend Developer",
+              "description": "Bei active value in Düsseldorf im Corporate-Team: CMS-Websites und technische Frontend-Leitung bei der Erstentwicklung für die Zwiesel Fortessa Group."
+            },
+            "training": {
+              "date": "11/2025 - jetzt",
+              "title": "Weiterbildung zum Fullstack-Entwickler",
+              "description": "Bei der Developer Akademie: Angular und Django, dazu Vue im Selbststudium."
+            }
+          }
+        },
+        "hobbies": {
+          "label": "Hobbys",
+          "items": {
+            "calisthenics": "Calisthenics",
+            "photography": "Fotografieren",
+            "cooking": "Kochen",
+            "gaming": "Gaming"
           }
         }
       },
 
-      "skills": {
-        "title": "Mein Tech Stack",
-        "description": "Ich arbeite mit modernen Technologien, um zuverlässige, barrierefreie und schnelle Anwendungen zu bauen. Das sind meine wichtigsten Tools.",
+      "projects": {
+        "title": "Was ich {highlight} habe.",
+        "titleHighlight": "gebaut",
+        "lead": "Zwei eigene Web-Apps, Kundenprojekte aus der Agentur und ein Projekt aus der Weiterbildung.",
+
+        "kinds": {
+          "own": "Eigenes Projekt",
+          "client": "Kundenprojekt",
+          "training": "Weiterbildungsprojekt"
+        },
+
+        "scopes": {
+          "frontend": "Frontend",
+          "backend": "Backend",
+          "fullstack": "Fullstack"
+        },
+
+        "stack": {
+          "frontend": "Frontend",
+          "backend": "Backend",
+          "data": "Daten"
+        },
+
+        "statusLabel": "Stand",
+        "statuses": {
+          "live": "Online",
+          "inDevelopment": "In Entwicklung"
+        },
+
+        "links": {
+          "website": "Website ansehen",
+          "websiteNamed": "Website ansehen ({name})",
+          "demo": "Live-Demo",
+          "code": "Code ansehen"
+        },
+
+        "screenshotPending": "Screenshot folgt",
+
+        "items": {
+          "nibble": {
+            "text": "Eine Web-App, um Ernährung zu tracken und gesunde Rezepte zu entdecken. Von der Gestaltung bis zum Backend selbst gebaut."
+          },
+          "fable": {
+            "text": "Ein Kanban-Board für Teams: Workspaces, Projekte, Boards und Sprints. Angular im Frontend, Java mit Spring Boot im Backend."
+          },
+          "holtzbrinck": {
+            "text": "Eine gemeinsame Codebasis für die Websites vieler Verlage, darunter Rowohlt, Droemer Knaur und Kiepenheuer & Witsch. CMS-Elemente und Verlags-Themes gebaut, Code-Reviews übernommen, das Frontend-Team unterstützt und die Shopware-Mails mit MJML umgesetzt."
+          },
+          "zwiesel": {
+            "text": "Zweisprachige Corporate-Website (DE/EN) mit Astro. Technische Frontend-Leitung bei der Erstentwicklung, die Umsetzung lag fast komplett bei mir."
+          },
+          "centroderm": {
+            "text": "Unternehmenswebsite mit Storyblok als CMS. Die CMS-Elemente im Frontend gebaut, in Storyblok angelegt und selbst angebunden."
+          },
+          "coderr": {
+            "text": "REST-API für einen Marktplatz, auf dem Freelancer und Kunden zusammenfinden. Das Frontend der Demo stammt von der Developer Akademie."
+          }
+        }
+      },
+
+      "techStack": {
+        "eyebrow": "Stack",
+        "title": "Mein {highlight}.",
+        "titleHighlight": "Werkzeugkasten",
+        "lead": "Ich arbeite mit modernen Technologien, um zuverlässige, barrierefreie und schnelle Anwendungen zu bauen. Das sind meine wichtigsten Tools.",
         "items": {
           "html": {
             "description": "Struktur & Semantik"
           },
-          "vue": {
-            "description": "JavaScript-Framework"
-          },
-          "python": {
-            "description": "Programmiersprache"
-          },
-          "figma": {
-            "description": "Design-Tool"
-          },
           "css": {
             "description": "Layout & Styling"
-          },
-          "angular": {
-            "description": "TypeScript-Framework"
-          },
-          "django": {
-            "description": "REST-APIs & Backend"
-          },
-          "git": {
-            "description": "Versionskontrolle"
           },
           "javascript": {
             "description": "Interaktivität & DOM"
@@ -116,19 +216,47 @@
           "typescript": {
             "description": "Typisiertes JavaScript"
           },
+          "vue": {
+            "description": "JavaScript-Framework"
+          },
+          "angular": {
+            "description": "TypeScript-Framework"
+          },
+          "python": {
+            "description": "Programmiersprache"
+          },
+          "django": {
+            "description": "REST-APIs & Backend"
+          },
           "postgresql": {
             "description": "Datenbanksystem"
           },
+          "git": {
+            "description": "Versionskontrolle"
+          },
           "docker": {
             "description": "Container & Deployment"
+          },
+          "figma": {
+            "description": "Design-Tool"
           }
         }
       },
 
       "contact": {
-        "title": "Lass uns reden.",
-        "text": "Am besten erreichst du mich telefonisch. Wenn du lieber schreibst, geht auch eine Mail oder das Formular.",
+        "eyebrow": "Kontakt",
+        "title": "Lass uns {highlight}.",
+        "titleHighlight": "reden",
+        "lead": "Am besten erreichst du mich telefonisch. Wenn du lieber schreibst, geht auch eine Mail oder das Formular.",
+        "channels": {
+          "phone": "Telefon",
+          "email": "E-Mail",
+          "linkedin": "LinkedIn",
+          "github": "GitHub",
+          "preferred": "Am liebsten"
+        },
         "form": {
+          "title": "Lieber schriftlich?",
           "name": "Name",
           "email": "E-Mail",
           "message": "Nachricht",
@@ -142,6 +270,7 @@
             "messageRequired": "Bitte schreib eine Nachricht."
           },
           "success": "Danke, deine Nachricht ist angekommen. Ich melde mich bei dir.",
+          "newMessage": "Neue Nachricht schreiben",
           "failure": "Das hat leider nicht geklappt. Versuch es nochmal oder ruf mich direkt an."
         }
       }

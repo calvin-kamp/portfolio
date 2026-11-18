@@ -12,7 +12,6 @@
 	text-wrap: balance;
 	hyphens: auto;
 
-	// Italic parts of a heading, e.g. "Vom Frontend ins <em>Fullstack</em>".
 	em {
 		@include font-heading-variation($wonky: true);
 

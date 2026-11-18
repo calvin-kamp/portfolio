@@ -46,9 +46,9 @@ const { t } = useI18n()
 		width: get-rem(56px);
 		height: get-rem(56px);
 		background-color: var(--color-paper);
-		border: 2px solid var(--color-ink);
-		border-color: var(--color-ink);
+		border: var(--border-width-strong) solid var(--color-ink);
 		border-radius: var(--radius-md);
+		color: var(--color-ink);
 	}
 
 	&__text {

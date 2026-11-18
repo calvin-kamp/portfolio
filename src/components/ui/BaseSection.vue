@@ -80,7 +80,7 @@ const titleId = useId()
 @use "@styles/abstracts" as *;
 
 .section {
-	padding-block: var(--spacing-24);
+	padding-block: var(--section-padding-y);
 
 	&__header {
 		@include flex($direction: column, $gap: var(--spacing-5));

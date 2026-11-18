@@ -88,7 +88,7 @@ const { t } = useI18n()
 		@include text-style("intro");
 
 		&--highlight {
-			@include font-heading-variation($wonky: true);
+			@include font-heading-variation;
 
 			padding-inline: var(--spacing-1);
 			background-color: var(--color-highlight);

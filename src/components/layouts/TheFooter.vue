@@ -13,10 +13,9 @@ const currentYear: number = new Date().getFullYear()
 <template>
 	<footer class="footer">
 		<div class="footer__wrapper container">
-			<!-- eslint-disable vue/no-bare-strings-in-template -->
 			<ul
 				class="footer__socials"
-				aria-label="Social Media"
+				:aria-label="t('layout.footer.socials.label')"
 			>
 				<li
 					v-for="socialLink in footerSocialLinks"
@@ -38,7 +37,6 @@ const currentYear: number = new Date().getFullYear()
 					</BaseButton>
 				</li>
 			</ul>
-			<!-- eslint-enable vue/no-bare-strings-in-template -->
 
 			<nav
 				class="footer__navigation"
@@ -60,9 +58,8 @@ const currentYear: number = new Date().getFullYear()
 				</ul>
 			</nav>
 
-			<!-- eslint-disable vue/no-bare-strings-in-template -->
+			<!-- eslint-disable-next-line vue/no-bare-strings-in-template -->
 			<p class="footer__copyright">&copy; {{ currentYear }} Calvin Kamp</p>
-			<!-- eslint-enable vue/no-bare-strings-in-template -->
 		</div>
 	</footer>
 </template>
@@ -75,21 +72,46 @@ const currentYear: number = new Date().getFullYear()
 	border-top: var(--border-width-base) solid var(--color-border);
 
 	&__wrapper {
-		@include flex($direction: column, $items: center, $gap: var(--spacing-6));
+		@include flex($direction: column, $items: center, $gap: var(--spacing-2));
+
+		@include breakpoint(md) {
+			display: grid;
+			grid-template-columns: 1fr auto 1fr;
+			grid-template-areas: "copyright socials navigation";
+			gap: var(--spacing-6);
+		}
 	}
 
 	&__socials {
 		@include flex($justify: center, $gap: var(--spacing-3));
+
+		grid-area: socials;
+	}
+
+	&__navigation {
+		justify-self: end;
+		grid-area: navigation;
 	}
 
 	&__list {
-		text-align: center;
+		@include flex($wrap: wrap, $justify: center, $gap: 0 var(--spacing-6));
+		@include text-style("small");
+
+		@include breakpoint(md) {
+			justify-content: flex-end;
+		}
 	}
 
 	&__copyright {
 		@include text-style("small");
 
+		grid-area: copyright;
 		text-align: center;
+
+		@include breakpoint(md) {
+			justify-self: start;
+			text-align: start;
+		}
 	}
 }
 </style>

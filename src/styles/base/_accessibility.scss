@@ -8,7 +8,6 @@
 	outline: none;
 }
 
-// No outline on elements focused by script, e.g. <main> after navigation
 [tabindex="-1"]:focus {
 	outline: none;
 }
@@ -17,7 +16,6 @@
 	@include sr-only;
 }
 
-// The only place where motion is turned off.
 @media (prefers-reduced-motion: reduce) {
 	*,
 	*::before,

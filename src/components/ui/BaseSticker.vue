@@ -52,7 +52,6 @@ const modifierClasses = computed<string[]>(() => {
 	@include flex($items: center, $gap: var(--spacing-2));
 	@include text-style("ui-sm");
 
-	// Own property instead of transform, so scale and rotate can be animated on their own.
 	rotate: var(--tilt);
 	padding-block: var(--spacing-2);
 	padding-inline: var(--spacing-4);

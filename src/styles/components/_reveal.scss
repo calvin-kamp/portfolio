@@ -1,13 +1,5 @@
 @use "../abstracts" as *;
 
-// Fade in on scroll, once. v-reveal adds .is-revealed when the element enters the viewport.
-// Under prefers-reduced-motion the elements appear at once when revealed (base/_accessibility.scss).
-
-// .reveal: a single element.
-// .reveal-group: a list. v-reveal sits on the list, its .reveal-group__item elements appear
-// one after another. The index comes from the direct children, so an item may sit deeper,
-// e.g. the content inside a tile.
-
 .reveal,
 .reveal-group__item {
 	translate: 0 var(--spacing-8);

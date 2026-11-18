@@ -66,8 +66,6 @@ function onChange(localeCode: AppLocale): void {
 		position: absolute;
 		top: var(--spacing-1);
 		left: var(--spacing-1);
-
-		// Position of the active language. Only the slide between them is motion.
 		translate: calc(var(--active-index, 0) * (var(--touch-target) + var(--spacing-2))) 0;
 		width: var(--touch-target);
 		height: var(--touch-target);
@@ -102,7 +100,6 @@ function onChange(localeCode: AppLocale): void {
 		}
 	}
 
-	// Focus sits on the hidden radio, so it gets the hover colors here.
 	&__input:focus-visible + &__text {
 		background-color: var(--color-accent);
 		color: var(--color-accent-foreground);

@@ -2,19 +2,15 @@ import { createI18n } from 'vue-i18n'
 
 import de from './locales/de.json'
 
-/** All languages the app supports. */
 export const SUPPORTED_LOCALES = ['de', 'en'] as const
 
-/** One of the supported language codes. */
 export type AppLocale = (typeof SUPPORTED_LOCALES)[number]
 
-/** Shape of all translation files, derived from the default language file. */
 export type MessageSchema = typeof de
 
 const DEFAULT_LOCALE: AppLocale = 'de'
 const STORAGE_KEY = 'locale'
 
-/** Returns `true` if the value is a supported language code. */
 export function isAppLocale(value: unknown): value is AppLocale {
 	return typeof value === 'string' && (SUPPORTED_LOCALES as readonly string[]).includes(value)
 }
@@ -27,12 +23,12 @@ export const i18n = createI18n<[MessageSchema], string, false>({
 	messages: { de: de },
 })
 
-/** Languages whose translation file is already loaded. */
 const loadedLocales = new Set<AppLocale>([DEFAULT_LOCALE])
 
-/** Loads the translation file of a language once and registers it in the i18n instance. */
 async function loadLocaleMessages(locale: AppLocale): Promise<void> {
-	if (loadedLocales.has(locale)) return
+	if (loadedLocales.has(locale)) {
+		return
+	}
 
 	const messages: { default: MessageSchema } = await import(`./locales/${locale}.json`)
 
@@ -49,7 +45,6 @@ export async function setLocale(locale: AppLocale): Promise<void> {
 	localStorage.setItem(STORAGE_KEY, locale)
 }
 
-/** Returns the language saved in localStorage, or the default language if none is valid. */
 export function getInitialLocale(): AppLocale {
 	const saved = localStorage.getItem(STORAGE_KEY)
 

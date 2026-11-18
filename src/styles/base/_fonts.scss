@@ -1,337 +1,300 @@
-/* geist-100 - latin */
 @font-face {
 	font-family: "Geist";
 	font-weight: 100;
 	font-style: normal;
-	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-	src: url("@assets/fonts/geist-v5-latin/geist-v5-latin-100.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+	font-display: swap;
+	src: url("@assets/fonts/geist-v5-latin/geist-v5-latin-100.woff2") format("woff2");
 }
 
-/* geist-100italic - latin */
 @font-face {
 	font-family: "Geist";
 	font-weight: 100;
 	font-style: italic;
-	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-	src: url("@assets/fonts/geist-v5-latin/geist-v5-latin-100-italic.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+	font-display: swap;
+	src: url("@assets/fonts/geist-v5-latin/geist-v5-latin-100-italic.woff2") format("woff2");
 }
 
-/* geist-200 - latin */
 @font-face {
 	font-family: "Geist";
 	font-weight: 200;
 	font-style: normal;
-	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-	src: url("@assets/fonts/geist-v5-latin/geist-v5-latin-200.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+	font-display: swap;
+	src: url("@assets/fonts/geist-v5-latin/geist-v5-latin-200.woff2") format("woff2");
 }
 
-/* geist-200italic - latin */
 @font-face {
 	font-family: "Geist";
 	font-weight: 200;
 	font-style: italic;
-	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-	src: url("@assets/fonts/geist-v5-latin/geist-v5-latin-200-italic.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+	font-display: swap;
+	src: url("@assets/fonts/geist-v5-latin/geist-v5-latin-200-italic.woff2") format("woff2");
 }
 
-/* geist-300 - latin */
 @font-face {
 	font-family: "Geist";
 	font-weight: 300;
 	font-style: normal;
-	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-	src: url("@assets/fonts/geist-v5-latin/geist-v5-latin-300.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+	font-display: swap;
+	src: url("@assets/fonts/geist-v5-latin/geist-v5-latin-300.woff2") format("woff2");
 }
 
-/* geist-300italic - latin */
 @font-face {
 	font-family: "Geist";
 	font-weight: 300;
 	font-style: italic;
-	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-	src: url("@assets/fonts/geist-v5-latin/geist-v5-latin-300-italic.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+	font-display: swap;
+	src: url("@assets/fonts/geist-v5-latin/geist-v5-latin-300-italic.woff2") format("woff2");
 }
 
-/* geist-regular - latin */
 @font-face {
 	font-family: "Geist";
 	font-weight: 400;
 	font-style: normal;
-	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-	src: url("@assets/fonts/geist-v5-latin/geist-v5-latin-400.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+	font-display: swap;
+	src: url("@assets/fonts/geist-v5-latin/geist-v5-latin-400.woff2") format("woff2");
 }
 
-/* geist-italic - latin */
 @font-face {
 	font-family: "Geist";
 	font-weight: 400;
 	font-style: italic;
-	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-	src: url("@assets/fonts/geist-v5-latin/geist-v5-latin-400-italic.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+	font-display: swap;
+	src: url("@assets/fonts/geist-v5-latin/geist-v5-latin-400-italic.woff2") format("woff2");
 }
 
-/* geist-500 - latin */
 @font-face {
 	font-family: "Geist";
 	font-weight: 500;
 	font-style: normal;
-	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-	src: url("@assets/fonts/geist-v5-latin/geist-v5-latin-500.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+	font-display: swap;
+	src: url("@assets/fonts/geist-v5-latin/geist-v5-latin-500.woff2") format("woff2");
 }
 
-/* geist-500italic - latin */
 @font-face {
 	font-family: "Geist";
 	font-weight: 500;
 	font-style: italic;
-	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-	src: url("@assets/fonts/geist-v5-latin/geist-v5-latin-500-italic.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+	font-display: swap;
+	src: url("@assets/fonts/geist-v5-latin/geist-v5-latin-500-italic.woff2") format("woff2");
 }
 
-/* geist-600 - latin */
 @font-face {
 	font-family: "Geist";
 	font-weight: 600;
 	font-style: normal;
-	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-	src: url("@assets/fonts/geist-v5-latin/geist-v5-latin-600.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+	font-display: swap;
+	src: url("@assets/fonts/geist-v5-latin/geist-v5-latin-600.woff2") format("woff2");
 }
 
-/* geist-600italic - latin */
 @font-face {
 	font-family: "Geist";
 	font-weight: 600;
 	font-style: italic;
-	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-	src: url("@assets/fonts/geist-v5-latin/geist-v5-latin-600-italic.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+	font-display: swap;
+	src: url("@assets/fonts/geist-v5-latin/geist-v5-latin-600-italic.woff2") format("woff2");
 }
 
-/* geist-700 - latin */
 @font-face {
 	font-family: "Geist";
 	font-weight: 700;
 	font-style: normal;
-	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-	src: url("@assets/fonts/geist-v5-latin/geist-v5-latin-700.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+	font-display: swap;
+	src: url("@assets/fonts/geist-v5-latin/geist-v5-latin-700.woff2") format("woff2");
 }
 
-/* geist-700italic - latin */
 @font-face {
 	font-family: "Geist";
 	font-weight: 700;
 	font-style: italic;
-	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-	src: url("@assets/fonts/geist-v5-latin/geist-v5-latin-700-italic.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+	font-display: swap;
+	src: url("@assets/fonts/geist-v5-latin/geist-v5-latin-700-italic.woff2") format("woff2");
 }
 
-/* geist-800 - latin */
 @font-face {
 	font-family: "Geist";
 	font-weight: 800;
 	font-style: normal;
-	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-	src: url("@assets/fonts/geist-v5-latin/geist-v5-latin-800.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+	font-display: swap;
+	src: url("@assets/fonts/geist-v5-latin/geist-v5-latin-800.woff2") format("woff2");
 }
 
-/* geist-800italic - latin */
 @font-face {
 	font-family: "Geist";
 	font-weight: 800;
 	font-style: italic;
-	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-	src: url("@assets/fonts/geist-v5-latin/geist-v5-latin-800-italic.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+	font-display: swap;
+	src: url("@assets/fonts/geist-v5-latin/geist-v5-latin-800-italic.woff2") format("woff2");
 }
 
-/* geist-900 - latin */
 @font-face {
 	font-family: "Geist";
 	font-weight: 900;
 	font-style: normal;
-	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-	src: url("@assets/fonts/geist-v5-latin/geist-v5-latin-900.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+	font-display: swap;
+	src: url("@assets/fonts/geist-v5-latin/geist-v5-latin-900.woff2") format("woff2");
 }
 
-/* geist-900italic - latin */
 @font-face {
 	font-family: "Geist";
 	font-weight: 900;
 	font-style: italic;
-	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-	src: url("@assets/fonts/geist-v5-latin/geist-v5-latin-900-italic.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+	font-display: swap;
+	src: url("@assets/fonts/geist-v5-latin/geist-v5-latin-900-italic.woff2") format("woff2");
 }
 
-/* geist-mono-100 - latin */
 @font-face {
 	font-family: "Geist Mono";
 	font-weight: 100;
 	font-style: normal;
-	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-	src: url("@assets/fonts/geist-mono-v6-latin/geist-mono-v6-latin-100.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+	font-display: swap;
+	src: url("@assets/fonts/geist-mono-v6-latin/geist-mono-v6-latin-100.woff2") format("woff2");
 }
 
-/* geist-mono-100italic - latin */
 @font-face {
 	font-family: "Geist Mono";
 	font-weight: 100;
 	font-style: italic;
-	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+	font-display: swap;
 	src: url("@assets/fonts/geist-mono-v6-latin/geist-mono-v6-latin-100-italic.woff2")
-		format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+		format("woff2");
 }
 
-/* geist-mono-200 - latin */
 @font-face {
 	font-family: "Geist Mono";
 	font-weight: 200;
 	font-style: normal;
-	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-	src: url("@assets/fonts/geist-mono-v6-latin/geist-mono-v6-latin-200.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+	font-display: swap;
+	src: url("@assets/fonts/geist-mono-v6-latin/geist-mono-v6-latin-200.woff2") format("woff2");
 }
 
-/* geist-mono-200italic - latin */
 @font-face {
 	font-family: "Geist Mono";
 	font-weight: 200;
 	font-style: italic;
-	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+	font-display: swap;
 	src: url("@assets/fonts/geist-mono-v6-latin/geist-mono-v6-latin-200-italic.woff2")
-		format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+		format("woff2");
 }
 
-/* geist-mono-300 - latin */
 @font-face {
 	font-family: "Geist Mono";
 	font-weight: 300;
 	font-style: normal;
-	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-	src: url("@assets/fonts/geist-mono-v6-latin/geist-mono-v6-latin-300.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+	font-display: swap;
+	src: url("@assets/fonts/geist-mono-v6-latin/geist-mono-v6-latin-300.woff2") format("woff2");
 }
 
-/* geist-mono-300italic - latin */
 @font-face {
 	font-family: "Geist Mono";
 	font-weight: 300;
 	font-style: italic;
-	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+	font-display: swap;
 	src: url("@assets/fonts/geist-mono-v6-latin/geist-mono-v6-latin-300-italic.woff2")
-		format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+		format("woff2");
 }
 
-/* geist-mono-regular - latin */
 @font-face {
 	font-family: "Geist Mono";
 	font-weight: 400;
 	font-style: normal;
-	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-	src: url("@assets/fonts/geist-mono-v6-latin/geist-mono-v6-latin-400.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+	font-display: swap;
+	src: url("@assets/fonts/geist-mono-v6-latin/geist-mono-v6-latin-400.woff2") format("woff2");
 }
 
-/* geist-mono-italic - latin */
 @font-face {
 	font-family: "Geist Mono";
 	font-weight: 400;
 	font-style: italic;
-	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+	font-display: swap;
 	src: url("@assets/fonts/geist-mono-v6-latin/geist-mono-v6-latin-400-italic.woff2")
-		format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+		format("woff2");
 }
 
-/* geist-mono-500 - latin */
 @font-face {
 	font-family: "Geist Mono";
 	font-weight: 500;
 	font-style: normal;
-	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-	src: url("@assets/fonts/geist-mono-v6-latin/geist-mono-v6-latin-500.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+	font-display: swap;
+	src: url("@assets/fonts/geist-mono-v6-latin/geist-mono-v6-latin-500.woff2") format("woff2");
 }
 
-/* geist-mono-500italic - latin */
 @font-face {
 	font-family: "Geist Mono";
 	font-weight: 500;
 	font-style: italic;
-	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+	font-display: swap;
 	src: url("@assets/fonts/geist-mono-v6-latin/geist-mono-v6-latin-500-italic.woff2")
-		format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+		format("woff2");
 }
 
-/* geist-mono-600 - latin */
 @font-face {
 	font-family: "Geist Mono";
 	font-weight: 600;
 	font-style: normal;
-	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-	src: url("@assets/fonts/geist-mono-v6-latin/geist-mono-v6-latin-600.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+	font-display: swap;
+	src: url("@assets/fonts/geist-mono-v6-latin/geist-mono-v6-latin-600.woff2") format("woff2");
 }
 
-/* geist-mono-600italic - latin */
 @font-face {
 	font-family: "Geist Mono";
 	font-weight: 600;
 	font-style: italic;
-	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+	font-display: swap;
 	src: url("@assets/fonts/geist-mono-v6-latin/geist-mono-v6-latin-600-italic.woff2")
-		format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+		format("woff2");
 }
 
-/* geist-mono-700 - latin */
 @font-face {
 	font-family: "Geist Mono";
 	font-weight: 700;
 	font-style: normal;
-	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-	src: url("@assets/fonts/geist-mono-v6-latin/geist-mono-v6-latin-700.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+	font-display: swap;
+	src: url("@assets/fonts/geist-mono-v6-latin/geist-mono-v6-latin-700.woff2") format("woff2");
 }
 
-/* geist-mono-700italic - latin */
 @font-face {
 	font-family: "Geist Mono";
 	font-weight: 700;
 	font-style: italic;
-	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+	font-display: swap;
 	src: url("@assets/fonts/geist-mono-v6-latin/geist-mono-v6-latin-700-italic.woff2")
-		format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+		format("woff2");
 }
 
-/* geist-mono-800 - latin */
 @font-face {
 	font-family: "Geist Mono";
 	font-weight: 800;
 	font-style: normal;
-	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-	src: url("@assets/fonts/geist-mono-v6-latin/geist-mono-v6-latin-800.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+	font-display: swap;
+	src: url("@assets/fonts/geist-mono-v6-latin/geist-mono-v6-latin-800.woff2") format("woff2");
 }
 
-/* geist-mono-800italic - latin */
 @font-face {
 	font-family: "Geist Mono";
 	font-weight: 800;
 	font-style: italic;
-	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+	font-display: swap;
 	src: url("@assets/fonts/geist-mono-v6-latin/geist-mono-v6-latin-800-italic.woff2")
-		format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+		format("woff2");
 }
 
-/* geist-mono-900 - latin */
 @font-face {
 	font-family: "Geist Mono";
 	font-weight: 900;
 	font-style: normal;
-	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-	src: url("@assets/fonts/geist-mono-v6-latin/geist-mono-v6-latin-900.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+	font-display: swap;
+	src: url("@assets/fonts/geist-mono-v6-latin/geist-mono-v6-latin-900.woff2") format("woff2");
 }
 
-/* geist-mono-900italic - latin */
 @font-face {
 	font-family: "Geist Mono";
 	font-weight: 900;
 	font-style: italic;
-	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+	font-display: swap;
 	src: url("@assets/fonts/geist-mono-v6-latin/geist-mono-v6-latin-900-italic.woff2")
-		format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+		format("woff2");
 }
 
-/* fraunces - latin, variable (wght 100-900, SOFT, WONK) - headings only */
 @font-face {
 	font-family: "Fraunces";
 	font-weight: 100 900;
@@ -340,7 +303,6 @@
 	src: url("@assets/fonts/fraunces-latin/fraunces-latin-full-normal.woff2") format("woff2");
 }
 
-/* fraunces - latin, variable, italic */
 @font-face {
 	font-family: "Fraunces";
 	font-weight: 100 900;

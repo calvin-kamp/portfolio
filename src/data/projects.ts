@@ -1,0 +1,91 @@
+import type { Project } from '@interfaces/projects'
+
+export const projects: Project[] = [
+	{
+		id: 'nibble',
+		name: 'Nibble',
+		featured: true,
+		kind: 'own',
+		scope: 'fullstack',
+		accent: 'lime',
+		status: 'live',
+		stack: [
+			{
+				i18nKey: 'frontend',
+				value: 'Vue, TypeScript, Tailwind',
+			},
+			{
+				i18nKey: 'backend',
+				value: 'Django REST Framework',
+			},
+			{
+				i18nKey: 'data',
+				value: 'PostgreSQL, OpenFoodFacts',
+			},
+		],
+		websiteUrl: 'https://nibble-tracking.de',
+		githubUrl: 'https://github.com/calvin-kamp/nibble',
+	},
+	{
+		id: 'fable',
+		name: 'Fable Spaces',
+		featured: true,
+		kind: 'own',
+		scope: 'fullstack',
+		accent: 'sky',
+		status: 'inDevelopment',
+		stack: [
+			{
+				i18nKey: 'frontend',
+				value: 'Angular, TypeScript, SCSS',
+			},
+			{
+				i18nKey: 'backend',
+				value: 'Java, Spring Boot',
+			},
+		],
+		githubUrl: 'https://github.com/calvin-kamp/fable-spaces',
+	},
+	{
+		id: 'holtzbrinck',
+		name: 'Holtzbrinck Buchverlage',
+		featured: false,
+		kind: 'client',
+		scope: 'frontend',
+		accent: 'sky',
+		tags: ['Astro', 'SCSS', 'JS', 'MJML'],
+		websiteUrl: 'https://www.rowohlt.de',
+		websiteName: 'Rowohlt',
+	},
+	{
+		id: 'zwiesel',
+		name: 'Zwiesel Fortessa Group',
+		featured: false,
+		kind: 'client',
+		scope: 'frontend',
+		accent: 'sky',
+		tags: ['Astro', 'SCSS', 'JS', 'i18n'],
+		websiteUrl: 'https://www.zwiesel-fortessa-group.com',
+	},
+	{
+		id: 'centroderm',
+		name: 'Centroderm',
+		featured: false,
+		kind: 'client',
+		scope: 'frontend',
+		accent: 'ginger',
+		tags: ['Nuxt 3', 'Storyblok', 'SCSS', 'JS'],
+		websiteUrl: 'https://www.centroderm.de',
+	},
+	{
+		id: 'coderr',
+		name: 'Coderr',
+		featured: false,
+		kind: 'training',
+		scope: 'backend',
+		accent: 'sun',
+		tags: ['Python', 'Django REST Framework'],
+		demoUrl: 'https://coderr.calvin-kamp.de',
+		githubUrl: 'https://www.github.com/calvin-kamp/coderr-backend',
+	},
+]
