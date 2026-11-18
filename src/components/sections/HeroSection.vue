@@ -290,6 +290,7 @@ const titleId = useId()
 		padding-block: var(--spacing-6) var(--spacing-8);
 		padding-inline-end: var(--spacing-5);
 		margin-inline: auto;
+		isolation: isolate;
 
 		@include breakpoint(lg) {
 			max-width: get-rem(480px);
@@ -299,7 +300,7 @@ const titleId = useId()
 
 	&__media {
 		position: relative;
-		z-index: $z-base;
+		z-index: 0;
 		aspect-ratio: 3/4;
 		overflow: hidden;
 		border: var(--border-width-strong) solid var(--color-border);
@@ -316,7 +317,7 @@ const titleId = useId()
 		position: absolute;
 		inset-block-start: 0;
 		inset-inline-start: var(--spacing-2);
-		z-index: $z-two;
+		z-index: 1;
 		display: block;
 	}
 
@@ -324,7 +325,7 @@ const titleId = useId()
 		position: absolute;
 		inset-block-start: calc(-1 * var(--spacing-6));
 		inset-inline-end: calc(-1 * var(--spacing-7));
-		z-index: 0;
+		z-index: -1;
 		rotate: 18deg;
 		width: 52%;
 		overflow: visible;
@@ -334,6 +335,7 @@ const titleId = useId()
 		position: absolute;
 		inset-block-start: var(--spacing-12);
 		inset-inline-start: var(--spacing-8);
+		z-index: -1;
 		width: calc(100% - var(--spacing-8));
 		height: calc(100% - var(--spacing-12));
 		border: var(--border-width-strong) solid var(--color-border);
@@ -342,7 +344,7 @@ const titleId = useId()
 
 	&__sticker {
 		position: absolute;
-		z-index: $z-two;
+		z-index: 1;
 
 		&--1 {
 			inset-block-start: 30%;

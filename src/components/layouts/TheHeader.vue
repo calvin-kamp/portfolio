@@ -90,7 +90,7 @@ onBeforeUnmount(() => {
 	position: fixed;
 	inset-inline: 0;
 	top: var(--spacing-3);
-	z-index: $z-header;
+	z-index: 1;
 	pointer-events: none;
 
 	&__wrapper {
