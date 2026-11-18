@@ -4,7 +4,7 @@
 	--padding-x: var(--spacing-4);
 
 	width: 100%;
-	max-width: get-rem(1280px);
+	max-width: calc(get-rem(1280px) + 2 * var(--padding-x));
 	padding-inline: var(--padding-x);
 	margin-inline: auto;
 

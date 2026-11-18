@@ -207,7 +207,7 @@ const titleId = useId()
 	display: grid;
 	align-items: center;
 	min-height: 100svh;
-	padding-block: calc(var(--header-height) + var(--spacing-12)) var(--spacing-12);
+	padding-block: calc(var(--header-height) + var(--spacing-12)) var(--section-padding-y);
 	overflow: hidden;
 
 	// Page start, once: heading, text, buttons, portrait, then the stickers fade up.

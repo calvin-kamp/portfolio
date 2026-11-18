@@ -50,6 +50,8 @@
 		--font-size-#{$name}: #{get-type-scale(map.get($style, "size", "default"))};
 	}
 
+	--section-padding-y: var(--spacing-10);
+
 	// Text style sizes per breakpoint. Breakpoints without changes produce no output.
 	@each $breakpoint in map.keys($breakpoints) {
 		@include breakpoint($breakpoint) {
@@ -61,5 +63,13 @@
 				}
 			}
 		}
+	}
+
+	@include breakpoint("md") {
+		--section-padding-y: var(--spacing-12);
+	}
+
+	@include breakpoint("lg") {
+		--section-padding-y: var(--spacing-16);
 	}
 }

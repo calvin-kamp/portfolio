@@ -124,7 +124,7 @@ const titleId = useId()
 @use "@styles/abstracts" as *;
 
 .contact {
-	padding-block: var(--spacing-24);
+	padding-block: var(--section-padding-y);
 
 	&__wrapper {
 		position: relative;

@@ -73,21 +73,46 @@ const currentYear: number = new Date().getFullYear()
 	border-top: var(--border-width-base) solid var(--color-border);
 
 	&__wrapper {
-		@include flex($direction: column, $items: center, $gap: var(--spacing-6));
+		@include flex($direction: column, $items: center, $gap: var(--spacing-2));
+
+		@include breakpoint(md) {
+			display: grid;
+			grid-template-columns: 1fr auto 1fr;
+			grid-template-areas: "copyright socials navigation";
+			gap: var(--spacing-6);
+		}
 	}
 
 	&__socials {
 		@include flex($justify: center, $gap: var(--spacing-3));
+
+		grid-area: socials;
+	}
+
+	&__navigation {
+		justify-self: end;
+		grid-area: navigation;
 	}
 
 	&__list {
-		text-align: center;
+		@include flex($wrap: wrap, $justify: center, $gap: 0 var(--spacing-6));
+		@include text-style("small");
+
+		@include breakpoint(md) {
+			justify-content: flex-end;
+		}
 	}
 
 	&__copyright {
 		@include text-style("small");
 
+		grid-area: copyright;
 		text-align: center;
+
+		@include breakpoint(md) {
+			justify-self: start;
+			text-align: start;
+		}
 	}
 }
 </style>

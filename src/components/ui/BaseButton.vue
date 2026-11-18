@@ -56,7 +56,7 @@ const modifierClasses = computed<string[]>(() => {
 @use "@styles/abstracts" as *;
 
 .button {
-	--padding-x: var(--spacing-6);
+	--padding-x: var(--spacing-4);
 	--background-color: transparent;
 	--background-color-hover: var(--background-color);
 	--foreground-color: var(--color-foreground);
@@ -81,6 +81,10 @@ const modifierClasses = computed<string[]>(() => {
 		border-color var(--motion-fast) var(--ease-standard),
 		color var(--motion-fast) var(--ease-standard),
 		translate var(--motion-fast) var(--ease-standard);
+
+	@include breakpoint(md) {
+		--padding-x: var(--spacing-6);
+	}
 
 	@include hover-focus {
 		background-color: var(--background-color-hover);
