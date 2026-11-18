@@ -64,7 +64,7 @@ const titleId = useId()
 					</BaseButton>
 
 					<BaseButton
-						variant="ghost"
+						variant="outline"
 						size="lg"
 						:href="getCvPath"
 						download
@@ -188,6 +188,7 @@ const titleId = useId()
 					:icon="sticker.icon"
 					class="hero__sticker"
 					:class="`hero__sticker--${index + 1}`"
+					:style="{ '--enter-index': index }"
 				>
 					{{ t(`pages.landing.hero.stickers.${sticker.i18nKey}`) }}
 				</BaseSticker>
@@ -209,7 +210,7 @@ const titleId = useId()
 	padding-block: calc(var(--header-height) + var(--spacing-12)) var(--spacing-12);
 	overflow: hidden;
 
-	// Page start, once: heading, text, buttons, portrait, then the stickers pop up.
+	// Page start, once: heading, text, buttons, portrait, then the stickers fade up.
 	// Pure CSS, so nothing waits for JavaScript. Under reduced motion everything is there right away.
 	&__title,
 	&__lead,
@@ -219,12 +220,12 @@ const titleId = useId()
 	&__leaf,
 	&__doodle {
 		animation: hero-enter var(--motion-slow) var(--ease-emphasis) both;
-		animation-delay: calc(var(--enter-index) * var(--motion-stagger));
+		animation-delay: calc((var(--enter-index) + 1) * var(--motion-stagger));
 	}
 
 	&__sticker {
-		animation: hero-pop var(--motion-medium) var(--ease-emphasis) both;
-		animation-delay: calc(var(--enter-index) * var(--motion-stagger));
+		animation: hero-sticker var(--motion-slow) var(--ease-emphasis) both;
+		animation-delay: calc(var(--motion-slow) + var(--enter-index) * var(--motion-stagger));
 	}
 
 	&__title {
@@ -245,18 +246,6 @@ const titleId = useId()
 	&__leaf,
 	&__doodle {
 		--enter-index: 3;
-	}
-
-	&__sticker--1 {
-		--enter-index: 4;
-	}
-
-	&__sticker--2 {
-		--enter-index: 5;
-	}
-
-	&__sticker--3 {
-		--enter-index: 6;
 	}
 
 	&__wrapper {
@@ -336,7 +325,7 @@ const titleId = useId()
 		inset-block-start: calc(-1 * var(--spacing-6));
 		inset-inline-end: calc(-1 * var(--spacing-7));
 		z-index: 0;
-		transform: rotate(18deg);
+		rotate: 18deg;
 		width: 52%;
 		overflow: visible;
 	}
@@ -378,16 +367,15 @@ const titleId = useId()
 
 @keyframes hero-enter {
 	from {
-		translate: 0 var(--spacing-4);
+		translate: 0 var(--spacing-8);
 		opacity: 0;
 	}
 }
 
 // Ends at the sticker's own tilt.
-@keyframes hero-pop {
+@keyframes hero-sticker {
 	from {
-		rotate: 0deg;
-		scale: $pop-scale;
+		translate: 0 var(--spacing-4);
 		opacity: 0;
 	}
 }

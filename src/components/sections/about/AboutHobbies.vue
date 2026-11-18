@@ -55,6 +55,7 @@ const hobbies: Hobby[] = [
 				:icon-size="20"
 				:color="hobby.color"
 				:tilt="hobby.tilt"
+				class="hobbies__sticker"
 			>
 				{{ t(`pages.landing.about.hobbies.items.${hobby.name}`) }}
 			</BaseSticker>
@@ -67,5 +68,13 @@ const hobbies: Hobby[] = [
 
 .hobbies {
 	@include flex($wrap: wrap, $gap: var(--spacing-3));
+
+	&__sticker {
+		transition: rotate var(--motion-medium) var(--ease-emphasis);
+
+		@include hover-focus {
+			rotate: 0deg;
+		}
+	}
 }
 </style>

@@ -46,14 +46,25 @@ const { t } = useI18n()
 		background-color var(--motion-fast) var(--ease-standard),
 		color var(--motion-fast) var(--ease-standard);
 
-	// Phone, mail and brand icons have no direction, so only the colors change.
 	@include hover-focus {
 		background-color: var(--color-sun);
 		color: var(--color-ink);
+
+		.channel__icon,
+		.channel__label,
+		.channel__value {
+			translate: var(--spacing-1) 0;
+		}
 	}
 
 	&:focus-visible {
 		outline-offset: calc(-1 * var(--focus-ring-width));
+	}
+
+	&__icon,
+	&__label,
+	&__value {
+		transition: translate var(--motion-medium) var(--ease-emphasis);
 	}
 
 	&__icon {
