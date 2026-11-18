@@ -1,11 +1,19 @@
-@use "../abstracts" as *;
+@use "@styles/abstracts" as *;
+
+$grid-columns: 12;
+
+$grid-breakpoints: "md", "lg";
 
 // Columns only. Max width and side padding come from .container.
 // Standalone: class="container grid-wrap". Inside an existing container: class="grid-wrap".
 .grid-wrap {
 	display: grid;
 	grid-template-columns: repeat(#{$grid-columns}, minmax(0, 1fr));
-	gap: $grid-gap;
+	gap: var(--spacing-12) var(--spacing-6);
+
+	@include breakpoint(lg) {
+		column-gap: var(--spacing-16);
+	}
 
 	> :where([class^="g-col-"], [class*=" g-col-"]) {
 		grid-column: var(--column-start, auto) / span var(--column-span, #{$grid-columns});
@@ -29,7 +37,7 @@
 					--column-span: #{$i};
 				}
 
-				.g-col-#{$breakpoint}-start-#{$i} {
+				.g-col-start-#{$breakpoint}-#{$i} {
 					--column-start: #{$i};
 				}
 			}

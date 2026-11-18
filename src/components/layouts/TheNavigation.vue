@@ -44,6 +44,7 @@ const { t } = useI18n()
 					<BaseIcon
 						:icon="ArrowRightIcon"
 						:size="20"
+						motion="right"
 					/>
 				</BaseLink>
 			</li>
@@ -62,8 +63,8 @@ const { t } = useI18n()
 	opacity: 0;
 	backdrop-filter: blur(4px);
 	transition:
-		opacity $duration-fast $ease-standard,
-		visibility 0s linear $duration-fast;
+		opacity var(--motion-fast) var(--ease-standard),
+		visibility 0s linear var(--motion-fast);
 	pointer-events: auto;
 
 	// Closed: not focusable, hidden from screen readers, no clicks. Delayed so the fade-out is visible.
@@ -86,18 +87,19 @@ const { t } = useI18n()
 
 	// Scrolls itself on short screens, so the overlay always covers the full screen.
 	&__list {
-		transform: translateY(calc(-1 * var(--spacing-4)));
+		// Slides down into place while the overlay fades in. Under reduced motion it simply appears.
+		translate: 0 calc(-1 * var(--spacing-4));
 		max-height: 100%;
 		overflow-y: auto;
-		transition: transform $duration-fast $ease-out;
+		transition: translate var(--motion-fast) var(--ease-emphasis);
 	}
 
 	&--open &__list {
-		transform: none;
+		translate: none;
 	}
 
 	&__item {
-		border-bottom: 1px solid var(--color-border);
+		border-bottom: var(--border-width-base) solid var(--color-border);
 	}
 
 	&__link {

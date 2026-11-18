@@ -44,7 +44,22 @@
 	gap: $gap;
 }
 
-/// Typography of a text style from $text-styles. Keys that are not set are not output.
+/// Fraunces with the soft cut. $wonky: true switches on the playful shapes for italic parts.
+/// @example @include font-heading-variation($wonky: true);
+@mixin font-heading-variation($wonky: false) {
+	$wonk: 0;
+
+	@if $wonky {
+		$wonk: 1;
+	}
+
+	font-variation-settings:
+		"SOFT" 100,
+		"WONK" $wonk;
+}
+
+/// Full typography of a text style from $text-styles: family, size, weight, line height,
+/// tracking and, for labels, the uppercase transform.
 /// The size comes from --font-size-<name> and switches per breakpoint.
 /// @example @include text-style("h2");
 @mixin text-style($name) {
@@ -53,15 +68,28 @@
 	}
 
 	$style: map.get(tokens.$text-styles, $name);
+	$family: map.get($style, "family");
 
+	font-family: map.get(tokens.$font-families, $family);
 	font-size: var(--font-size-#{$name});
 	font-weight: map.get($style, "weight");
 	line-height: map.get($style, "line-height");
 	letter-spacing: map.get($style, "tracking");
+	text-transform: map.get($style, "transform");
+
+	@if $family == "heading" {
+		@include font-heading-variation;
+	}
 }
 
-/// Hover styles only on devices with a real hover (no sticky hover on touch).
-@mixin hoverable {
+/// Same styles on hover and on keyboard focus. Hover only on devices with a real hover
+/// (no sticky hover on touch).
+/// @example @include hover-focus { color: var(--color-primary-hover); }
+@mixin hover-focus {
+	&:focus-visible {
+		@content;
+	}
+
 	@media (hover: hover) and (pointer: fine) {
 		&:hover {
 			@content;
@@ -70,8 +98,8 @@
 }
 
 @mixin focus-ring($color: var(--color-ring)) {
-	outline: tokens.$focus-ring-width solid $color;
-	outline-offset: tokens.$focus-ring-offset;
+	outline: var(--focus-ring-width) solid $color;
+	outline-offset: var(--focus-ring-offset);
 }
 
 /// Hidden visually, still read by screen readers.

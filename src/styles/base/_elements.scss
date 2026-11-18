@@ -1,22 +1,17 @@
 @use "../abstracts" as *;
 
 :where(html) {
+	scroll-behavior: smooth;
 	scroll-padding-top: var(--header-height); // anchor targets land below the fixed header
 	scrollbar-gutter: stable;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-	:where(html) {
-		scroll-behavior: smooth;
-	}
 }
 
 :where(body) {
 	background-color: var(--color-background);
 	color: var(--color-foreground);
 	transition:
-		background-color $duration-base $ease-standard,
-		color $duration-base $ease-standard;
+		background-color var(--motion-medium) var(--ease-standard),
+		color var(--motion-medium) var(--ease-standard);
 }
 
 ::selection {
@@ -28,10 +23,10 @@
 :where(:any-link:not(.link)) {
 	color: var(--color-primary);
 	text-decoration-thickness: 1px;
-	text-underline-offset: $text-underline-offset;
-	transition: color $duration-fast $ease-standard;
+	text-underline-offset: var(--text-underline-offset);
+	transition: color var(--motion-fast) var(--ease-standard);
 
-	@include hoverable {
+	@include hover-focus {
 		color: var(--color-primary-hover);
 		text-decoration-thickness: 2px;
 	}
@@ -39,7 +34,7 @@
 
 :where(hr) {
 	border: 0;
-	border-block-start: 1px solid var(--color-border);
+	border-block-start: var(--border-width-base) solid var(--color-border);
 }
 
 :where(abbr[title]) {
@@ -54,7 +49,7 @@
 
 :where(dialog) {
 	background-color: var(--color-popover);
-	border: 1px solid var(--color-border);
+	border: var(--border-width-base) solid var(--color-border);
 	color: var(--color-popover-foreground);
 }
 

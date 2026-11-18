@@ -1,8 +1,18 @@
 @use "../abstracts" as *;
 
 .container {
+	--padding-x: var(--spacing-4);
+
 	width: 100%;
-	max-width: $container-max-width;
-	padding-inline: var(--container-padding-x);
+	max-width: get-rem(1280px);
+	padding-inline: var(--padding-x);
 	margin-inline: auto;
+
+	@include breakpoint(md) {
+		--padding-x: var(--spacing-8);
+	}
+
+	@include breakpoint(lg) {
+		--padding-x: var(--spacing-12);
+	}
 }

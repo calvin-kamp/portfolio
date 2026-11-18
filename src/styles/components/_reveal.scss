@@ -1,15 +1,40 @@
 @use "../abstracts" as *;
 
-// Fade in on scroll. Add .is-revealed via IntersectionObserver.
-.reveal {
-	transform: translateY(var(--spacing-4));
+// Fade in on scroll, once. v-reveal adds .is-revealed when the element enters the viewport.
+// Under prefers-reduced-motion the elements appear at once when revealed (base/_accessibility.scss).
+
+// .reveal: a single element.
+// .reveal-group: a list. v-reveal sits on the list, its .reveal-group__item elements appear
+// one after another. The index comes from the direct children, so an item may sit deeper,
+// e.g. the content inside a tile.
+
+.reveal,
+.reveal-group__item {
+	translate: 0 var(--spacing-8);
 	opacity: 0;
 	transition:
-		opacity $duration-slow $ease-out,
-		transform $duration-slow $ease-out;
+		opacity var(--motion-slow) var(--ease-emphasis),
+		translate var(--motion-slow) var(--ease-emphasis);
+}
 
-	&.is-revealed {
-		transform: none;
-		opacity: 1;
+.reveal.is-revealed,
+.reveal-group.is-revealed .reveal-group__item {
+	translate: none;
+	opacity: 1;
+}
+
+$stagger-max-index: 5;
+
+.reveal-group > * {
+	--reveal-index: #{$stagger-max-index};
+
+	@for $index from 0 to $stagger-max-index {
+		&:nth-child(#{$index + 1}) {
+			--reveal-index: #{$index};
+		}
 	}
+}
+
+.reveal-group__item {
+	transition-delay: calc(var(--reveal-index, 0) * var(--motion-stagger));
 }

@@ -6,7 +6,10 @@
 
 // Never below 16px, also prevents auto-zoom on iOS.
 :where(input, textarea, select) {
-	font-size: $font-size-body;
+	background-color: var(--color-input);
+	border: var(--border-width-base) solid var(--color-input-border);
+	border-radius: var(--radius-md);
+	font-size: var(--font-size-base);
 }
 
 :where(textarea) {

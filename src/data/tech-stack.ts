@@ -1,4 +1,4 @@
-import type { Component } from 'vue'
+import type { Technology } from '@interfaces/tech-stack'
 
 import {
 	AngularIcon,
@@ -15,14 +15,7 @@ import {
 	VueIcon,
 } from '@components/icons'
 
-export interface Skill {
-	icon: Component
-	name: string
-	i18nKey: string
-	techColor: string
-}
-
-export const skills: Skill[] = [
+export const technologies: Technology[] = [
 	{
 		icon: HtmlIcon,
 		name: 'HTML',

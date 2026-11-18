@@ -1,0 +1,65 @@
+@use "sass:map";
+@use "../abstracts" as *;
+
+// Everything that is the same in light and dark: spacing and radius scale, text style
+// sizes, sticker colors, layout, focus and motion, plus values that change per breakpoint.
+:root {
+	// Minimum size of anything clickable (WCAG 2.5.5).
+	--touch-target: 2.75rem; // 44px
+
+	// Anchor targets land below it (scroll-padding in base/_elements.scss).
+	--header-height: 3.75rem; // 60px
+
+	--border-width-base: 1px;
+	--border-width-strong: 2px;
+
+	--text-underline-offset: 0.2em;
+
+	--focus-ring-width: 3px;
+	--focus-ring-offset: 3px;
+
+	// base/_accessibility.scss turns all transitions and animations off under prefers-reduced-motion.
+	// Distances come from the spacing scale, e.g. var(--spacing-1).
+	--motion-fast: 0.2s; // color changes, click feedback
+	--motion-medium: 0.4s; // movement on hover and focus, menu
+	--motion-slow: 0.9s; // page start, reveal on scroll
+	--motion-stagger: 120ms; // delay between elements that appear one after another
+
+	--ease-standard: cubic-bezier(0.2, 0, 0, 1); // colors and visibility
+	--ease-emphasis: cubic-bezier(0.16, 1, 0.3, 1); // movement
+
+	--color-sun: #{get-from-palette("sticker", "sun")};
+	--color-sky: #{get-from-palette("sticker", "sky")};
+	--color-ginger: #{get-from-palette("sticker", "ginger")};
+	--color-lime: #{get-from-palette("sticker", "lime")};
+	--color-paper: #{get-from-palette("neutral", 100)};
+	--color-ink: #{get-from-palette("neutral", 950)};
+	--color-hole: var(--color-background);
+
+	--color-highlight: #{get-from-palette("sticker", "sun")};
+
+	@each $step in $spacing-steps {
+		--spacing-#{$step}: #{$step * $spacing-unit};
+	}
+
+	@each $name, $value in $radii {
+		--radius-#{$name}: #{$value};
+	}
+
+	@each $name, $style in $text-styles {
+		--font-size-#{$name}: #{get-type-scale(map.get($style, "size", "default"))};
+	}
+
+	// Text style sizes per breakpoint. Breakpoints without changes produce no output.
+	@each $breakpoint in map.keys($breakpoints) {
+		@include breakpoint($breakpoint) {
+			@each $name, $style in $text-styles {
+				$step: map.get($style, "size", $breakpoint);
+
+				@if $step {
+					--font-size-#{$name}: #{get-type-scale($step)};
+				}
+			}
+		}
+	}
+}

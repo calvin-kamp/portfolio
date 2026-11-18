@@ -66,13 +66,15 @@ function onChange(localeCode: AppLocale): void {
 		position: absolute;
 		top: var(--spacing-1);
 		left: var(--spacing-1);
-		transform: translateX(calc(var(--active-index, 0) * (#{$touch-target} + var(--spacing-2))));
-		width: $touch-target;
-		height: $touch-target;
+
+		// Position of the active language. Only the slide between them is motion.
+		translate: calc(var(--active-index, 0) * (var(--touch-target) + var(--spacing-2))) 0;
+		width: var(--touch-target);
+		height: var(--touch-target);
 		background-color: var(--color-muted);
 		border-radius: var(--radius-pill);
 		box-shadow: var(--shadow-sm);
-		transition: transform $duration-fast linear;
+		transition: translate var(--motion-fast) var(--ease-emphasis);
 		content: "";
 	}
 
@@ -84,21 +86,26 @@ function onChange(localeCode: AppLocale): void {
 
 	&__text {
 		@include flex($type: inline-flex, $items: center, $justify: center);
+		@include text-style("label");
 
-		width: $touch-target;
-		height: $touch-target;
+		width: var(--touch-target);
+		height: var(--touch-target);
 		border-radius: var(--radius-pill);
-		font-weight: $font-weight-semibold;
 		color: var(--color-foreground);
-		text-transform: uppercase;
 		transition:
-			background-color $duration-fast $ease-standard,
-			color $duration-fast $ease-standard;
+			background-color var(--motion-fast) var(--ease-standard),
+			color var(--motion-fast) var(--ease-standard);
 
-		@include hoverable {
+		@include hover-focus {
 			background-color: var(--color-accent);
 			color: var(--color-accent-foreground);
 		}
+	}
+
+	// Focus sits on the hidden radio, so it gets the hover colors here.
+	&__input:focus-visible + &__text {
+		background-color: var(--color-accent);
+		color: var(--color-accent-foreground);
 	}
 
 	&__input:checked + &__text {

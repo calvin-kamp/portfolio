@@ -9,7 +9,7 @@ import { buildModifierClasses } from '@utils/modifier-classes'
 
 interface Props {
 	variant?: 'primary' | 'secondary' | 'ghost' | 'outline'
-	size?: 'default' | 'icon'
+	size?: 'default' | 'icon' | 'lg'
 	type?: HTMLButtonElement['type']
 	class?: HTMLAttributes['class']
 	href?: string
@@ -56,7 +56,7 @@ const modifierClasses = computed<string[]>(() => {
 @use "@styles/abstracts" as *;
 
 .button {
-	--padding-x: var(--spacing-8);
+	--padding-x: var(--spacing-6);
 	--background-color: transparent;
 	--background-color-hover: var(--background-color);
 	--foreground-color: var(--color-foreground);
@@ -65,28 +65,32 @@ const modifierClasses = computed<string[]>(() => {
 	--border-color-hover: var(--border-color);
 
 	@include flex($type: inline-flex, $items: center, $justify: center, $gap: var(--spacing-2));
+	@include text-style("ui");
 
 	max-width: 100%;
-	min-height: $touch-target;
+	min-height: var(--touch-target);
 	padding-inline: var(--padding-x);
 	background-color: var(--background-color);
-	border: 1px solid var(--border-color);
+	border: var(--border-width-base) solid var(--border-color);
 	border-radius: var(--radius-pill);
-	font-size: $font-size-body;
-	font-weight: $font-weight-medium;
-	line-height: $line-height-snug;
 	color: var(--foreground-color);
 	text-align: center;
 	text-decoration: none;
 	transition:
-		background-color $duration-fast $ease-standard,
-		border-color $duration-fast $ease-standard,
-		color $duration-fast $ease-standard;
+		background-color var(--motion-fast) var(--ease-standard),
+		border-color var(--motion-fast) var(--ease-standard),
+		color var(--motion-fast) var(--ease-standard),
+		translate var(--motion-fast) var(--ease-standard);
 
-	@include hoverable {
+	@include hover-focus {
 		background-color: var(--background-color-hover);
 		border-color: var(--border-color-hover);
 		color: var(--foreground-color-hover);
+	}
+
+	// Pressed: pushed down a little. Hover never moves the button itself, disabled buttons stay still.
+	&:active:not(:disabled, [aria-disabled="true"]) {
+		translate: 0 2px;
 	}
 
 	&--primary {
@@ -118,14 +122,18 @@ const modifierClasses = computed<string[]>(() => {
 	&--outline {
 		--background-color-hover: var(--color-accent);
 		--foreground-color-hover: var(--color-accent-foreground);
-		--border-color: var(--color-input);
+		--border-color: var(--color-input-border);
 	}
 
 	&--icon {
 		--padding-x: 0;
 
-		min-width: $touch-target;
+		min-width: var(--touch-target);
 		aspect-ratio: 1;
+	}
+
+	&--lg {
+		min-height: get-rem(52px);
 	}
 }
 </style>

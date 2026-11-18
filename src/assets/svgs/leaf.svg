@@ -1,0 +1,56 @@
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
+    width="200"
+    height="200"
+    viewBox="0 0 200 200"
+>
+    <g fill="var(--color-leaf)">
+        <path
+            d="M100 194C44 170 6 122 12 74c5-36 40-62 72-48 10 5 15 14 16 24 1-10 6-19 16-24 32-14 67 12 72 48 6 48-32 96-88 120"
+        />
+
+        <path
+            fill="none"
+            stroke="var(--color-leaf-dark)"
+            stroke-linecap="round"
+            stroke-width="6"
+            d="M100 52c0-18 4-32 12-46"
+        />
+
+        <path
+            fill="none"
+            stroke="var(--color-leaf-dark)"
+            stroke-linecap="round"
+            stroke-width="3"
+            d="M100 54v134"
+            opacity=".55"
+        />
+
+        <path
+            fill="none"
+            stroke="var(--color-background)"
+            stroke-linecap="round"
+            stroke-width="8"
+            d="M76 84 2 101m74 11-64 32m70-4-40 40m82-96 74 17m-74 11 64 32m-70-4 40 40"
+        />
+
+        <g fill="var(--color-background)">
+            <ellipse
+                cx="72"
+                cy="62"
+                rx="4.5"
+                ry="9"
+                transform="rotate(-28 72 62)"
+            />
+
+            <ellipse
+                cx="128"
+                cy="62"
+                rx="4.5"
+                ry="9"
+                transform="rotate(28 128 62)"
+            />
+        </g>
+    </g>
+</svg>
