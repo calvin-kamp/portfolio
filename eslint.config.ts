@@ -83,6 +83,11 @@ export default defineConfigWithVueTs(
 			'vue/no-useless-v-bind': 'error',
 
 			'vue/html-button-has-type': 'error',
+
+			'vuejs-accessibility/label-has-for': [
+				'error',
+				{ required: { some: ['nesting', 'id'] } },
+			],
 		},
 	},
 
