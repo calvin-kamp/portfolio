@@ -13,10 +13,9 @@ const currentYear: number = new Date().getFullYear()
 <template>
 	<footer class="footer">
 		<div class="footer__wrapper container">
-			<!-- eslint-disable vue/no-bare-strings-in-template -->
 			<ul
 				class="footer__socials"
-				aria-label="Social Media"
+				:aria-label="t('layout.footer.socials.label')"
 			>
 				<li
 					v-for="socialLink in footerSocialLinks"
@@ -38,7 +37,6 @@ const currentYear: number = new Date().getFullYear()
 					</BaseButton>
 				</li>
 			</ul>
-			<!-- eslint-enable vue/no-bare-strings-in-template -->
 
 			<nav
 				class="footer__navigation"
