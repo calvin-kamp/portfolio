@@ -9,10 +9,14 @@ interface Props {
 	fieldName: string
 	label: string
 	type?: 'text' | 'email'
+	autocomplete?: 'name' | 'email'
+	required?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
 	type: 'text',
+	autocomplete: undefined,
+	required: false,
 })
 
 const fieldId = `field-${useId()}`
@@ -39,6 +43,8 @@ const errorId = `${fieldId}-error`
 				:id="fieldId"
 				v-bind="field"
 				:type="props.type"
+				:autocomplete="props.autocomplete"
+				:required="props.required"
 				class="field__control"
 				:aria-invalid="errors.length > 0"
 				:aria-describedby="errors.length ? errorId : undefined"
@@ -47,7 +53,6 @@ const errorId = `${fieldId}-error`
 			<div
 				v-if="errors.length"
 				:id="errorId"
-				role="alert"
 				class="field__errors"
 			>
 				<BaseIcon
