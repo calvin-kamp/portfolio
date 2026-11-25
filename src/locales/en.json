@@ -1,14 +1,11 @@
 {
   "layout": {
     "skipToContent": "Skip to content",
+    "opensInNewTab": "(opens in new tab)",
 
     "header": {
       "languageSwitch": {
-        "legend": "Language",
-        "labels": {
-          "de": "German",
-          "en": "English"
-        }
+        "legend": "Language"
       },
 
       "themeToggle": "Dark color theme",
@@ -45,7 +42,8 @@
         "text": "Hi, I'm Calvin. I build modern web apps that are accessible and reliable.",
         "actions": {
           "projects": "See projects",
-          "downloadCV": "Download CV"
+          "downloadCV": "Download CV",
+          "downloadCVFormat": "(PDF)"
         }
       },
 

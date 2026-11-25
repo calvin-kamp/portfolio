@@ -74,6 +74,10 @@ const titleId = useId()
 						<BaseIcon :icon="DownloadIcon" />
 
 						{{ t('pages.landing.hero.actions.downloadCV') }}
+
+						<span class="sr-only">
+							{{ t('pages.landing.hero.actions.downloadCVFormat') }}
+						</span>
 					</BaseButton>
 				</div>
 			</div>

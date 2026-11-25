@@ -6,16 +6,13 @@
 
   "layout": {
     "skipToContent": "Zum Inhalt springen",
+    "opensInNewTab": "(öffnet in neuem Tab)",
 
     "header": {
       "brandLabel": "Calvin Kamp, zur Startseite",
 
       "languageSwitch": {
-        "legend": "Sprache",
-        "labels": {
-          "de": "Deutsch",
-          "en": "Englisch"
-        }
+        "legend": "Sprache"
       },
 
       "themeToggle": "Dunkles Farbschema",
@@ -60,7 +57,8 @@
         "portraitAlt": "Calvin Kamp lächelt in die Kamera, hinter ihm Zimmerpflanzen und eine Vase mit Schachbrettmuster",
         "actions": {
           "projects": "Projekte ansehen",
-          "downloadCV": "Lebenslauf herunterladen"
+          "downloadCV": "Lebenslauf herunterladen",
+          "downloadCVFormat": "(PDF)"
         },
         "stickers": {
           "location": "Hagen, NRW",

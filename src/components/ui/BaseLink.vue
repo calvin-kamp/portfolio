@@ -2,6 +2,7 @@
 import type { HTMLAttributes } from 'vue'
 
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
 
 import { buildModifierClasses } from '@/utils/modifier-classes'
@@ -21,6 +22,8 @@ const props = withDefaults(defineProps<Props>(), {
 	routeName: undefined,
 	hash: undefined,
 })
+
+const { t } = useI18n()
 
 const modifierClasses = computed<string[]>(() => {
 	return buildModifierClasses('link', [props.variant])
@@ -48,6 +51,13 @@ const isExternal = computed<boolean>(() => props.href?.startsWith('http') ?? fal
 		:rel="isExternal ? 'noopener noreferrer' : undefined"
 	>
 		<slot />
+
+		<span
+			v-if="isExternal"
+			class="sr-only"
+		>
+			{{ t('layout.opensInNewTab') }}
+		</span>
 	</a>
 </template>
 
