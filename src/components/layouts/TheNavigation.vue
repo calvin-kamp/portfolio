@@ -122,7 +122,6 @@ onBeforeUnmount(() => {
 	&__list {
 		translate: 0 calc(-1 * var(--spacing-4));
 		max-height: 100%;
-		overflow-y: auto;
 		transition: translate var(--motion-medium) var(--ease-emphasis);
 	}
 
