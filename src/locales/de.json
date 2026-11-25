@@ -274,6 +274,162 @@
           "failure": "Das hat leider nicht geklappt. Versuch es nochmal oder ruf mich direkt an."
         }
       }
+    },
+
+    "legal": {
+      "contact": {
+        "phone": "Telefon",
+        "email": "E-Mail"
+      },
+
+      "notice": {
+        "title": "Impressum",
+        "lead": "Angaben gemäß § 5 DDG.",
+        "sections": {
+          "provider": {
+            "title": "Anbieter"
+          },
+          "copyright": {
+            "title": "Urheberrecht",
+            "paragraphs": {
+              "content": "Die Inhalte und Werke auf dieser Website unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung, Verbreitung und jede Verwertung außerhalb der Grenzen des Urheberrechts brauchen die vorherige schriftliche Zustimmung des jeweiligen Rechteinhabers.",
+              "trademarks": "Namen und Logos von Kunden, Frameworks und Werkzeugen gehören ihren jeweiligen Inhabern."
+            }
+          },
+          "links": {
+            "title": "Links zu anderen Websites",
+            "paragraphs": {
+              "text": "Diese Website enthält Links zu externen Websites. Für deren Inhalte sind ausschließlich die jeweiligen Betreiber verantwortlich."
+            }
+          }
+        }
+      },
+
+      "privacy": {
+        "title": "Datenschutz­erklärung",
+        "lead": "Hier erfährst du, welche personenbezogenen Daten beim Besuch dieser Website verarbeitet werden, zu welchem Zweck das geschieht und welche Rechte du hast.",
+        "sections": {
+          "controller": {
+            "title": "Verantwortlicher",
+            "paragraphs": {
+              "text": "Verantwortlich für die Datenverarbeitung auf dieser Website ist:"
+            }
+          },
+          "general": {
+            "title": "Allgemeines",
+            "paragraphs": {
+              "definition": "Personenbezogene Daten sind alle Daten, mit denen du persönlich identifiziert werden kannst, zum Beispiel Name, E-Mail-Adresse, IP-Adresse oder der Inhalt einer Nachricht.",
+              "purpose": "Ich verarbeite personenbezogene Daten nur, soweit das für die Bereitstellung dieser Website, ihre technische Sicherheit und die Bearbeitung von Anfragen nötig ist.",
+              "tracking": "Diese Website nutzt keine Analyse- oder Tracking-Dienste."
+            }
+          },
+          "hosting": {
+            "title": "Hosting",
+            "paragraphs": {
+              "provider": "Diese Website liegt im Webhosting von Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaca, Zypern.",
+              "location": "Der Server steht in Frankfurt am Main, Deutschland. Sicherungskopien der Website werden in Frankreich gespeichert und nach spätestens 60 Tagen automatisch gelöscht.",
+              "legalBasis": "Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt darin, die Website sicher und zuverlässig bereitzustellen."
+            }
+          },
+          "logfiles": {
+            "title": "Server-Logfiles",
+            "paragraphs": {
+              "intro": "Bei jedem Aufruf der Website speichert der Server automatisch folgende Informationen:",
+              "purpose": "Diese Daten werden nur genutzt, um den Betrieb der Website sicherzustellen, Fehler zu finden und Angriffe abzuwehren. Sie werden nicht mit anderen Daten zusammengeführt.",
+              "storage": "Hostinger speichert die Logfiles höchstens 7 Tage. Danach werden sie automatisch gelöscht.",
+              "legalBasis": "Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt im sicheren und stabilen Betrieb der Website."
+            },
+            "list": {
+              "ip": "IP-Adresse",
+              "country": "Land, das aus der IP-Adresse abgeleitet wird",
+              "time": "Datum und Uhrzeit der Anfrage",
+              "request": "aufgerufene Seite oder Datei und Art der Anfrage",
+              "status": "Statuscode, Größe und Antwortzeit",
+              "browser": "Browser, Betriebssystem und Gerätetyp"
+            }
+          },
+          "cloudflare": {
+            "title": "Cloudflare",
+            "paragraphs": {
+              "provider": "Für DNS, als vorgeschalteten Proxy und für Sicherheitsfunktionen nutze ich Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA. Alle Anfragen an diese Website laufen dabei über Server von Cloudflare.",
+              "data": "Dabei werden insbesondere IP-Adressen sowie Sicherheits- und Leistungsdaten verarbeitet.",
+              "transfer": "Cloudflare kann Daten auch in den USA verarbeiten. Cloudflare ist nach dem EU-US Data Privacy Framework zertifiziert. Für diese Übermittlungen gilt damit der Angemessenheitsbeschluss der EU-Kommission.",
+              "legalBasis": "Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt darin, die Website vor Angriffen zu schützen und schnell auszuliefern."
+            }
+          },
+          "contact": {
+            "title": "Kontaktformular und E-Mail",
+            "paragraphs": {
+              "intro": "Wenn du mir über das Kontaktformular schreibst, verarbeite ich folgende Angaben, um deine Anfrage zu bearbeiten und dir zu antworten:",
+              "delivery": "Deine Nachricht wird über ein Script auf dem Server per E-Mail an mein Postfach weitergeleitet. Sie wird nicht in einer Datenbank gespeichert. Wenn du mir direkt eine E-Mail schreibst, gilt dasselbe für die Angaben in deiner E-Mail.",
+              "storage": "Ich lösche deine Nachricht, sobald deine Anfrage erledigt ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.",
+              "voluntary": "Die Angaben sind freiwillig. Ohne Name, E-Mail-Adresse und Nachricht kann ich dir allerdings nicht antworten.",
+              "legalBasis": "Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn deine Anfrage mit einem möglichen Arbeits- oder Vertragsverhältnis zusammenhängt. In allen anderen Fällen ist es Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt darin, Anfragen zu beantworten."
+            },
+            "list": {
+              "name": "Name",
+              "email": "E-Mail-Adresse",
+              "message": "Inhalt der Nachricht"
+            }
+          },
+          "mailbox": {
+            "title": "E-Mail-Postfach",
+            "paragraphs": {
+              "provider": "Mein E-Mail-Postfach wird von Google betrieben: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland.",
+              "transfer": "Google kann Daten auch in den USA verarbeiten. Google LLC ist nach dem EU-US Data Privacy Framework zertifiziert. Für diese Übermittlungen gilt damit der Angemessenheitsbeschluss der EU-Kommission."
+            }
+          },
+          "browserStorage": {
+            "title": "Speicherung im Browser",
+            "paragraphs": {
+              "text": "Diese Website speichert deine Auswahl für Sprache und Farbschema im lokalen Speicher deines Browsers. Die Einträge bleiben auf deinem Gerät und werden nicht an mich übertragen. Du kannst sie jederzeit in den Einstellungen deines Browsers löschen.",
+              "legalBasis": "Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG, weil die Speicherung nötig ist, damit deine gewählte Einstellung erhalten bleibt."
+            }
+          },
+          "external": {
+            "title": "Schriftarten und externe Links",
+            "paragraphs": {
+              "fonts": "Alle Schriftarten werden direkt von diesem Server geladen. Dabei wird keine Verbindung zu Drittanbietern wie Google Fonts aufgebaut.",
+              "links": "Die Links zu GitHub und LinkedIn sind normale Verweise. Erst wenn du einen davon anklickst, wird die jeweilige Seite aufgerufen. Dort gelten die Datenschutzbestimmungen des jeweiligen Anbieters."
+            }
+          },
+          "recipients": {
+            "title": "Empfänger von Daten",
+            "paragraphs": {
+              "text": "Ich gebe personenbezogene Daten nur weiter, wenn das technisch nötig ist, eine gesetzliche Pflicht besteht oder du eingewilligt hast. Empfänger sind die oben genannten Dienste Hostinger, Cloudflare und Google, soweit das für den Betrieb der Website oder die Zustellung von Nachrichten nötig ist."
+            }
+          },
+          "rights": {
+            "title": "Deine Rechte",
+            "paragraphs": {
+              "intro": "Du hast gegenüber mir folgende Rechte bezüglich deiner personenbezogenen Daten:",
+              "objection": "Beruht eine Verarbeitung auf Art. 6 Abs. 1 lit. f DSGVO, kannst du ihr aus Gründen, die sich aus deiner besonderen Situation ergeben, jederzeit widersprechen.",
+              "request": "Für alle Anfragen reicht eine formlose E-Mail an mich."
+            },
+            "list": {
+              "access": "Auskunft (Art. 15 DSGVO)",
+              "rectification": "Berichtigung (Art. 16 DSGVO)",
+              "erasure": "Löschung (Art. 17 DSGVO)",
+              "restriction": "Einschränkung der Verarbeitung (Art. 18 DSGVO)",
+              "portability": "Datenübertragbarkeit (Art. 20 DSGVO)",
+              "objection": "Widerspruch gegen die Verarbeitung (Art. 21 DSGVO)"
+            }
+          },
+          "complaint": {
+            "title": "Beschwerderecht",
+            "paragraphs": {
+              "text": "Du hast das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Für mich zuständig ist die Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen, Kavalleriestraße 2–4, 40213 Düsseldorf."
+            }
+          },
+          "changes": {
+            "title": "Änderungen",
+            "paragraphs": {
+              "text": "Ich passe diese Datenschutzerklärung an, wenn sich Funktionen der Website, eingesetzte Dienste oder rechtliche Anforderungen ändern. Es gilt die jeweils hier veröffentlichte Fassung.",
+              "date": "Stand: November 2026"
+            }
+          }
+        }
+      }
     }
   }
 }
