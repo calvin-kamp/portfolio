@@ -133,6 +133,7 @@
         "title": "Let's talk.",
         "text": "The best way to reach me is by phone. If you'd rather write, email or the form work too.",
         "form": {
+          "requiredHint": "All fields are required.",
           "name": "Name",
           "email": "Email",
           "message": "Message",

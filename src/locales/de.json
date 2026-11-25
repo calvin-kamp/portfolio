@@ -257,6 +257,7 @@
         },
         "form": {
           "title": "Lieber schriftlich?",
+          "requiredHint": "Alle Felder sind Pflichtfelder.",
           "name": "Name",
           "email": "E-Mail",
           "message": "Nachricht",
