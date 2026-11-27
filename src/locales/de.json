@@ -1,7 +1,17 @@
 {
   "meta": {
-    "title": "Calvin Kamp – Fullstack-Entwickler aus Hagen",
-    "description": "Portfolio von Calvin Kamp, Junior-Fullstack-Entwickler aus Hagen mit Schwerpunkt auf barrierefreien Frontends. Ab sofort verfügbar."
+    "home": {
+      "title": "Calvin Kamp – Fullstack-Entwickler aus Hagen",
+      "description": "Portfolio von Calvin Kamp, Junior-Fullstack-Entwickler aus Hagen mit Schwerpunkt auf barrierefreien Frontends. Ab sofort verfügbar."
+    },
+    "legalNotice": {
+      "title": "Impressum – Calvin Kamp",
+      "description": "Impressum und Anbieterangaben gemäß § 5 DDG für das Portfolio von Calvin Kamp."
+    },
+    "legalPrivacy": {
+      "title": "Datenschutzerklärung – Calvin Kamp",
+      "description": "Datenschutzerklärung: wie das Portfolio von Calvin Kamp mit personenbezogenen Daten umgeht."
+    }
   },
 
   "layout": {

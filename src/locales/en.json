@@ -1,4 +1,19 @@
 {
+  "meta": {
+    "home": {
+      "title": "Calvin Kamp – Fullstack Developer from Hagen",
+      "description": "Portfolio of Calvin Kamp, junior fullstack developer from Hagen with a focus on accessible frontends. Available now."
+    },
+    "legalNotice": {
+      "title": "Legal Notice – Calvin Kamp",
+      "description": "Legal notice and provider information under § 5 DDG for the portfolio of Calvin Kamp."
+    },
+    "legalPrivacy": {
+      "title": "Privacy Policy – Calvin Kamp",
+      "description": "Privacy policy: how the portfolio of Calvin Kamp handles personal data."
+    }
+  },
+
   "layout": {
     "skipToContent": "Skip to content",
     "opensInNewTab": "(opens in new tab)",
