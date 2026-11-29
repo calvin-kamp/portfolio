@@ -71,10 +71,6 @@ const isExternal = computed<boolean>(() => props.href?.startsWith('http') ?? fal
 	color: inherit;
 	text-decoration: none;
 
-	&:focus-visible {
-		@include focus-ring(currentcolor);
-	}
-
 	&--underlined {
 		text-decoration: underline;
 		text-decoration-thickness: 1px;

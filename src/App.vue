@@ -46,10 +46,6 @@ const { t } = useI18n()
 	box-shadow: var(--shadow-md);
 	color: var(--color-primary-foreground);
 
-	&.link:focus-visible {
-		@include focus-ring;
-	}
-
 	&:not(:focus) {
 		@include sr-only;
 	}

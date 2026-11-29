@@ -57,10 +57,6 @@ const { t } = useI18n()
 		}
 	}
 
-	&:focus-visible {
-		outline-offset: calc(-1 * var(--focus-ring-width));
-	}
-
 	&__icon,
 	&__label,
 	&__value {
