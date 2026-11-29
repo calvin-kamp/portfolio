@@ -18,7 +18,7 @@ import { aboutFacts } from '@data/about'
 @use "@styles/abstracts" as *;
 
 .facts {
-	@include flex($direction: column, $gap: var(--spacing-3));
+	@include flex($direction: column);
 
 	border-top: var(--border-width-strong) solid var(--color-border);
 }
