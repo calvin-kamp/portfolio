@@ -13,7 +13,7 @@
 		border: var(--border-width-strong) solid var(--color-input-border);
 		transition: border-color var(--motion-fast) var(--ease-standard);
 
-		&:focus {
+		&:focus:not(:focus-visible) {
 			border-color: var(--color-ring);
 		}
 

@@ -72,6 +72,10 @@ const isExternal = computed<boolean>(() => props.href?.startsWith('http') ?? fal
 	text-decoration: none;
 
 	&--underlined {
+		padding-inline: var(--spacing-2);
+		margin-inline: calc(-1 * var(--spacing-2));
+		border-radius: var(--radius-xs);
+		outline-offset: 0;
 		text-decoration: underline;
 		text-decoration-thickness: 1px;
 		text-underline-offset: var(--text-underline-offset);

@@ -42,6 +42,7 @@ const { t } = useI18n()
 
 	width: 100%;
 	padding: var(--spacing-3) var(--spacing-2);
+	outline-offset: 0;
 	transition:
 		background-color var(--motion-fast) var(--ease-standard),
 		color var(--motion-fast) var(--ease-standard);
