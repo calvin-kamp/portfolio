@@ -58,7 +58,7 @@ const accent = computed(() => accentByKind[props.kind])
 
 					<source
 						v-if="props.imageTablet"
-						media="(min-width: 48rem)"
+						media="(min-width: 30rem)"
 						:srcset="props.imageTablet"
 						width="1200"
 						height="900"
@@ -329,7 +329,6 @@ const accent = computed(() => accentByKind[props.kind])
 		@include flex($items: center, $justify: center);
 
 		flex: none;
-		max-height: get-rem(320px);
 		aspect-ratio: 16/9;
 		overflow: hidden;
 		background-color: var(--accent);
@@ -338,12 +337,13 @@ const accent = computed(() => accentByKind[props.kind])
 
 		@include breakpoint(lg) {
 			width: 50%;
+			max-height: get-rem(320px);
 		}
 
 		&--mobile-image {
-			aspect-ratio: 4/3;
+			aspect-ratio: 9/16;
 
-			@include breakpoint(md) {
+			@include breakpoint(sm) {
 				aspect-ratio: 16/9;
 			}
 		}
