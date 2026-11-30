@@ -30,7 +30,10 @@ const formSchema = computed(() =>
 	toTypedSchema(
 		z.object({
 			name: z.string().min(1, t('pages.landing.contact.form.errors.nameRequired')),
-			email: z.string().email(t('pages.landing.contact.form.errors.emailInvalid')),
+			email: z
+				.string()
+				.min(1, t('pages.landing.contact.form.errors.emailRequired'))
+				.pipe(z.string().email(t('pages.landing.contact.form.errors.emailInvalid'))),
 			message: z.string().min(1, t('pages.landing.contact.form.errors.messageRequired')),
 		}),
 	),
