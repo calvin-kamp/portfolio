@@ -67,6 +67,8 @@ function applyRouteMeta(route: RouteLocationNormalized): void {
 
 router.afterEach(applyRouteMeta)
 
-watch(i18n.global.locale, () => applyRouteMeta(router.currentRoute.value))
+router.isReady().then(() => {
+	watch(i18n.global.locale, () => applyRouteMeta(router.currentRoute.value))
+})
 
 export default router
