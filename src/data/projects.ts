@@ -1,5 +1,9 @@
 import type { Project } from '@interfaces/projects'
 
+import nibbleDailyOverviewMobile from '@assets/images/projects/nibble-daily-overview-320.png'
+import nibbleDailyOverviewTablet from '@assets/images/projects/nibble-daily-overview-768.png'
+import nibbleDashboard from '@assets/images/projects/nibble-dashboard-1440.png'
+
 export const projects: Project[] = [
 	{
 		id: 'nibble',
@@ -8,6 +12,9 @@ export const projects: Project[] = [
 		kind: 'own',
 		scope: 'fullstack',
 		paragraphs: ['intro', 'work'],
+		image: nibbleDashboard,
+		imageTablet: nibbleDailyOverviewTablet,
+		imageMobile: nibbleDailyOverviewMobile,
 		status: 'live',
 		stack: [
 			{
