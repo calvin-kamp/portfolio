@@ -1,5 +1,3 @@
-import type { AccentColor } from '@interfaces/decoration'
-
 export interface ProjectStackRow {
 	i18nKey: 'frontend' | 'backend' | 'data'
 	value: string
@@ -15,7 +13,7 @@ export interface Project {
 	featured: boolean
 	kind: ProjectKind
 	scope: ProjectScope
-	accent: AccentColor
+	paragraphs: string[]
 	image?: string
 	imageTablet?: string
 	imageMobile?: string

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { MenuIcon, XIcon } from '@lucide/vue'
-import { onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue'
+import { onBeforeUnmount, ref, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import TheLanguageSwitch from './TheLanguageSwitch.vue'
@@ -8,9 +8,12 @@ import TheNavigation from './TheNavigation.vue'
 import TheThemeToggle from './TheThemeToggle.vue'
 import { BaseButton, BaseIcon } from '@components/ui'
 
+import { useFocusTrap } from '@composables/focus-trap'
+
 const showNavigation = ref<boolean>(false)
 
 const menuButton = useTemplateRef<InstanceType<typeof BaseButton>>('menuButton')
+const navigation = useTemplateRef<InstanceType<typeof TheNavigation>>('navigation')
 
 const { t } = useI18n()
 
@@ -22,30 +25,20 @@ function closeNavigation(): void {
 	showNavigation.value = false
 }
 
-function onKeydown(event: KeyboardEvent): void {
-	if (event.key !== 'Escape' || !showNavigation.value) return
-
-	closeNavigation()
-	menuButton.value?.$el.focus()
-}
-
 function setPageInert(isInert: boolean): void {
 	for (const element of document.querySelectorAll('main, footer')) {
 		element.toggleAttribute('inert', isInert)
 	}
 }
 
+useFocusTrap([menuButton, navigation], showNavigation, closeNavigation)
+
 watch(showNavigation, (isOpen) => {
 	document.documentElement.classList.toggle('is-scroll-locked', isOpen)
 	setPageInert(isOpen)
 })
 
-onMounted(() => {
-	document.addEventListener('keydown', onKeydown)
-})
-
 onBeforeUnmount(() => {
-	document.removeEventListener('keydown', onKeydown)
 	document.documentElement.classList.remove('is-scroll-locked')
 	setPageInert(false)
 })
@@ -77,6 +70,7 @@ onBeforeUnmount(() => {
 		</div>
 
 		<TheNavigation
+			ref="navigation"
 			:open="showNavigation"
 			@navigate="closeNavigation()"
 		/>

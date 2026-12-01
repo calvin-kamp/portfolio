@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import type { Project } from '@interfaces/projects'
+import type { AccentColor } from '@interfaces/decoration'
+import type { Project, ProjectKind } from '@interfaces/projects'
 
 import { ArrowUpRightIcon } from '@lucide/vue'
-import { useId } from 'vue'
+import { computed, useId } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { GitHubIcon } from '@components/icons'
@@ -14,9 +15,17 @@ const props = defineProps<
 	}
 >()
 
+const accentByKind: Record<ProjectKind, AccentColor> = {
+	own: 'lime',
+	client: 'sky',
+	training: 'sun',
+}
+
 const { t } = useI18n()
 
 const titleId = useId()
+
+const accent = computed(() => accentByKind[props.kind])
 </script>
 
 <template>
@@ -24,7 +33,7 @@ const titleId = useId()
 		is="article"
 		class="project"
 		:class="[
-			`project--${props.accent}`,
+			`project--${accent}`,
 			{ 'project--featured': props.featured, 'project--reverse': props.reverse },
 		]"
 		:aria-labelledby="titleId"
@@ -49,7 +58,7 @@ const titleId = useId()
 
 					<source
 						v-if="props.imageTablet"
-						media="(min-width: 48rem)"
+						media="(min-width: 30rem)"
 						:srcset="props.imageTablet"
 						width="1200"
 						height="900"
@@ -96,16 +105,25 @@ const titleId = useId()
 						</h3>
 
 						<BaseSticker
-							:color="props.accent"
+							:color="accent"
 							:tilt="-2"
 						>
 							{{ t(`pages.landing.projects.kinds.${props.kind}`) }}
 						</BaseSticker>
 					</div>
 
-					<p class="project__text">
-						{{ t(`pages.landing.projects.items.${props.id}.text`) }}
-					</p>
+					<div class="project__text">
+						<p
+							v-for="paragraph in props.paragraphs"
+							:key="paragraph"
+						>
+							{{
+								t(
+									`pages.landing.projects.items.${props.id}.paragraphs.${paragraph}`,
+								)
+							}}
+						</p>
+					</div>
 				</div>
 
 				<dl
@@ -279,16 +297,8 @@ const titleId = useId()
 		--accent: var(--color-sky);
 	}
 
-	&--ginger {
-		--accent: var(--color-ginger);
-	}
-
 	&--lime {
 		--accent: var(--color-lime);
-	}
-
-	&--paper {
-		--accent: var(--color-paper);
 	}
 
 	&--featured &__inner {
@@ -319,7 +329,6 @@ const titleId = useId()
 		@include flex($items: center, $justify: center);
 
 		flex: none;
-		max-height: get-rem(320px);
 		aspect-ratio: 16/9;
 		overflow: hidden;
 		background-color: var(--accent);
@@ -328,12 +337,13 @@ const titleId = useId()
 
 		@include breakpoint(lg) {
 			width: 50%;
+			max-height: get-rem(320px);
 		}
 
 		&--mobile-image {
-			aspect-ratio: 4/3;
+			aspect-ratio: 9/16;
 
-			@include breakpoint(md) {
+			@include breakpoint(sm) {
 				aspect-ratio: 16/9;
 			}
 		}
@@ -382,6 +392,8 @@ const titleId = useId()
 	}
 
 	&__text {
+		@include flex($direction: column, $gap: var(--spacing-2));
+
 		color: var(--color-muted-foreground);
 	}
 

@@ -144,6 +144,8 @@ const titleId = useId()
 	}
 
 	&__content {
+		--color-ring: var(--color-deep-foreground);
+
 		@include flex($direction: column, $gap: var(--spacing-8));
 	}
 

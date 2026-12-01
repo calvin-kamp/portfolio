@@ -12,7 +12,9 @@ import { heroStickers } from '@data/hero'
 const { t, locale } = useI18n()
 
 const getCvPath = computed<string>(() =>
-	locale.value === 'de' ? '/lebenslauf_calvin-kamp.pdf' : '/cv_calvin-kamp.pdf',
+	locale.value === 'de'
+		? '/documents/lebenslauf_calvin-kamp.pdf'
+		: '/documents/cv_calvin-kamp.pdf',
 )
 
 const titleId = useId()
@@ -72,6 +74,10 @@ const titleId = useId()
 						<BaseIcon :icon="DownloadIcon" />
 
 						{{ t('pages.landing.hero.actions.downloadCV') }}
+
+						<span class="sr-only">
+							{{ t('pages.landing.hero.actions.downloadCVFormat') }}
+						</span>
 					</BaseButton>
 				</div>
 			</div>

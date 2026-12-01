@@ -1,17 +1,29 @@
 {
+  "meta": {
+    "home": {
+      "title": "Calvin Kamp – Fullstack Developer from Hagen",
+      "description": "Portfolio of Calvin Kamp, junior fullstack developer from Hagen with a focus on accessible frontends. Available now."
+    },
+    "legalNotice": {
+      "title": "Legal Notice – Calvin Kamp",
+      "description": "Legal notice and provider information under § 5 DDG for the portfolio of Calvin Kamp."
+    },
+    "legalPrivacy": {
+      "title": "Privacy Policy – Calvin Kamp",
+      "description": "Privacy policy: how the portfolio of Calvin Kamp handles personal data."
+    }
+  },
+
   "layout": {
     "skipToContent": "Skip to content",
+    "opensInNewTab": "(opens in new tab)",
 
     "header": {
       "languageSwitch": {
-        "legend": "Language",
-        "labels": {
-          "de": "German",
-          "en": "English"
-        }
+        "legend": "Language"
       },
 
-      "themeToggle": "Dark color theme",
+      "themeToggle": "Dark color scheme",
       "navToggle": "Navigation",
 
       "navigation": {
@@ -31,8 +43,8 @@
 
       "legalNavigation": {
         "label": "Legal",
-        "imprint": "Imprint",
-        "privacyPolicy": "Privacy Policy"
+        "imprint": "Legal notice",
+        "privacyPolicy": "Privacy policy"
       }
     }
   },
@@ -40,36 +52,40 @@
   "pages": {
     "landing": {
       "hero": {
-        "status": "Open to junior developer roles",
-        "title": "I build web apps everyone can use.",
-        "text": "Hi, I'm Calvin. I build modern web apps that are accessible and reliable.",
+        "title": "I build web apps {highlight} can use.",
+        "titleHighlight": "everyone",
+        "text": "Hi, I'm Calvin, a fullstack developer with a focus on the frontend. I build accessible, reliable web apps and I'm looking for a junior role, starting now.",
+        "portraitAlt": "Calvin Kamp smiling at the camera, with houseplants and a vase with a checkerboard pattern behind him",
         "actions": {
           "projects": "See projects",
-          "downloadCV": "Download CV"
+          "downloadCV": "Download CV",
+          "downloadCVFormat": "(PDF)"
+        },
+        "stickers": {
+          "location": "Hagen, NRW",
+          "accessibility": "Accessible from the start",
+          "hobbies": "Calisthenics & cooking"
         }
       },
 
       "about": {
-        "title": "About me",
+        "title": "From frontend to {highlight}.",
+        "titleHighlight": "fullstack",
         "paragraphs": {
-          "lead": "I'm Calvin from Hagen, Germany. I did my apprenticeship as a media designer with a frontend focus at an agency in Düsseldorf. That meant three years of real client work, including projects for Holtzbrinck and Zwiesel Fortessa Group.",
-          "fullstack": "At the agency, I learned how to build interfaces. Training as a fullstack developer was the next step: now I also build what runs behind them. Alongside my training, I work with Vue in my own time. The documentation made it easy to get started, the easy-to-read syntax won me over quickly, and over time I've come to value the freedom in how a project is structured.",
+          "lead": "I did my apprenticeship as a media designer with a frontend focus at an agency in Düsseldorf. That meant {highlight}, including work for Holtzbrinck and Zwiesel Fortessa Group.",
+          "fullstack": "At the agency, I learned how to build interfaces. Training as a fullstack developer added what runs behind them: REST APIs with Django. I taught myself Vue on the side and now use it in my own projects like Nibble.",
           "accessibility": "To me, accessibility isn't an add-on at the end. It belongs in every component: keyboard support, enough contrast, clear labels."
         },
-        "portraitAlt": "Calvin Kamp",
+        "leadHighlight": "three years of real client projects",
         "factsLabel": "Profile",
         "facts": {
           "location": {
             "label": "Location",
             "value": "Hagen, NRW · open to remote"
           },
-          "focus": {
-            "label": "Focus",
-            "value": "Frontends with Vue 3 and Angular, APIs with Django and Spring Boot"
-          },
           "current": {
-            "label": "Currently",
-            "value": "Training as a fullstack developer, until 11/2026"
+            "label": "Available",
+            "value": "Now"
           },
           "seeking": {
             "label": "Looking for",
@@ -77,42 +93,122 @@
           },
           "languages": {
             "label": "Languages",
-            "value": "German (native), English (fluent)"
-          },
-          "hobbies": {
-            "label": "Off the clock",
-            "value": "Sports, photography, cooking, gaming"
+            "value": "German (native), English (B2)"
+          }
+        },
+        "career": {
+          "label": "My path",
+          "items": {
+            "apprenticeship": {
+              "date": "08/2022 – 07/2025",
+              "title": "Apprenticeship as a media designer",
+              "description": "Digital and print, with a frontend focus. Technically responsible for the frontend during the initial build for Zwiesel Fortessa Group, plus client projects for Holtzbrinck, Centroderm, Lebensbaum and Aengevelt."
+            },
+            "junior": {
+              "date": "07/2025 – 08/2025",
+              "title": "Junior Frontend Developer",
+              "description": "At active value in Düsseldorf: continued frontend development for CMS websites."
+            },
+            "training": {
+              "date": "11/2025 – 11/2026",
+              "title": "Training as a fullstack developer",
+              "description": "At Developer Akademie: Angular and Django, plus Vue through self-study."
+            }
+          }
+        },
+        "hobbies": {
+          "label": "Hobbies",
+          "items": {
+            "calisthenics": "Calisthenics",
+            "photography": "Photography",
+            "cooking": "Cooking",
+            "gaming": "Gaming"
           }
         }
       },
 
-      "skills": {
-        "title": "My tech stack",
-        "description": "I work with modern technologies to build reliable, accessible and fast applications. These are my most important tools.",
+      "projects": {
+        "title": "What I've {highlight}.",
+        "titleHighlight": "built",
+        "lead": "A web app of my own, client projects from the agency and one project from my training.",
+
+        "kinds": {
+          "own": "Personal project",
+          "client": "Client project",
+          "training": "Training project"
+        },
+
+        "scopes": {
+          "frontend": "Frontend",
+          "backend": "Backend",
+          "fullstack": "Fullstack"
+        },
+
+        "stack": {
+          "frontend": "Frontend",
+          "backend": "Backend",
+          "data": "Data"
+        },
+
+        "statusLabel": "Status",
+        "statuses": {
+          "live": "Live",
+          "inDevelopment": "In development"
+        },
+
+        "links": {
+          "website": "View website",
+          "websiteNamed": "View website ({name})",
+          "demo": "Live demo",
+          "code": "View code"
+        },
+
+        "screenshotPending": "Screenshot coming soon",
+
+        "items": {
+          "nibble": {
+            "paragraphs": {
+              "intro": "A web app for tracking nutrition and weight and for discovering and sharing healthy recipes.",
+              "work": "Built and run by me, from the design to the server: accessible components, GDPR-compliant consent, food data from Open Food Facts and automated tests."
+            }
+          },
+          "holtzbrinck": {
+            "paragraphs": {
+              "intro": "Websites for many publishers from one shared codebase, including Rowohlt, S. Fischer, Droemer Knaur, KYSS and KiWi.",
+              "work": "My biggest agency project, which I worked on for about three quarters of my apprenticeship: I built CMS elements from design files and a theme for each publisher, did code reviews, kept accessibility in mind and built the shop's email templates with MJML."
+            }
+          },
+          "zwiesel": {
+            "paragraphs": {
+              "intro": "Bilingual company website (DE/EN) built with Astro.",
+              "work": "During the initial build, I was technically responsible for the frontend and did almost all of the implementation myself."
+            }
+          },
+          "centroderm": {
+            "paragraphs": {
+              "intro": "Company website built with Nuxt 3 and Storyblok as the CMS.",
+              "work": "I built the CMS elements in the frontend, set them up in Storyblok and connected them to the frontend."
+            }
+          },
+          "coderr": {
+            "paragraphs": {
+              "intro": "Backend for a platform where freelancers list their offers and clients book them.",
+              "work": "Accounts, offers, orders and reviews as a REST API, backed by more than 80 automated tests. The demo's frontend comes from Developer Akademie."
+            }
+          }
+        }
+      },
+
+      "techStack": {
+        "title": "My {highlight}.",
+        "titleHighlight": "toolbox",
+        "lead": "In the frontend I work with Vue and Angular, in the backend with Python and Django. These are the tools I actually use in my projects.",
         "items": {
           "html": {
             "description": "Structure & semantics"
           },
-          "vue": {
-            "description": "JavaScript framework"
-          },
-          "python": {
-            "description": "Programming language"
-          },
-          "figma": {
-            "description": "Design tool"
-          },
           "css": {
             "description": "Layout & styling"
-          },
-          "angular": {
-            "description": "TypeScript framework"
-          },
-          "django": {
-            "description": "REST APIs & backend"
-          },
-          "git": {
-            "description": "Version control"
           },
           "javascript": {
             "description": "Interactivity & DOM"
@@ -120,19 +216,46 @@
           "typescript": {
             "description": "Typed JavaScript"
           },
+          "vue": {
+            "description": "JavaScript framework"
+          },
+          "angular": {
+            "description": "TypeScript framework"
+          },
+          "python": {
+            "description": "Programming language"
+          },
+          "django": {
+            "description": "REST APIs & backend"
+          },
           "postgresql": {
             "description": "Database system"
           },
+          "git": {
+            "description": "Version control"
+          },
           "docker": {
             "description": "Containers & deployment"
+          },
+          "figma": {
+            "description": "Design tool"
           }
         }
       },
 
       "contact": {
-        "title": "Let's talk.",
-        "text": "The best way to reach me is by phone. If you'd rather write, email or the form work too.",
+        "title": "Let's {highlight}.",
+        "titleHighlight": "talk",
+        "lead": "The best way to reach me is by phone. If you'd rather write, email or the form work too.",
+        "channels": {
+          "phone": "Phone",
+          "email": "Email",
+          "linkedin": "LinkedIn",
+          "github": "GitHub"
+        },
         "form": {
+          "title": "Prefer to write?",
+          "requiredHint": "All fields are required.",
           "name": "Name",
           "email": "Email",
           "message": "Message",
@@ -145,9 +268,165 @@
             "emailInvalid": "This email address doesn't look complete.",
             "messageRequired": "Please write a message."
           },
-          "success": "Thanks, your message arrived. I'll get back to you.",
+          "success": "Thanks, your message has arrived. I'll get back to you.",
           "newMessage": "Write another message",
-          "failure": "That didn't work. Please try again or give me a call."
+          "failure": "Sorry, that didn't work. Please try again or call me directly."
+        }
+      }
+    },
+
+    "legal": {
+      "contact": {
+        "phone": "Phone",
+        "email": "Email"
+      },
+
+      "notice": {
+        "title": "Legal notice",
+        "lead": "Information pursuant to § 5 DDG.",
+        "sections": {
+          "provider": {
+            "title": "Provider"
+          },
+          "copyright": {
+            "title": "Copyright",
+            "paragraphs": {
+              "content": "The content and works on this website are subject to German copyright law. Reproduction, editing, distribution and any use beyond the limits of copyright law require the prior written consent of the respective rights holder.",
+              "trademarks": "Names and logos of clients, frameworks and tools belong to their respective owners."
+            }
+          },
+          "links": {
+            "title": "Links to other websites",
+            "paragraphs": {
+              "text": "This website contains links to external websites. Their operators alone are responsible for their content."
+            }
+          }
+        }
+      },
+
+      "privacy": {
+        "title": "Privacy policy",
+        "lead": "This page explains which personal data is processed when you visit this website, for what purpose and what rights you have.",
+        "sections": {
+          "controller": {
+            "title": "Controller",
+            "paragraphs": {
+              "text": "The controller responsible for data processing on this website is:"
+            }
+          },
+          "general": {
+            "title": "General",
+            "paragraphs": {
+              "definition": "Personal data is any data that can be used to identify you personally, such as your name, email address, IP address or the content of a message.",
+              "purpose": "I only process personal data as far as necessary to provide this website, keep it technically secure and handle enquiries.",
+              "tracking": "This website does not use any analytics or tracking services."
+            }
+          },
+          "hosting": {
+            "title": "Hosting",
+            "paragraphs": {
+              "provider": "This website is hosted by Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaca, Cyprus.",
+              "location": "The server is located in Frankfurt am Main, Germany. Backups of the website are stored in France and deleted automatically after 60 days at the latest.",
+              "legalBasis": "The legal basis is Art. 6(1)(f) GDPR. My legitimate interest is to provide the website securely and reliably."
+            }
+          },
+          "logfiles": {
+            "title": "Server log files",
+            "paragraphs": {
+              "intro": "Every time the website is accessed, the server automatically stores the following information:",
+              "purpose": "This data is only used to keep the website running, find errors and fend off attacks. It is not combined with other data.",
+              "storage": "Hostinger keeps the log files for no more than 7 days. After that, they are deleted automatically.",
+              "legalBasis": "The legal basis is Art. 6(1)(f) GDPR. My legitimate interest is the secure and stable operation of the website."
+            },
+            "list": {
+              "ip": "IP address",
+              "country": "Country derived from the IP address",
+              "time": "Date and time of the request",
+              "request": "Requested page or file and type of request",
+              "status": "Status code, size and response time",
+              "browser": "Browser, operating system and device type"
+            }
+          },
+          "cloudflare": {
+            "title": "Cloudflare",
+            "paragraphs": {
+              "provider": "I use Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA, for DNS, as an upstream proxy and for security features. All requests to this website pass through Cloudflare's servers.",
+              "data": "This mainly involves processing IP addresses as well as security and performance data.",
+              "transfer": "Cloudflare may also process data in the USA. Cloudflare is certified under the EU-US Data Privacy Framework, so the European Commission's adequacy decision applies to these transfers.",
+              "legalBasis": "The legal basis is Art. 6(1)(f) GDPR. My legitimate interest is to protect the website from attacks and deliver it quickly."
+            }
+          },
+          "contact": {
+            "title": "Contact form and email",
+            "paragraphs": {
+              "intro": "When you write to me via the contact form, I process the following information to handle your enquiry and reply to you:",
+              "delivery": "A script on the server forwards your message to my mailbox by email. It is not stored in a database. If you email me directly, the same applies to the information in your email.",
+              "storage": "I delete your message once your enquiry has been dealt with and no statutory retention obligations apply.",
+              "voluntary": "Providing this information is voluntary. Without your name, email address and message, however, I can't reply to you.",
+              "legalBasis": "The legal basis is Art. 6(1)(b) GDPR if your enquiry relates to a possible employment or contractual relationship. In all other cases it is Art. 6(1)(f) GDPR. My legitimate interest is to answer enquiries."
+            },
+            "list": {
+              "name": "Name",
+              "email": "Email address",
+              "message": "Content of the message"
+            }
+          },
+          "mailbox": {
+            "title": "Email mailbox",
+            "paragraphs": {
+              "provider": "My mailbox is run by Google: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland.",
+              "transfer": "Google may also process data in the USA. Google LLC is certified under the EU-US Data Privacy Framework, so the European Commission's adequacy decision applies to these transfers."
+            }
+          },
+          "browserStorage": {
+            "title": "Storage in your browser",
+            "paragraphs": {
+              "text": "This website saves your choice of language and color scheme in your browser's local storage. These entries stay on your device and are not sent to me. You can delete them at any time in your browser settings.",
+              "legalBasis": "The legal basis is § 25(2) no. 2 TDDDG, because storing them is necessary to keep the setting you chose."
+            }
+          },
+          "external": {
+            "title": "Fonts and external links",
+            "paragraphs": {
+              "fonts": "All fonts are loaded directly from this server. No connection is made to third parties such as Google Fonts.",
+              "links": "The links to GitHub and LinkedIn are ordinary links. The respective page only loads once you click one of them. The privacy policy of that provider then applies."
+            }
+          },
+          "recipients": {
+            "title": "Recipients of data",
+            "paragraphs": {
+              "text": "I only pass on personal data if this is technically necessary, required by law or you have given your consent. Recipients are the services named above, Hostinger, Cloudflare and Google, as far as this is necessary to run the website or deliver messages."
+            }
+          },
+          "rights": {
+            "title": "Your rights",
+            "paragraphs": {
+              "intro": "You have the following rights regarding your personal data:",
+              "objection": "If processing is based on Art. 6(1)(f) GDPR, you can object to it at any time on grounds relating to your particular situation.",
+              "request": "An informal email to me is enough for any request."
+            },
+            "list": {
+              "access": "Access (Art. 15 GDPR)",
+              "rectification": "Rectification (Art. 16 GDPR)",
+              "erasure": "Erasure (Art. 17 GDPR)",
+              "restriction": "Restriction of processing (Art. 18 GDPR)",
+              "portability": "Data portability (Art. 20 GDPR)",
+              "objection": "Objection to processing (Art. 21 GDPR)"
+            }
+          },
+          "complaint": {
+            "title": "Right to lodge a complaint",
+            "paragraphs": {
+              "text": "You have the right to lodge a complaint with a data protection supervisory authority. The authority responsible for me is the State Commissioner for Data Protection and Freedom of Information of North Rhine-Westphalia (Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen), Kavalleriestraße 2–4, 40213 Düsseldorf."
+            }
+          },
+          "changes": {
+            "title": "Changes",
+            "paragraphs": {
+              "text": "I update this privacy policy when the website's features, the services it uses or legal requirements change. The version published here applies.",
+              "date": "Last updated: November 2026"
+            }
+          }
         }
       }
     }

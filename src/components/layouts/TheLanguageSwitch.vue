@@ -6,6 +6,11 @@ import { useI18n } from 'vue-i18n'
 
 import { setLocale, SUPPORTED_LOCALES } from '@/i18n'
 
+const LOCALE_NAMES: Record<AppLocale, string> = {
+	de: 'Deutsch',
+	en: 'English',
+}
+
 const { locale, t } = useI18n()
 
 const activeIndex = computed<number>(() => {
@@ -40,10 +45,14 @@ function onChange(localeCode: AppLocale): void {
 				@change="onChange(localeCode)"
 			/>
 			<span class="language-switch__text">
-				{{ localeCode }}
-				<span class="sr-only">{{
-					t(`layout.header.languageSwitch.labels.${localeCode}`)
-				}}</span>
+				<span aria-hidden="true">{{ localeCode }}</span>
+
+				<span
+					class="sr-only"
+					:lang="localeCode"
+				>
+					{{ LOCALE_NAMES[localeCode] }}
+				</span>
 			</span>
 		</label>
 	</fieldset>

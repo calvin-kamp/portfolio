@@ -8,9 +8,12 @@ import { BaseIcon } from '@components/ui'
 interface Props {
 	fieldName: string
 	label: string
+	required?: boolean
 }
 
-const props = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), {
+	required: false,
+})
 
 const fieldId = `field-${useId()}`
 const errorId = `${fieldId}-error`
@@ -35,6 +38,7 @@ const errorId = `${fieldId}-error`
 			<textarea
 				:id="fieldId"
 				v-bind="field"
+				:required="props.required"
 				class="field__control field__control--textarea"
 				:aria-invalid="errors.length > 0"
 				:aria-describedby="errors.length ? errorId : undefined"
@@ -43,7 +47,6 @@ const errorId = `${fieldId}-error`
 			<div
 				v-if="errors.length"
 				:id="errorId"
-				role="alert"
 				class="field__errors"
 			>
 				<BaseIcon

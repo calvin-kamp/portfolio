@@ -1,5 +1,9 @@
 import type { Project } from '@interfaces/projects'
 
+import nibbleDailyOverviewMobile from '@assets/images/projects/nibble-daily-overview-320.png'
+import nibbleDailyOverviewTablet from '@assets/images/projects/nibble-daily-overview-768.png'
+import nibbleDashboard from '@assets/images/projects/nibble-dashboard-1440.png'
+
 export const projects: Project[] = [
 	{
 		id: 'nibble',
@@ -7,7 +11,10 @@ export const projects: Project[] = [
 		featured: true,
 		kind: 'own',
 		scope: 'fullstack',
-		accent: 'lime',
+		paragraphs: ['intro', 'work'],
+		image: nibbleDashboard,
+		imageTablet: nibbleDailyOverviewTablet,
+		imageMobile: nibbleDailyOverviewMobile,
 		status: 'live',
 		stack: [
 			{
@@ -20,31 +27,11 @@ export const projects: Project[] = [
 			},
 			{
 				i18nKey: 'data',
-				value: 'PostgreSQL, OpenFoodFacts',
+				value: 'PostgreSQL, Open Food Facts',
 			},
 		],
 		websiteUrl: 'https://nibble-tracking.de',
 		githubUrl: 'https://github.com/calvin-kamp/nibble',
-	},
-	{
-		id: 'fable',
-		name: 'Fable Spaces',
-		featured: true,
-		kind: 'own',
-		scope: 'fullstack',
-		accent: 'sky',
-		status: 'inDevelopment',
-		stack: [
-			{
-				i18nKey: 'frontend',
-				value: 'Angular, TypeScript, SCSS',
-			},
-			{
-				i18nKey: 'backend',
-				value: 'Java, Spring Boot',
-			},
-		],
-		githubUrl: 'https://github.com/calvin-kamp/fable-spaces',
 	},
 	{
 		id: 'holtzbrinck',
@@ -52,10 +39,21 @@ export const projects: Project[] = [
 		featured: false,
 		kind: 'client',
 		scope: 'frontend',
-		accent: 'sky',
-		tags: ['Astro', 'SCSS', 'JS', 'MJML'],
+		paragraphs: ['intro', 'work'],
+		tags: ['Astro', 'SCSS', 'JS', 'Drupal', 'MJML'],
 		websiteUrl: 'https://www.rowohlt.de',
 		websiteName: 'Rowohlt',
+	},
+	{
+		id: 'coderr',
+		name: 'Coderr',
+		featured: false,
+		kind: 'training',
+		scope: 'backend',
+		paragraphs: ['intro', 'work'],
+		tags: ['Python', 'Django REST Framework'],
+		demoUrl: 'https://coderr.calvin-kamp.de',
+		githubUrl: 'https://www.github.com/calvin-kamp/coderr-backend',
 	},
 	{
 		id: 'zwiesel',
@@ -63,7 +61,7 @@ export const projects: Project[] = [
 		featured: false,
 		kind: 'client',
 		scope: 'frontend',
-		accent: 'sky',
+		paragraphs: ['intro', 'work'],
 		tags: ['Astro', 'SCSS', 'JS', 'i18n'],
 		websiteUrl: 'https://www.zwiesel-fortessa-group.com',
 	},
@@ -73,19 +71,8 @@ export const projects: Project[] = [
 		featured: false,
 		kind: 'client',
 		scope: 'frontend',
-		accent: 'ginger',
+		paragraphs: ['intro', 'work'],
 		tags: ['Nuxt 3', 'Storyblok', 'SCSS', 'JS'],
 		websiteUrl: 'https://www.centroderm.de',
-	},
-	{
-		id: 'coderr',
-		name: 'Coderr',
-		featured: false,
-		kind: 'training',
-		scope: 'backend',
-		accent: 'sun',
-		tags: ['Python', 'Django REST Framework'],
-		demoUrl: 'https://coderr.calvin-kamp.de',
-		githubUrl: 'https://www.github.com/calvin-kamp/coderr-backend',
 	},
 ]

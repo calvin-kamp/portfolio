@@ -12,18 +12,28 @@ import { BaseButton, BaseCard, BaseIcon } from '@components/ui'
 const { t } = useI18n()
 
 const titleId = useId()
+const hintId = useId()
+const failureId = useId()
+const honeypotId = useId()
 
 const formElement = useTemplateRef<HTMLFormElement>('form')
 const successElement = useTemplateRef<HTMLElement>('success')
 
+const CONTACT_ENDPOINT = 'https://contact.calvin-kamp.de/contact.php'
+
 const isSent = ref<boolean>(false)
+const hasFailed = ref<boolean>(false)
 const isShaking = ref<boolean>(false)
+const honeypot = ref<string>('')
 
 const formSchema = computed(() =>
 	toTypedSchema(
 		z.object({
 			name: z.string().min(1, t('pages.landing.contact.form.errors.nameRequired')),
-			email: z.string().email(t('pages.landing.contact.form.errors.emailInvalid')),
+			email: z
+				.string()
+				.min(1, t('pages.landing.contact.form.errors.emailRequired'))
+				.pipe(z.string().email(t('pages.landing.contact.form.errors.emailInvalid'))),
 			message: z.string().min(1, t('pages.landing.contact.form.errors.messageRequired')),
 		}),
 	),
@@ -38,9 +48,34 @@ const { handleSubmit, isSubmitting, resetForm } = useForm({
 	},
 })
 
+async function sendMessage(data: {
+	name: string
+	email: string
+	message: string
+}): Promise<boolean> {
+	try {
+		const response = await fetch(CONTACT_ENDPOINT, {
+			method: 'POST',
+			headers: {
+				'Content-Type': 'application/json',
+				Accept: 'application/json',
+			},
+			body: JSON.stringify({ ...data, website: honeypot.value }),
+		})
+
+		return response.ok
+	} catch {
+		return false
+	}
+}
+
 const onSubmit = handleSubmit(
 	async (data) => {
-		console.log(data)
+		hasFailed.value = honeypot.value === '' && !(await sendMessage(data))
+
+		if (hasFailed.value) {
+			return
+		}
 
 		isSent.value = true
 
@@ -55,9 +90,20 @@ const onSubmit = handleSubmit(
 	},
 )
 
+function submitForm(event: Event): void {
+	if (isSubmitting.value) {
+		event.preventDefault()
+		return
+	}
+
+	onSubmit(event)
+}
+
 async function startNewMessage(): Promise<void> {
 	resetForm()
+	honeypot.value = ''
 	isSent.value = false
+	hasFailed.value = false
 
 	await nextTick()
 	formElement.value?.querySelector<HTMLElement>('input')?.focus()
@@ -80,30 +126,62 @@ async function startNewMessage(): Promise<void> {
 			:class="{ 'contact-form__form--shaking': isShaking }"
 			novalidate
 			:aria-labelledby="titleId"
-			@submit="onSubmit"
+			:aria-describedby="hintId"
+			:aria-busy="isSubmitting"
+			@submit="submitForm"
 			@animationend="isShaking = false"
 		>
+			<p
+				:id="hintId"
+				class="contact-form__hint"
+			>
+				{{ t('pages.landing.contact.form.requiredHint') }}
+			</p>
+
 			<TextField
 				field-name="name"
 				:label="t('pages.landing.contact.form.name')"
+				autocomplete="name"
+				required
 			/>
 
 			<TextField
 				field-name="email"
 				:label="t('pages.landing.contact.form.email')"
 				type="email"
+				autocomplete="email"
+				required
 			/>
 
 			<TextareaField
 				field-name="message"
 				:label="t('pages.landing.contact.form.message')"
+				required
 			/>
+
+			<div
+				class="sr-only"
+				inert
+			>
+				<label :for="honeypotId">
+					{{ t('pages.landing.contact.form.honeypot') }}
+				</label>
+
+				<input
+					:id="honeypotId"
+					v-model="honeypot"
+					type="text"
+					name="website"
+					autocomplete="off"
+				/>
+			</div>
 
 			<BaseButton
 				type="submit"
 				size="lg"
 				class="contact-form__submit"
-				:disabled="isSubmitting"
+				:aria-disabled="isSubmitting"
+				:aria-describedby="hasFailed ? failureId : undefined"
 			>
 				<BaseIcon
 					v-if="isSubmitting"
@@ -118,6 +196,15 @@ async function startNewMessage(): Promise<void> {
 						: t('pages.landing.contact.form.submit')
 				}}
 			</BaseButton>
+
+			<p
+				v-if="hasFailed"
+				:id="failureId"
+				class="contact-form__failure"
+				role="alert"
+			>
+				{{ t('pages.landing.contact.form.failure') }}
+			</p>
 		</form>
 
 		<div
@@ -177,6 +264,18 @@ async function startNewMessage(): Promise<void> {
 
 	&__submit {
 		width: 100%;
+	}
+
+	&__hint {
+		@include text-style("ui-sm");
+
+		color: var(--color-muted-foreground);
+	}
+
+	&__failure {
+		@include text-style("ui-sm");
+
+		color: var(--color-destructive);
 	}
 }
 

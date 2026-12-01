@@ -11,7 +11,7 @@ export const contactChannels: ContactChannel[] = [
 		i18nKey: 'phone',
 		icon: PhoneIcon,
 		href: `tel:${'+4915759184502'}`,
-		value: '+49 157 59184502',
+		value: '+49 1575 9184502',
 	},
 	{
 		i18nKey: 'email',
